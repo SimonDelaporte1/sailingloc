@@ -17,6 +17,8 @@
 		return;
 	}
 
+	// Classe et boutons « Votre recherche » et « Filtres » déjà posés dès l'affichage par le script de
+	// démarrage de l'en-tête (Icademie_Page_Categorie::boot_component()) : pas de décalage de la page.
 	root.classList.add( 'has-js' );
 
 	var reduceMotion = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;

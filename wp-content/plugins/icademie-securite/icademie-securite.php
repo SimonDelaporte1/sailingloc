@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       SailingLoc – Sécurité et performances
- * Description:       Corrections de l'audit Opquast côté serveur : versions de WordPress et des extensions retirées du code des pages et des flux (Opquast 213) ; champs anti-spam de WP Armour masqués aux lecteurs d'écran et retirés de la navigation au clavier, avec des identifiants uniques (Opquast 165, 167, 236) ; fenêtres de Themify Popup : focus visible et nom en français du bouton de fermeture, texte assez contrasté, pas imprimées par-dessus la page (Opquast 132, 162, 165, 182, 196) ; « (nouvel onglet) » ajouté aux liens qui s'ouvrent dans un autre onglet sans le dire, y compris ceux du bandeau de cookies et du bloc de commande (Opquast 146) ; feuilles de styles et scripts des extensions SailingLoc et du thème, et scripts de WP Armour et de WC Vendors, servis minifiés quand leur version « .min » est à jour (Opquast 229, 230). Les en-têtes de sécurité (dont la politique de sécurité du contenu qui limite les scripts tiers aux services utilisés, Opquast 214) et la page d'erreur 403 sont réglés dans le fichier .htaccess à la racine du site.
+ * Description:       Corrections de l'audit Opquast côté serveur : versions de WordPress et des extensions retirées du code des pages et des flux (Opquast 213) ; champs anti-spam de WP Armour masqués aux lecteurs d'écran et retirés de la navigation au clavier, avec des identifiants uniques (Opquast 165, 167, 236) ; fenêtres de Themify Popup : focus visible et nom en français du bouton de fermeture, texte assez contrasté, pas imprimées par-dessus la page (Opquast 132, 162, 165, 182, 196) ; « (nouvel onglet) » ajouté aux liens qui s'ouvrent dans un autre onglet sans le dire, y compris ceux du bandeau de cookies et du bloc de commande (Opquast 146) ; feuilles de styles et scripts des extensions SailingLoc et du thème, et scripts de WP Armour et de WC Vendors, servis minifiés quand leur version « .min » est à jour (Opquast 229, 230), avec l'empreinte de leur contenu dans l'adresse pour un cache long ; connexion ouverte d'avance au serveur des réglages de Cookiebot. Les en-têtes de sécurité (dont la politique de sécurité du contenu qui limite les scripts tiers aux services utilisés, Opquast 214) la page d'erreur 403 et la durée de conservation des fichiers statiques par le navigateur sont réglés dans le fichier .htaccess à la racine du site.
  * Version:           1.0.0
  * Requires at least: 6.7
  * Requires PHP:      7.4
@@ -31,6 +31,17 @@ final class Icademie_Securite {
 
 	/** En-tête des fichiers « .min » : empreinte MD5 du fichier source dont ils sont tirés. */
 	const MIN_HEADER = '#^/\*! source md5:([0-9a-f]{32}) \*/#';
+
+	/**
+	 * Paramètre d'adresse des fichiers minifiés : empreinte de leur contenu. L'adresse change dès que
+	 * le fichier change : le navigateur peut le garder longtemps en cache (durée réglée dans le
+	 * fichier .htaccess pour les adresses qui portent ce paramètre), même si le numéro de version de
+	 * l'extension (« ver ») n'a pas changé.
+	 */
+	const FINGERPRINT_ARG = 'empreinte';
+
+	/** Serveur des réglages et du cadre du bandeau Cookiebot, contacté après son script. */
+	const COOKIEBOT_CDN = 'https://consentcdn.cookiebot.com';
 
 	/**
 	 * Scripts d'extensions tierces servis minifiés (Opquast 230) : fichier source (dans le dossier
@@ -64,9 +75,12 @@ final class Icademie_Securite {
 		// Liens ouverts dans un nouvel onglet sans le dire (bandeau de cookies, bloc de commande…).
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue_new_tab' ) );
 
-		// Fichiers minifiés.
+		// Fichiers minifiés (avec l'empreinte de leur contenu dans l'adresse : cache long, .htaccess).
 		add_filter( 'style_loader_src', array( __CLASS__, 'minified_src' ), 20 );
 		add_filter( 'script_loader_src', array( __CLASS__, 'minified_src' ), 20 );
+
+		// Connexion ouverte d'avance au serveur des réglages du bandeau de cookies (Cookiebot).
+		add_filter( 'wp_resource_hints', array( __CLASS__, 'resource_hints' ), 10, 2 );
 
 		// Fenêtres de Themify Popup : focus visible et nom en français du bouton de fermeture,
 		// contraste du texte, impression sans la fenêtre. Themify Popup déclare sa feuille de
@@ -238,7 +252,24 @@ final class Icademie_Securite {
 		$parts         = explode( '?', $src, 2 );
 		$parts[0]      = substr( $parts[0], 0, -strlen( basename( $path ) ) ) . basename( $min );
 
-		return implode( '?', $parts );
+		return self::with_fingerprint( implode( '?', $parts ), $min );
+	}
+
+	/**
+	 * Adresse d'un fichier minifié avec l'empreinte de son contenu (voir FINGERPRINT_ARG).
+	 *
+	 * @param string $url Adresse.
+	 * @param string $min Fichier minifié.
+	 * @return string
+	 */
+	private static function with_fingerprint( $url, $min ) {
+		static $hashes = array();
+
+		if ( ! isset( $hashes[ $min ] ) ) {
+			$hashes[ $min ] = substr( (string) md5_file( $min ), 0, 10 );
+		}
+
+		return '' !== $hashes[ $min ] ? add_query_arg( self::FINGERPRINT_ARG, $hashes[ $min ], $url ) : $url;
 	}
 
 	/**
@@ -269,7 +300,36 @@ final class Icademie_Securite {
 
 		$query = (string) wp_parse_url( $src, PHP_URL_QUERY );
 
-		return plugins_url( self::THIRD_PARTY[ $relative ], __FILE__ ) . ( '' !== $query ? '?' . $query : '' );
+		return self::with_fingerprint( plugins_url( self::THIRD_PARTY[ $relative ], __FILE__ ) . ( '' !== $query ? '?' . $query : '' ), __DIR__ . '/' . self::THIRD_PARTY[ $relative ] );
+	}
+
+	// ------------------------------------------------------------------------------------------
+	// Connexions ouvertes d'avance.
+	// ------------------------------------------------------------------------------------------
+
+	/**
+	 * Préconnexion au serveur des réglages de Cookiebot, quand son extension est active.
+	 *
+	 * Le script du bandeau (consent.cookiebot.com, lu dès le début de la page) demande ensuite ses
+	 * réglages à consentcdn.cookiebot.com : sans préconnexion, la connexion à ce second serveur
+	 * (résolution du nom, TLS) s'ouvre seulement à ce moment-là, et retarde l'affichage du bandeau.
+	 * Demande faite par le script (mode CORS) : préconnexion « crossorigin ».
+	 *
+	 * @param array  $urls     Adresses.
+	 * @param string $relation Type d'indication (dns-prefetch, preconnect…).
+	 * @return array
+	 */
+	public static function resource_hints( $urls, $relation ) {
+		if ( 'preconnect' !== $relation || is_admin() || ! preg_grep( '#^cookiebot/#', (array) get_option( 'active_plugins', array() ) ) ) {
+			return $urls;
+		}
+
+		$urls[] = array(
+			'href'        => self::COOKIEBOT_CDN,
+			'crossorigin' => 'anonymous',
+		);
+
+		return $urls;
 	}
 
 	/**

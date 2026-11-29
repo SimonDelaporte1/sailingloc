@@ -58,6 +58,28 @@ final class Icademie_Page_Categorie {
 	const OLD_PATHS_OPTION = 'icademie_page_categorie_anciennes_adresses';
 
 	/**
+	 * Page catégorie mise d'emblée dans sa présentation « avec script ».
+	 *
+	 * Sur tablette et smartphone, la recherche et les filtres sont dans la page tant que le script
+	 * de la page (différé) n'a pas ajouté la classe « has-js », puis passent dans leurs panneaux :
+	 * la liste des bateaux remontait d'un coup (décalage de mise en page, CLS de 0,47 mesuré par
+	 * Lighthouse). Le script de démarrage de l'en-tête pose cette classe et affiche les boutons
+	 * « Votre recherche » et « Filtres » dès la lecture de la page, comme le fera le script.
+	 *
+	 * @param array[] $components Composants (voir Icademie_Entete_Pied::print_boot_script()).
+	 * @return array[]
+	 */
+	public static function boot_component( $components ) {
+		$components[] = array(
+			'selector' => '.icademie-categorie',
+			'dialog'   => true,
+			'reveal'   => array( '[data-search-open]', '[data-filters-open]' ),
+		);
+
+		return $components;
+	}
+
+	/**
 	 * Branche l'extension sur WordPress.
 	 */
 	public static function init() {
@@ -73,6 +95,8 @@ final class Icademie_Page_Categorie {
 		// Boutique filtrée : le nom des filtres choisis (« Rame ») à la place de « Boutique ».
 		add_filter( 'woocommerce_get_breadcrumb', array( 'Icademie_Page_Categorie_View', 'filters_breadcrumb' ) );
 		add_filter( 'document_title_parts', array( 'Icademie_Page_Categorie_View', 'document_title_parts' ) );
+		// Présentation « avec script » dès l'affichage (script de démarrage de l'en-tête du site).
+		add_filter( 'icademie_entete_pied_premier_affichage', array( __CLASS__, 'boot_component' ) );
 		add_filter( 'wpseo_title', array( 'Icademie_Page_Categorie_View', 'seo_title' ) );
 		add_filter( 'wpseo_opengraph_title', array( 'Icademie_Page_Categorie_View', 'seo_title' ) );
 		// Boutique renommée (« /boutique/ » devenue « /location/ ») : les anciennes adresses redirigées,
