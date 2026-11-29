@@ -5,7 +5,8 @@
  * boutons clairs ; texte en Atkinson Hyperlegible.
  *
  * Largeurs (requêtes de conteneur) : ordinateur à partir de 1024 px, tablette de 600 à 1023 px,
- * smartphone en dessous. La classe « has-js » (posée par le script) range le menu dans un panneau
+ * smartphone en dessous. La classe « has-js » (posée dès l'affichage par le script de démarrage écrit
+ * dans l'en-tête HTML de la page, puis par le script de l'en-tête) range le menu dans un panneau
  * plein écran sur tablette et smartphone, et aussi sur ordinateur quand il ne tient pas sur une
  * ligne (« is-collapsed »). Sans script, le menu reste dans la barre et passe à la ligne.
  */

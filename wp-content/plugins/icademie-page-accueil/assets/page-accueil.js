@@ -1,5 +1,6 @@
 /**
- * Icademie – Page d'accueil : moteur de recherche, carrousels et onglets.
+ * Icademie – Page d'accueil : moteur de recherche, carrousels, onglets et chargement du formulaire
+ * de la newsletter à l'approche de sa zone.
  *
  * Amélioration progressive : sans ce script, la recherche fonctionne, les carrousels défilent
  * (barre de défilement, glissement du doigt) et les deux parcours de « Comment ça marche » sont
@@ -22,6 +23,72 @@
 	initSearch();
 	root.querySelectorAll( '[data-carousel]' ).forEach( initCarousel );
 	root.querySelectorAll( '[data-tabs]' ).forEach( initTabs );
+	root.querySelectorAll( '[data-icademie-hubspot]' ).forEach( initNewsletter );
+
+	/**
+	 * Newsletter : le script du formulaire HubSpot (avec le reCAPTCHA qu'il appelle, environ
+	 * 600 Ko) est chargé quand la zone approche de l'écran (800 px avant), pas avec la page. Sans
+	 * IntersectionObserver : chargé tout de suite. Ancien code d'intégration de HubSpot : formulaire
+	 * créé avec les réglages du conteneur une fois le script chargé.
+	 *
+	 * @param {HTMLElement} target Conteneur du formulaire.
+	 */
+	function initNewsletter( target ) {
+		var observer = null;
+
+		function load() {
+			var script;
+			var settings = null;
+
+			if ( observer ) {
+				observer.disconnect();
+				observer = null;
+			}
+
+			if ( target.hasAttribute( 'data-icademie-hubspot-loaded' ) ) {
+				return;
+			}
+
+			target.setAttribute( 'data-icademie-hubspot-loaded', '' );
+
+			if ( target.hasAttribute( 'data-icademie-hubspot-form' ) ) {
+				try {
+					settings = JSON.parse( target.getAttribute( 'data-icademie-hubspot-form' ) );
+				} catch ( error ) {
+					settings = null;
+				}
+			}
+
+			script = document.createElement( 'script' );
+			script.src = target.getAttribute( 'data-icademie-hubspot' );
+			script.async = true;
+
+			if ( settings ) {
+				script.addEventListener( 'load', function () {
+					if ( window.hbspt && window.hbspt.forms ) {
+						window.hbspt.forms.create( settings );
+					}
+				} );
+			}
+
+			document.body.appendChild( script );
+		}
+
+		if ( 'function' !== typeof window.IntersectionObserver ) {
+			load();
+			return;
+		}
+
+		observer = new window.IntersectionObserver( function ( entries ) {
+			if ( entries.some( function ( entry ) {
+				return entry.isIntersecting;
+			} ) ) {
+				load();
+			}
+		}, { rootMargin: '800px 0px' } );
+
+		observer.observe( target );
+	}
 
 	/**
 	 * Recherche : la date de retour ne peut pas précéder le départ ; les dates choisies sont gardées

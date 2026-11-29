@@ -6,6 +6,11 @@
  * Amélioration progressive : sans ce script, le menu reste dans la barre (il passe à la ligne),
  * les sous-menus s'ouvrent au survol et au clavier, « Top destinations » s'ouvre au clic (élément
  * details), la recherche est affichée sous la barre et les colonnes du pied de page sont dépliées.
+ *
+ * La classe « has-js », la loupe, le panier et le menu rangé dans le panneau (fit()) sont déjà posés
+ * par le petit script de démarrage écrit dans l'en-tête HTML de la page
+ * (Icademie_Entete_Pied::boot_script(), mêmes règles) : l'en-tête a sa présentation finale dès son
+ * affichage, sans décalage de la page.
  */
 ( function () {
 	'use strict';

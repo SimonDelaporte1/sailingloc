@@ -25,9 +25,6 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Icademie_Page_Accueil_Newsletter {
 
-	/** Poignée du script de HubSpot. */
-	const SCRIPT_HANDLE = 'icademie-page-accueil-hubspot';
-
 	/** Conteneur de l'ancien code d'intégration. */
 	const LEGACY_TARGET = 'icademie-accueil-hubspot';
 
@@ -190,30 +187,21 @@ final class Icademie_Page_Accueil_Newsletter {
 			return '<p class="icademie-accueil__newsletter-preview">' . esc_html__( 'Formulaire HubSpot de la page Newsletter (affiché sur le site).', 'icademie-page-accueil' ) . '</p>';
 		}
 
+		// Le script de HubSpot (avec le reCAPTCHA qu'il appelle : environ 600 Ko) n'est pas chargé
+		// avec la page : son adresse est notée sur le conteneur, et le script de la page d'accueil
+		// l'ajoute quand la zone Newsletter approche de l'écran (assets/page-accueil.js,
+		// initNewsletter). Le formulaire est le même que sur la page Newsletter.
 		switch ( $form['type'] ) {
 			case 'frame':
-				// Même chargement que sur la page Newsletter : script différé, sans numéro de version.
-				wp_enqueue_script(
-					self::SCRIPT_HANDLE,
-					$form['script'],
-					array(),
-					null, // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Adresse de HubSpot, à garder exacte.
-					array(
-						'in_footer' => true,
-						'strategy'  => 'defer',
-					)
-				);
-
 				return sprintf(
-					'<div class="hs-form-frame" data-region="%1$s" data-form-id="%2$s" data-portal-id="%3$s"></div>',
+					'<div class="hs-form-frame" data-region="%1$s" data-form-id="%2$s" data-portal-id="%3$s" data-icademie-hubspot="%4$s"></div>',
 					esc_attr( '' !== $form['region'] ? $form['region'] : 'na1' ),
 					esc_attr( $form['form'] ),
-					esc_attr( $form['portal'] )
+					esc_attr( $form['portal'] ),
+					esc_url( $form['script'] )
 				);
 
 			case 'legacy':
-				wp_enqueue_script( self::SCRIPT_HANDLE, $form['script'], array(), null, true ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Adresse de HubSpot.
-
 				$settings = array(
 					'portalId' => $form['portal'],
 					'formId'   => $form['form'],
@@ -224,9 +212,13 @@ final class Icademie_Page_Accueil_Newsletter {
 					$settings['region'] = $form['region'];
 				}
 
-				wp_add_inline_script( self::SCRIPT_HANDLE, 'hbspt.forms.create(' . wp_json_encode( $settings ) . ');' );
-
-				return '<div id="' . esc_attr( self::LEGACY_TARGET ) . '"></div>';
+				// Formulaire créé par hbspt.forms.create( réglages ) une fois le script chargé.
+				return sprintf(
+					'<div id="%1$s" data-icademie-hubspot="%2$s" data-icademie-hubspot-form="%3$s"></div>',
+					esc_attr( self::LEGACY_TARGET ),
+					esc_url( $form['script'] ),
+					esc_attr( (string) wp_json_encode( $settings ) )
+				);
 
 			case 'shortcode':
 				return shortcode_exists( 'hubspot' ) ? do_shortcode( $form['shortcode'] ) : '';

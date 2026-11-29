@@ -57,6 +57,35 @@ ErrorDocument 403 /index.php
 </IfModule>
 # END SailingLoc sécurité
 
+# BEGIN SailingLoc performances
+# Durée de conservation des fichiers statiques par le navigateur (Lighthouse : « Utiliser des
+# durées de mise en cache efficaces »). Bloc écrit à la main, comme le précédent.
+# - Feuilles de styles et scripts : un an quand leur adresse change avec leur contenu, c'est-à-dire
+#   avec le paramètre « empreinte » (ajouté par l'extension « Sécurité et performances » aux
+#   fichiers minifiés des extensions SailingLoc et du thème) ou, pour les autres extensions et
+#   WordPress, avec un numéro de version « ver » (il change à chaque mise à jour). Sinon (fichier
+#   source d'une extension SailingLoc ou du thème, adresse sans version) : vérifiés à chaque visite
+#   (réponse 304 sans contenu s'ils n'ont pas changé).
+# - Polices : un an (un fichier de police ne change pas à la même adresse).
+# - Images : 30 jours (les médias envoyés ont une nouvelle adresse à chaque envoi).
+<IfModule mod_headers.c>
+	<FilesMatch "\.(css|js)$">
+		<If "%{QUERY_STRING} =~ /(^|&)empreinte=[0-9a-f]+/ || ( %{REQUEST_URI} !~ m#/(plugins/icademie-[^/]+|themes/purple)/# && %{QUERY_STRING} =~ /(^|&)ver=[^&]+/ )">
+			Header set Cache-Control "public, max-age=31536000, immutable"
+		</If>
+		<Else>
+			Header set Cache-Control "no-cache"
+		</Else>
+	</FilesMatch>
+	<FilesMatch "\.(woff2?|ttf|otf|eot)$">
+		Header set Cache-Control "public, max-age=31536000, immutable"
+	</FilesMatch>
+	<FilesMatch "\.(jpe?g|png|gif|webp|avif|svg|ico)$">
+		Header set Cache-Control "public, max-age=2592000"
+	</FilesMatch>
+</IfModule>
+# END SailingLoc performances
+
 
 # BEGIN WPSuperCache
 # The directives (lines) between "BEGIN WPSuperCache" and "END WPSuperCache" are

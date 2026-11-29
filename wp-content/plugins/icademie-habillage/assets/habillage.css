@@ -1867,6 +1867,19 @@ body.icademie-habillage-large .icademie-habillage > .wc-block-store-notices {
 	--ih-entete: 960px;
 }
 
+/*
+ * Panier et validation de la commande : blocs affichés par le script de WooCommerce, en plusieurs
+ * temps (gabarit d'attente, puis présentation d'un panier plein, puis panier vide ou contenu
+ * final), tous moins hauts que le résultat : le pied de page apparaissait à l'écran puis était
+ * repoussé (décalage de mise en page, CLS 0,12 à 0,33 mesuré par Lighthouse). Ces blocs commencent
+ * à 250 ou 300 px du haut de la page (en-tête, étapes, titre) : avec la hauteur de l'écran moins
+ * 200 px, le pied de page reste sous l'écran pendant tout l'affichage, sans laisser beaucoup de
+ * vide sous un panier court.
+ */
+.icademie-habillage--tunnel :is(.wp-block-woocommerce-cart, .wp-block-woocommerce-checkout) {
+	min-height: calc(100vh - 200px);
+}
+
 .icademie-habillage--tunnel :is(.wc-block-components-title, .wc-block-components-checkout-step__title, .wc-block-cart__totals-title, .wc-block-components-checkout-order-summary__title-text) {
 	margin: 0;
 	color: var(--ih-encre);
