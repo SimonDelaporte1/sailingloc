@@ -76,6 +76,11 @@
 	color: var(--ic-primary-dark);
 }
 
+/* Liens déjà visités du contenu éditorial et des questions fréquentes (Opquast 141). */
+.icademie-categorie :where(.icademie-categorie__editorial) a:visited {
+	color: #5b3f8c;
+}
+
 .icademie-categorie :where(a, button, input, select, summary, [tabindex]):focus-visible {
 	outline: 2px solid var(--ic-primary);
 	outline-offset: 2px;
@@ -247,7 +252,9 @@ html.icademie-categorie-panneau {
 }
 
 .icademie-categorie__crumb + .icademie-categorie__crumb::before {
+	/* Séparateur décoratif : texte de remplacement vide, non lu par les lecteurs d'écran (Opquast 189). */
 	content: "›";
+	content: "›" / "";
 	margin: 0 8px;
 	color: var(--ic-muted);
 }
@@ -2124,5 +2131,34 @@ html.icademie-categorie-panneau {
 
 	.icademie-categorie .icademie-categorie__readmore {
 		display: none !important;
+	}
+}
+
+/*
+ * Impression (Opquast 196) : l'en-tête de la page, les bateaux, le contenu éditorial et les
+ * questions fréquentes, sans les blocs de navigation (fil d'Ariane, pagination, « Afficher plus »,
+ * « Voir aussi ») ni les commandes de la liste (recherche, filtres, tri, photos suivantes).
+ */
+@media print {
+
+	.icademie-categorie :is(.icademie-categorie__breadcrumb, .icademie-categorie__text-search, .icademie-categorie__search, .icademie-categorie__sidebar, .icademie-categorie__dialog, .icademie-categorie__filters-open, .icademie-categorie__clear, .icademie-categorie__sort, .icademie-categorie__pagination, .icademie-categorie__more-bar, .icademie-categorie__more-link, .icademie-categorie__readmore, .icademie-categorie__links, .icademie-categorie__photo-nav, .icademie-categorie__photo-dots) {
+		display: none !important;
+	}
+
+	/* Sans la colonne des filtres, les bateaux prennent toute la largeur. */
+	.icademie-categorie__listing.has-filters {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	/* Texte replié sur smartphone et réponses des questions fermées : imprimés en entier. */
+	.icademie-categorie.has-js .icademie-categorie__prose.is-collapsible:not(.is-expanded) {
+		max-height: none !important;
+		overflow: visible !important;
+		-webkit-mask-image: none !important;
+		mask-image: none !important;
+	}
+
+	.icademie-categorie__faq-item::details-content {
+		content-visibility: visible;
 	}
 }
