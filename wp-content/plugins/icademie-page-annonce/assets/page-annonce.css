@@ -2074,8 +2074,14 @@ html.icademie-annonce-barre body {
 		flex-basis: 300px;
 	}
 
-	.icademie-annonce__similar-nav {
-		display: none;
+	/*
+	 * Flèches gardées avec une souris ou un pavé tactile (sans elles, les cartes ne défilent pas) ;
+	 * écrans seulement tactiles : on fait glisser les cartes, avec les points.
+	 */
+	@media (hover: none) and (pointer: coarse) {
+		.icademie-annonce__similar-nav {
+			display: none;
+		}
 	}
 
 	.icademie-annonce.has-js .icademie-annonce__dots {
