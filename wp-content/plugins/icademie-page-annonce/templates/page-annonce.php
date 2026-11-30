@@ -217,7 +217,13 @@ $star      = call_user_func( $icon, 'star', 16 );
 						<?php /* translators: %s: montant total. */ ?>
 						data-announce-one="<?php echo esc_attr__( 'Total TTC : %s pour 1 jour.', 'icademie-page-annonce' ); ?>"
 						data-error-booked="<?php echo esc_attr__( 'Ces dates comprennent des jours déjà réservés. Choisissez d\'autres dates dans le calendrier des disponibilités.', 'icademie-page-annonce' ); ?>"
-						data-error-order="<?php echo esc_attr__( 'La date de retour doit être le jour du départ ou après.', 'icademie-page-annonce' ); ?>">
+						data-error-order="<?php echo esc_attr__( 'La date de retour doit être le jour du départ ou après.', 'icademie-page-annonce' ); ?>"
+						data-error-missing="<?php echo esc_attr__( 'Choisissez vos dates de départ et de retour.', 'icademie-page-annonce' ); ?>"
+						<?php /* Calendrier sous les dates (script), jours déjà réservés barrés. */ ?>
+						data-picker-label="<?php echo esc_attr__( 'Choisir les dates', 'icademie-page-annonce' ); ?>"
+						data-picker-start="<?php echo esc_attr__( 'Choisissez le jour du départ.', 'icademie-page-annonce' ); ?>"
+						data-picker-empty="<?php echo esc_attr__( 'Choisir', 'icademie-page-annonce' ); ?>"
+						data-picker-close="<?php echo esc_attr__( 'Fermer le calendrier', 'icademie-page-annonce' ); ?>">
 						<div class="icademie-annonce__booking-main">
 						<?php echo $price_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Prix mis en forme par WooCommerce, échappé ci-dessus. ?>
 						<?php if ( $booking['rental'] ) : ?>
@@ -232,18 +238,6 @@ $star      = call_user_func( $icon, 'star', 16 );
 								</p>
 							</div>
 							<p class="icademie-annonce__error" id="<?php echo esc_attr( $uid ); ?>-dates-erreur" data-dates-error hidden></p>
-
-							<?php if ( $booking['max'] > 0 ) : ?>
-								<p class="icademie-annonce__field">
-									<label for="<?php echo esc_attr( $uid ); ?>-passagers"><?php esc_html_e( 'Passagers', 'icademie-page-annonce' ); ?></label>
-									<select class="icademie-annonce__input" id="<?php echo esc_attr( $uid ); ?>-passagers" name="<?php echo esc_attr( Icademie_Annonce_Reservation::FIELD_PASSENGERS ); ?>">
-										<?php for ( $i = 1; $i <= $booking['max']; $i++ ) : ?>
-											<?php /* translators: %s: nombre de passagers. */ ?>
-											<option value="<?php echo (int) $i; ?>"<?php selected( $booking['passengers'], $i ); ?>><?php echo esc_html( sprintf( _n( '%s passager', '%s passagers', $i, 'icademie-page-annonce' ), number_format_i18n( $i ) ) ); ?></option>
-										<?php endfor; ?>
-									</select>
-								</p>
-							<?php endif; ?>
 						<?php endif; ?>
 						</div>
 

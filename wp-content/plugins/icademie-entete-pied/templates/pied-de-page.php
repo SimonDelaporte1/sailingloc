@@ -81,11 +81,14 @@ $contact = $data['contact'];
 		</div>
 
 		<div class="icademie-pied__bottom">
-			<?php if ( $data['legal'] ) : ?>
+			<?php if ( $data['legal'] || '' !== $data['legal_code'] ) : ?>
 				<ul class="icademie-pied__legal" aria-label="<?php esc_attr_e( 'Informations légales', 'icademie-entete-pied' ); ?>">
 					<?php foreach ( $data['legal'] as $link ) : ?>
 						<li><a href="<?php echo esc_url( $link['url'] ); ?>"><?php echo esc_html( $link['label'] ); ?></a></li>
 					<?php endforeach; ?>
+					<?php if ( '' !== $data['legal_code'] ) : ?>
+						<li><?php echo $data['legal_code']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Code des réglages, saisi par un administrateur et nettoyé à l'enregistrement. ?></li>
+					<?php endif; ?>
 				</ul>
 			<?php endif; ?>
 			<p class="icademie-pied__copyright">© <?php echo esc_html( $data['year'] . ' ' . $logo['name'] ); ?></p>

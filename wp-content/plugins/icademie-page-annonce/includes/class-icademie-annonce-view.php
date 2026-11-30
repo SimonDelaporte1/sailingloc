@@ -342,12 +342,10 @@ final class Icademie_Annonce_View {
 		$today   = current_datetime()->format( 'Y-m-d' );
 
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Ajout au panier refusé : on réaffiche les choix.
-		$start      = Icademie_Annonce_Reservation::clean_date( isset( $_POST['icademie_date_debut'] ) ? sanitize_text_field( wp_unslash( $_POST['icademie_date_debut'] ) ) : '' );
-		$end        = Icademie_Annonce_Reservation::clean_date( isset( $_POST['icademie_date_fin'] ) ? sanitize_text_field( wp_unslash( $_POST['icademie_date_fin'] ) ) : '' );
-		$passengers = isset( $_POST[ Icademie_Annonce_Reservation::FIELD_PASSENGERS ] ) ? absint( $_POST[ Icademie_Annonce_Reservation::FIELD_PASSENGERS ] ) : 0;
+		$start = Icademie_Annonce_Reservation::clean_date( isset( $_POST['icademie_date_debut'] ) ? sanitize_text_field( wp_unslash( $_POST['icademie_date_debut'] ) ) : '' );
+		$end   = Icademie_Annonce_Reservation::clean_date( isset( $_POST['icademie_date_fin'] ) ? sanitize_text_field( wp_unslash( $_POST['icademie_date_fin'] ) ) : '' );
 		// phpcs:enable
 
-		$max        = Icademie_Annonce_Reservation::max_passengers( $product );
 		$conditions = Icademie_Annonce_Conditions::values( $product->get_id() );
 		$licence    = isset( $conditions['permis'] ) && in_array( $conditions['permis']['value'], array( 'cotier', 'fluvial', 'hauturier', 'experience' ), true ) ? $conditions['permis']['text'] : '';
 
@@ -361,8 +359,6 @@ final class Icademie_Annonce_View {
 			'deposit_text'  => null === $deposit ? '' : ( 0 === $deposit ? __( 'Sans caution', 'icademie-page-annonce' ) : Icademie_Annonce_Conditions::amount_text( $deposit ) ),
 			'fee_rate'      => Icademie_Annonce_Reservation::fee_rate(),
 			'licence'       => $licence,
-			'max'           => $max,
-			'passengers'    => $passengers ? min( $passengers, $max ? $max : $passengers ) : min( 2, max( 1, $max ) ),
 			'today'         => $today,
 			'start'         => $start,
 			'end'           => $end,

@@ -2271,6 +2271,7 @@ body.icademie-habillage-large .icademie-habillage > .wc-block-store-notices {
 
 /* Panier : liste des locations en carte blanche. */
 .icademie-habillage--tunnel .wc-block-cart__main {
+	height: fit-content;
 	padding: 8px 24px 16px;
 	border-radius: 8px;
 	background: var(--ih-blanc);

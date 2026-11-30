@@ -2,8 +2,8 @@
  * Icademie – Page annonce : partage, photos, réservation, calendrier des disponibilités, listes
  * repliées, carte et bateaux similaires.
  *
- * Amélioration progressive : sans ce script, le module de réservation s'envoie normalement (le total
- * est calculé par le panier), les photos s'ouvrent en grand dans le navigateur, les dates déjà
+ * Amélioration progressive : sans ce script, le module de réservation s'envoie normalement (champs de
+ * date du navigateur, sans les jours déjà réservés ; le total est calculé par le panier), les photos s'ouvrent en grand dans le navigateur, les dates déjà
  * réservées sont listées en texte, les équipements, la description et les avis sont affichés en
  * entier, et la carte reste un lien vers OpenStreetMap.
  */
@@ -148,6 +148,7 @@
 	initPhotos();
 	const booking = initBooking();
 	const calendar = initCalendar( booking );
+	initDatePicker( booking );
 	const bookingPanel = initBookingPanel();
 	initReadMore();
 	root.querySelectorAll( '[data-expand]' ).forEach( initExpand );
@@ -386,6 +387,8 @@
 		const net = form.querySelector( '[data-line-net]' );
 		const barDates = document.querySelector( '[data-bar-dates]' );
 		const listeners = [];
+		// Champs affichés : ceux du navigateur, ou les boutons du calendrier qui les remplacent.
+		const controls = [ startInput, endInput ];
 		let announceTimer = 0;
 
 		function money( amount ) {
@@ -431,11 +434,11 @@
 			error.textContent = message;
 			error.hidden = '' === message;
 			endInput.setCustomValidity( message );
-			[ startInput, endInput ].forEach( ( input ) => {
+			controls.forEach( ( control ) => {
 				if ( message ) {
-					input.setAttribute( 'aria-invalid', 'true' );
+					control.setAttribute( 'aria-invalid', 'true' );
 				} else {
-					input.removeAttribute( 'aria-invalid' );
+					control.removeAttribute( 'aria-invalid' );
 				}
 			} );
 
@@ -505,13 +508,30 @@
 
 			if ( ! error.hidden ) {
 				event.preventDefault();
-				endInput.focus();
+				controls[ 1 ].focus();
+				return;
+			}
+
+			// Champs du navigateur remplacés par le calendrier : dates manquantes signalées ici.
+			if ( form.noValidate && ( ! startInput.value || ! endInput.value ) ) {
+				event.preventDefault();
+				error.textContent = form.dataset.errorMissing;
+				error.hidden = false;
+				controls.forEach( ( control, index ) => {
+					if ( ! [ startInput, endInput ][ index ].value ) {
+						control.setAttribute( 'aria-invalid', 'true' );
+					}
+				} );
+				controls[ startInput.value ? 1 : 0 ].focus();
 			}
 		} );
 
 		update();
 
 		return {
+			form,
+			startInput,
+			endInput,
 			booked,
 			today,
 			get start() {
@@ -535,18 +555,24 @@
 			onChange( listener ) {
 				listeners.push( listener );
 			},
+			/**
+			 * Champs affichés à la place de ceux du navigateur (erreurs, focus).
+			 *
+			 * @param {HTMLElement} start Départ.
+			 * @param {HTMLElement} end   Retour.
+			 */
+			useControls( start, end ) {
+				controls.splice( 0, 2, start, end );
+				update();
+			},
 		};
 	}
 
 	/**
-	 * Zone 9 : calendrier des disponibilités (2 mois, 1 sur smartphone). Jours déjà réservés barrés ;
-	 * un clic choisit le départ, un second le retour (champs du module de réservation).
-	 *
-	 * Clavier : un seul jour dans l'ordre de tabulation, flèches pour se déplacer, Page précédente /
-	 * suivante pour changer de mois.
+	 * Zone 9 : calendrier des disponibilités (2 mois, 1 sur smartphone).
 	 *
 	 * @param {Object|null} dates Module de réservation.
-	 * @return {Object|null} resize().
+	 * @return {Object|null} Calendrier (voir createCalendar).
 	 */
 	function initCalendar( dates ) {
 		const node = root.querySelector( '[data-calendar]' );
@@ -555,9 +581,31 @@
 			return null;
 		}
 
-		const status = root.querySelector( '[data-calendar-status]' );
-		const booked = dates ? dates.booked : new Set( JSON.parse( node.dataset.booked || '[]' ) );
-		const today = node.dataset.today;
+		return createCalendar( node, dates, { status: root.querySelector( '[data-calendar-status]' ) } );
+	}
+
+	/**
+	 * Calendrier : jours déjà réservés barrés ; un clic choisit le départ, un second le retour (champs
+	 * du module de réservation). Celui des disponibilités (zone 9) et celui du module (sous les dates).
+	 *
+	 * Clavier : un seul jour dans l'ordre de tabulation, flèches pour se déplacer, Page précédente /
+	 * suivante pour changer de mois.
+	 *
+	 * @param {HTMLElement} node    Conteneur des mois.
+	 * @param {Object|null} dates   Module de réservation.
+	 * @param {Object}      options status (annonces), labels (textes et jours réservés : attributs
+	 *                              data du calendrier des disponibilités), count() (nombre de mois),
+	 *                              prefix (identifiants des mois), active() (affiché ?), mode()
+	 *                              (« start » : le clic choisit le départ ; « end » : le retour),
+	 *                              onStart( day ), onRange( start, end ).
+	 * @return {Object} render( focusDay ), show( day ), focus(), clear(), resize().
+	 */
+	function createCalendar( node, dates, options ) {
+		const status = options.status;
+		const labels = options.labels || node.dataset;
+		const prefix = options.prefix || 'icademie-annonce-mois-';
+		const booked = dates ? dates.booked : new Set( JSON.parse( labels.booked || '[]' ) );
+		const today = labels.today;
 		const first = today.slice( 0, 8 ) + '01';
 		const last = monthAdd( first, 23 );
 		const monthTitle = new Intl.DateTimeFormat( locale, { month: 'long', year: 'numeric', timeZone: 'UTC' } );
@@ -595,7 +643,7 @@
 				span.className = 'icademie-annonce__day ' + ( day < today ? 'is-past' : 'is-booked' );
 				span.textContent = number;
 				sr.className = 'icademie-annonce__sr';
-				sr.textContent = ', ' + ( day < today ? node.dataset.labelPast : node.dataset.labelBooked );
+				sr.textContent = ', ' + ( day < today ? labels.labelPast : labels.labelBooked );
 				span.append( sr );
 				return span;
 			}
@@ -605,9 +653,9 @@
 			let suffix = '';
 
 			if ( dates && day === dates.start ) {
-				suffix = ', ' + node.dataset.labelStart;
+				suffix = ', ' + labels.labelStart;
 			} else if ( dates && day === dates.end ) {
-				suffix = ', ' + node.dataset.labelEnd;
+				suffix = ', ' + labels.labelEnd;
 			}
 
 			button.type = 'button';
@@ -633,7 +681,7 @@
 			button.disabled = disabled;
 			button.dataset.monthStep = String( delta );
 			button.innerHTML = '<svg class="icademie-annonce__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' + ( delta < 0 ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6' ) + '"/></svg>';
-			button.setAttribute( 'aria-label', delta < 0 ? node.dataset.labelPrev : node.dataset.labelNext );
+			button.setAttribute( 'aria-label', delta < 0 ? labels.labelPrev : labels.labelNext );
 			return button;
 		}
 
@@ -642,7 +690,7 @@
 			const head = document.createElement( 'div' );
 			const title = document.createElement( 'h3' );
 			const table = document.createElement( 'table' );
-			const id = 'icademie-annonce-mois-' + start;
+			const id = prefix + start;
 			const date = parseDate( start );
 
 			wrapper.className = 'icademie-annonce__month';
@@ -700,7 +748,7 @@
 		}
 
 		function render( focusDay ) {
-			count = isPhone() ? 1 : 2;
+			count = options.count ? options.count() : ( isPhone() ? 1 : 2 );
 
 			if ( monthAdd( month, count - 1 ) > last ) {
 				month = monthAdd( last, 1 - count );
@@ -750,20 +798,33 @@
 
 			const start = dates.start;
 			const end = dates.end;
+			const mode = options.mode ? options.mode() : '';
+			// Retour : après un départ, sans retour choisi (ou pour remplacer le retour, mode « end »).
+			const pickEnd = 'start' !== mode && start && day >= start && ( ! end || 'end' === mode );
 
-			if ( ! start || end || day < start ) {
+			focus = day;
+
+			if ( ! pickEnd ) {
 				dates.set( day, '' );
-				status.textContent = sprintf( node.dataset.statusStart, mediumDate.format( parseDate( day ) ) );
+				status.textContent = sprintf( labels.statusStart, mediumDate.format( parseDate( day ) ) );
+
+				if ( options.onStart ) {
+					options.onStart( day );
+				}
 			} else if ( dates.hasBooked( start, day ) ) {
-				status.textContent = node.dataset.statusBooked;
+				status.textContent = labels.statusBooked;
 			} else {
 				dates.set( start, day );
 
 				const days = countDays( start, day );
-				status.textContent = 1 === days ? sprintf( node.dataset.statusOne, mediumDate.format( parseDate( day ) ) ) : sprintf( node.dataset.statusRange, mediumDate.format( parseDate( start ) ), mediumDate.format( parseDate( day ) ), days.toLocaleString( locale ) );
+				status.textContent = 1 === days ? sprintf( labels.statusOne, mediumDate.format( parseDate( day ) ) ) : sprintf( labels.statusRange, mediumDate.format( parseDate( start ) ), mediumDate.format( parseDate( day ) ), days.toLocaleString( locale ) );
+
+				if ( options.onRange ) {
+					options.onRange( start, day );
+					return;
+				}
 			}
 
-			focus = day;
 			render( day );
 		}
 
@@ -863,7 +924,7 @@
 		if ( dates ) {
 			// Dates saisies dans le module : le calendrier les affiche.
 			dates.onChange( ( start ) => {
-				if ( node.contains( document.activeElement ) ) {
+				if ( ( options.active && ! options.active() ) || node.contains( document.activeElement ) ) {
 					return;
 				}
 
@@ -875,15 +936,211 @@
 			} );
 		}
 
-		render();
+		if ( ! options.active || options.active() ) {
+			render();
+		}
 
 		return {
+			render,
+			show,
+			/** Focus sur le jour actif (le seul dans l'ordre de tabulation). */
+			focus() {
+				const button = node.querySelector( 'button[data-day][tabindex="0"]' );
+
+				if ( button ) {
+					button.focus();
+				}
+			},
+			clear() {
+				node.replaceChildren();
+			},
 			resize() {
-				if ( ( isPhone() ? 1 : 2 ) !== count ) {
+				if ( ( options.count ? options.count() : ( isPhone() ? 1 : 2 ) ) !== count ) {
 					render();
 				}
 			},
 		};
+	}
+
+	/**
+	 * Module de réservation : calendrier sous les champs Départ et Retour, jours déjà réservés barrés
+	 * (le calendrier du navigateur, ouvert par un champ de date, ne peut pas les montrer).
+	 *
+	 * Les champs de date restent dans le formulaire, masqués : ils gardent les dates envoyées. À
+	 * l'écran, chacun est remplacé par un bouton (même libellé) qui ouvre le calendrier : un clic
+	 * choisit le départ, un second le retour, puis le calendrier se referme. Échap, un clic à côté
+	 * ou la touche Tab hors du calendrier le referment aussi ; le focus revient au bouton.
+	 *
+	 * @param {Object|null} dates Module de réservation.
+	 */
+	function initDatePicker( dates ) {
+		const source = root.querySelector( '[data-calendar]' );
+		const form = dates && dates.form;
+		const wrapper = form && form.querySelector( '.icademie-annonce__dates' );
+
+		if ( ! source || ! wrapper ) {
+			return;
+		}
+
+		const inputs = { start: dates.startInput, end: dates.endInput };
+		const buttons = {};
+		const fieldDate = new Intl.DateTimeFormat( locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' } );
+		const picker = document.createElement( 'div' );
+		const head = document.createElement( 'div' );
+		const hint = document.createElement( 'p' );
+		const close = document.createElement( 'button' );
+		const months = document.createElement( 'div' );
+		const legend = root.querySelector( '.icademie-annonce__legend' );
+		let mode = 'start';
+		let opener = null;
+
+		picker.className = 'icademie-annonce__picker';
+		picker.id = inputs.start.id + '-calendrier';
+		picker.hidden = true;
+		picker.setAttribute( 'role', 'dialog' );
+		picker.setAttribute( 'aria-label', form.dataset.pickerLabel );
+		head.className = 'icademie-annonce__picker-head';
+		hint.className = 'icademie-annonce__picker-hint';
+		hint.setAttribute( 'role', 'status' );
+		close.type = 'button';
+		close.className = 'icademie-annonce__close';
+		close.setAttribute( 'aria-label', form.dataset.pickerClose );
+		close.innerHTML = '<svg class="icademie-annonce__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+		months.className = 'icademie-annonce__picker-months';
+		head.append( hint, close );
+		picker.append( head, months );
+
+		if ( legend ) {
+			picker.append( legend.cloneNode( true ) );
+		}
+
+		wrapper.append( picker );
+
+		[ 'start', 'end' ].forEach( ( key ) => {
+			const input = inputs[ key ];
+			const label = form.querySelector( 'label[for="' + input.id + '"]' );
+			const button = document.createElement( 'button' );
+			const value = document.createElement( 'span' );
+
+			// Nom du bouton : libellé du champ, puis date choisie (« Départ 5 déc. 2026 »).
+			label.id = label.id || input.id + '-libelle';
+			value.className = 'icademie-annonce__date-value';
+			value.id = input.id + '-valeur';
+			button.type = 'button';
+			button.className = 'icademie-annonce__input icademie-annonce__date-button';
+			button.id = input.id;
+			button.dataset.dateButton = key;
+			button.setAttribute( 'aria-labelledby', label.id + ' ' + value.id );
+			button.setAttribute( 'aria-haspopup', 'dialog' );
+			button.setAttribute( 'aria-expanded', 'false' );
+			button.setAttribute( 'aria-controls', picker.id );
+
+			if ( input.hasAttribute( 'aria-describedby' ) ) {
+				button.setAttribute( 'aria-describedby', input.getAttribute( 'aria-describedby' ) );
+			}
+
+			button.append( value );
+			button.insertAdjacentHTML( 'beforeend', '<svg class="icademie-annonce__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>' );
+			input.removeAttribute( 'id' );
+			input.hidden = true;
+			input.after( button );
+			button.addEventListener( 'click', () => {
+				if ( ! picker.hidden && opener === button ) {
+					closePicker( true );
+				} else {
+					openPicker( key, button );
+				}
+			} );
+			buttons[ key ] = button;
+		} );
+
+		// Dates manquantes : signalées par le module à l'envoi (les champs masqués ne le peuvent pas).
+		form.noValidate = true;
+
+		const calendar = createCalendar( months, dates, {
+			status: hint,
+			labels: source.dataset,
+			prefix: 'icademie-annonce-choix-',
+			count: () => 1,
+			active: () => ! picker.hidden,
+			mode: () => mode,
+			onStart() {
+				mode = 'end';
+			},
+			onRange() {
+				closePicker( true, buttons.end );
+			},
+		} );
+
+		/** Dates des boutons, état du calendrier. */
+		function sync() {
+			Object.keys( buttons ).forEach( ( key ) => {
+				const date = parseDate( inputs[ key ].value );
+
+				buttons[ key ].querySelector( '.icademie-annonce__date-value' ).textContent = date ? fieldDate.format( date ) : form.dataset.pickerEmpty;
+				buttons[ key ].classList.toggle( 'is-empty', ! date );
+				buttons[ key ].setAttribute( 'aria-expanded', picker.hidden ? 'false' : 'true' );
+			} );
+		}
+
+		function openPicker( key, from ) {
+			mode = 'end' === key && dates.start ? 'end' : 'start';
+			opener = from;
+			picker.hidden = false;
+			hint.textContent = 'end' === mode ? sprintf( source.dataset.statusStart, mediumDate.format( parseDate( dates.start ) ) ) : form.dataset.pickerStart;
+
+			const wanted = 'end' === mode ? dates.end || dates.start : dates.start;
+			const day = wanted && wanted >= dates.today ? wanted : dates.today;
+
+			calendar.show( day );
+			calendar.render( day );
+			calendar.focus();
+			sync();
+			document.addEventListener( 'pointerdown', outside, true );
+		}
+
+		function closePicker( restore, target ) {
+			if ( picker.hidden ) {
+				return;
+			}
+
+			picker.hidden = true;
+			calendar.clear();
+			sync();
+			document.removeEventListener( 'pointerdown', outside, true );
+
+			if ( restore ) {
+				( target || opener ).focus();
+			}
+		}
+
+		function outside( event ) {
+			if ( ! wrapper.contains( event.target ) ) {
+				closePicker( false );
+			}
+		}
+
+		close.addEventListener( 'click', () => closePicker( true ) );
+
+		// Échap : ferme le calendrier seulement (pas la fenêtre du module sur smartphone).
+		picker.addEventListener( 'keydown', ( event ) => {
+			if ( 'Escape' === event.key ) {
+				event.preventDefault();
+				event.stopPropagation();
+				closePicker( true );
+			}
+		} );
+
+		// Tab hors du calendrier et des champs de dates.
+		wrapper.addEventListener( 'focusout', ( event ) => {
+			if ( event.relatedTarget && ! wrapper.contains( event.relatedTarget ) ) {
+				closePicker( false );
+			}
+		} );
+
+		dates.onChange( sync );
+		dates.useControls( buttons.start, buttons.end );
+		sync();
 	}
 
 	/**
@@ -908,7 +1165,7 @@
 				body.append( card );
 			},
 			onOpen() {
-				const field = card.querySelector( 'input:not([type="hidden"]), select, button' );
+				const field = card.querySelector( 'input:not([type="hidden"]):not([hidden]), select, button' );
 
 				if ( field ) {
 					field.focus();
@@ -924,7 +1181,7 @@
 
 		bar.querySelector( '[data-booking-open]' ).addEventListener( 'click', ( event ) => panel.open( event.currentTarget ) );
 
-		// Après un refus de réservation (dates, passagers), le module rouvre avec le message.
+		// Après un refus de réservation (dates), le module rouvre avec le message.
 		const notices = document.querySelector( '.woocommerce-error, .wc-block-components-notice-banner.is-error' );
 
 		function resize() {

@@ -774,15 +774,17 @@ final class Icademie_Entete_Pied_View {
 		}
 
 		return array(
-			'logo'     => self::logo(),
-			'home'     => home_url( '/' ),
-			'baseline' => Icademie_Entete_Pied_Settings::get( 'baseline', (string) get_bloginfo( 'description' ) ),
-			'contact'  => self::contact_details(),
-			'columns'  => $columns,
-			'legal'    => $legal,
-			'lang'     => Icademie_Entete_Pied_Settings::get( 'langue_longue', 'Français · €' ),
-			'payments' => Icademie_Entete_Pied_Settings::get( 'paiements' ),
-			'year'     => wp_date( 'Y' ),
+			'logo'       => self::logo(),
+			'home'       => home_url( '/' ),
+			'baseline'   => Icademie_Entete_Pied_Settings::get( 'baseline', (string) get_bloginfo( 'description' ) ),
+			'contact'    => self::contact_details(),
+			'columns'    => $columns,
+			'legal'      => $legal,
+			// Code des réglages ajouté à la suite des liens légaux (lien qui rouvre le bandeau de cookies…).
+			'legal_code' => Icademie_Entete_Pied_Settings::get( 'legal_code' ),
+			'lang'       => Icademie_Entete_Pied_Settings::get( 'langue_longue', 'Français · €' ),
+			'payments'   => Icademie_Entete_Pied_Settings::get( 'paiements' ),
+			'year'       => wp_date( 'Y' ),
 		);
 	}
 }

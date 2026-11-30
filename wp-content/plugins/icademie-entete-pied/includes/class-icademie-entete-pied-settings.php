@@ -164,6 +164,7 @@ final class Icademie_Entete_Pied_Settings {
 			'paiements'     => isset( $input['paiements'] ) ? sanitize_text_field( (string) $input['paiements'] ) : '',
 			'colonnes'      => array(),
 			'legal'         => self::sanitize_links( isset( $input['legal'] ) ? $input['legal'] : array(), self::LEGAL_LINKS ),
+			'legal_code'    => self::sanitize_code( isset( $input['legal_code'] ) ? $input['legal_code'] : '' ),
 		);
 
 		for ( $i = 0; $i < self::COLUMNS; $i++ ) {
@@ -208,6 +209,21 @@ final class Icademie_Entete_Pied_Settings {
 		}
 
 		return $links;
+	}
+
+	/**
+	 * Code HTML à la suite des liens légaux (lien qui rouvre le bandeau de cookies…).
+	 *
+	 * Gardé tel quel, JavaScript compris (attribut « onclick », balise script), pour qui peut
+	 * publier du HTML non filtré (les administrateurs) ; sinon nettoyé comme le contenu d'un article.
+	 *
+	 * @param mixed $code Code envoyé.
+	 * @return string
+	 */
+	private static function sanitize_code( $code ) {
+		$code = trim( is_string( $code ) ? $code : '' );
+
+		return current_user_can( 'unfiltered_html' ) ? $code : wp_kses_post( $code );
 	}
 
 	/**
@@ -396,6 +412,19 @@ final class Icademie_Entete_Pied_Settings {
 
 				<h3><?php esc_html_e( 'Liens légaux (bas du pied de page)', 'icademie-entete-pied' ); ?></h3>
 				<?php self::link_rows( '[legal]', $legal, self::LEGAL_LINKS, __( 'Liens légaux', 'icademie-entete-pied' ) ); ?>
+				<p style="max-width:720px">
+					<label for="icademie-pied-legal-code"><strong><?php esc_html_e( 'Code HTML à la suite des liens légaux', 'icademie-entete-pied' ); ?></strong></label>
+					<textarea id="icademie-pied-legal-code" class="large-text code" rows="3" name="<?php echo esc_attr( self::OPTION . '[legal_code]' ); ?>" placeholder="<?php echo esc_attr( '<a href="#" onclick="window.Cookiebot.show(); return false;">' . __( 'Paramètres des cookies', 'icademie-entete-pied' ) . '</a>' ); ?>" aria-describedby="icademie-pied-legal-code-aide"><?php echo esc_textarea( self::get( 'legal_code' ) ); ?></textarea>
+				</p>
+				<p class="description" id="icademie-pied-legal-code-aide" style="max-width:720px">
+					<?php
+					if ( current_user_can( 'unfiltered_html' ) ) {
+						esc_html_e( 'Ajouté en dernier dans la liste des liens légaux (après le plan du site), avec leur présentation : par exemple le lien qui rouvre le bandeau de cookies. Enregistré tel quel, JavaScript compris (attribut onclick, balise script). Vide : rien n\'est ajouté.', 'icademie-entete-pied' );
+					} else {
+						esc_html_e( 'Ajouté en dernier dans la liste des liens légaux (après le plan du site), avec leur présentation. Votre compte ne peut pas enregistrer de JavaScript : les scripts et les attributs onclick sont retirés. Vide : rien n\'est ajouté.', 'icademie-entete-pied' );
+					}
+					?>
+				</p>
 				<?php if ( null === self::columns() ) : ?>
 					<p class="description"><?php esc_html_e( 'Colonnes et liens proposés d\'après le site (boutique, catégories, pages Contact et Mon compte…) tant qu\'ils n\'ont pas été enregistrés. Une ligne sans libellé ou sans adresse n\'est pas affichée.', 'icademie-entete-pied' ); ?></p>
 				<?php endif; ?>
