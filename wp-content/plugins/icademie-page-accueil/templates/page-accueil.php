@@ -366,15 +366,29 @@ $rating_format = __( '%s sur 5', 'icademie-page-accueil' );
 						?>
 					</p>
 				<?php endif; ?>
-				<?php if ( '' !== $reviews['url'] ) : ?>
-					<a class="icademie-accueil__section-link" href="<?php echo esc_url( $reviews['url'] ); ?>">
-						<?php esc_html_e( 'Tous les avis', 'icademie-page-accueil' ); ?>
-						<?php echo call_user_func( $icon, 'arrow-right', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG fixe. ?>
-					</a>
-				<?php endif; ?>
+				<?php /* « Tous les avis » et flèches groupés à droite de l'en-tête (passent ensemble à la ligne). */ ?>
+				<div class="icademie-accueil__section-tools">
+					<?php if ( '' !== $reviews['url'] ) : ?>
+						<a class="icademie-accueil__section-link" href="<?php echo esc_url( $reviews['url'] ); ?>">
+							<?php esc_html_e( 'Tous les avis', 'icademie-page-accueil' ); ?>
+							<?php echo call_user_func( $icon, 'arrow-right', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG fixe. ?>
+						</a>
+					<?php endif; ?>
+					<?php /* Flèches, comme les bateaux à la une : affichées par le script quand les avis débordent. */ ?>
+					<div class="icademie-accueil__carousel-nav" data-carousel-nav hidden>
+						<button type="button" class="icademie-accueil__round" aria-controls="icademie-accueil-avis" data-carousel-prev>
+							<?php echo call_user_func( $icon, 'chevron-left', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG fixe. ?>
+							<span class="icademie-accueil__sr"><?php esc_html_e( 'Avis précédents', 'icademie-page-accueil' ); ?></span>
+						</button>
+						<button type="button" class="icademie-accueil__round" aria-controls="icademie-accueil-avis" data-carousel-next>
+							<?php echo call_user_func( $icon, 'chevron-right', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG fixe. ?>
+							<span class="icademie-accueil__sr"><?php esc_html_e( 'Avis suivants', 'icademie-page-accueil' ); ?></span>
+						</button>
+					</div>
+				</div>
 			</div>
 			<?php // Les avis ne contiennent pas de lien : la liste reçoit le focus pour défiler au clavier quand elle déborde. ?>
-			<ul class="icademie-accueil__track icademie-accueil__reviews-list" aria-labelledby="icademie-accueil-avis-titre" tabindex="0" data-carousel-track>
+			<ul class="icademie-accueil__track icademie-accueil__reviews-list" id="icademie-accueil-avis" aria-labelledby="icademie-accueil-avis-titre" tabindex="0" data-carousel-track>
 				<?php foreach ( $reviews['items'] as $review ) : ?>
 					<li class="icademie-accueil__track-item">
 						<figure class="icademie-accueil__review">

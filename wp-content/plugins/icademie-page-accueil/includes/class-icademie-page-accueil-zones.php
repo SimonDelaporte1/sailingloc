@@ -25,7 +25,7 @@ final class Icademie_Page_Accueil_Zones {
 	/** Nombre d'éléments affichés. */
 	const BOATS_LIMIT        = 8;
 	const DESTINATIONS_LIMIT = 5;
-	const REVIEWS_LIMIT      = 3;
+	const REVIEWS_LIMIT      = 9; // Carrousel : 3 avis visibles sur ordinateur, flèches pour les suivants.
 
 	/**
 	 * Données de toutes les zones.

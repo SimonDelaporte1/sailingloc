@@ -586,6 +586,20 @@
 	margin-left: auto;
 }
 
+/* Avis : « Tous les avis » et flèches groupés à droite de l'en-tête, à la ligne ensemble. */
+.icademie-accueil__section-tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px 16px;
+	margin-left: auto;
+}
+
+.icademie-accueil .icademie-accueil__section-tools > * {
+	margin-left: 0;
+}
+
 .icademie-accueil .icademie-accueil__round {
 	display: grid;
 	place-items: center;
@@ -1370,8 +1384,15 @@
 		gap: 16px;
 	}
 
-	.icademie-accueil__carousel-nav {
-		display: none !important;
+	/*
+	 * Flèches gardées avec une souris ou un pavé tactile (sans elles, les cartes ne défilent pas),
+	 * comme les bateaux similaires de la fiche ; écrans seulement tactiles : on fait glisser les
+	 * cartes, avec les points.
+	 */
+	@media (hover: none) and (pointer: coarse) {
+		.icademie-accueil__carousel-nav {
+			display: none !important;
+		}
 	}
 
 	.icademie-accueil__dots {
