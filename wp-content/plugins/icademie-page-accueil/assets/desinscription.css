@@ -45,6 +45,12 @@
 	color: var(--ih-balise, #b83a24);
 }
 
+/* Erreur (charte) : jamais la couleur seule, icône et texte. Icône décorative, non lue. */
+.icademie-desinscription__message--erreur::before {
+	content: "⚠ ";
+	content: "⚠ " / "";
+}
+
 .icademie-desinscription__legende {
 	color: var(--ih-encre-muted, #4a5866);
 	font-size: 14px;

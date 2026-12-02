@@ -753,6 +753,76 @@ body.icademie-habillage-large .icademie-habillage .icademie-habillage__contenu {
 	min-width: 0;
 }
 
+/*
+ * Messages des formulaires Gutena Forms (inscription au permis côtier) : vert #d8eacc et rouge
+ * #ffd3d3 de l'extension, texte noir et icônes #46841e / #c51919 en image. Charte : confirmation
+ * varech sur varech-soft, erreur balise sur balise-soft, icône au trait de la couleur du texte. Les
+ * couleurs du bloc sont en style en ligne et en classes « has-…-color » de WordPress (« !important »),
+ * d'où !important.
+ */
+.icademie-habillage .wp-block-gutena-forms :is(.wp-block-gutena-form-confirm-msg, .wp-block-gutena-form-error-msg) > .wp-block-group {
+	gap: 10px;
+	border-radius: 8px !important;
+	padding: 12px 16px !important;
+}
+
+.icademie-habillage .wp-block-gutena-forms .wp-block-gutena-form-confirm-msg > .wp-block-group {
+	background-color: var(--ih-varech-soft) !important;
+	color: var(--ih-varech);
+}
+
+.icademie-habillage .wp-block-gutena-forms .wp-block-gutena-form-error-msg > .wp-block-group {
+	background-color: var(--ih-balise-soft) !important;
+	color: var(--ih-balise);
+}
+
+.icademie-habillage .wp-block-gutena-forms :is(.wp-block-gutena-form-confirm-msg, .wp-block-gutena-form-error-msg) > .wp-block-group p {
+	color: inherit !important;
+	font-size: 15px !important;
+	font-weight: 700 !important;
+	line-height: 22px !important;
+}
+
+.icademie-habillage .wp-block-gutena-forms :is(.wp-block-gutena-form-confirm-msg, .wp-block-gutena-form-error-msg) > .wp-block-group > .form-message-icon {
+	flex: none;
+	width: 20px;
+	height: 20px;
+	margin: 0;
+	background-color: currentColor;
+	-webkit-mask: var(--ih-message-icone) center / contain no-repeat;
+	mask: var(--ih-message-icone) center / contain no-repeat;
+}
+
+.icademie-habillage .wp-block-gutena-forms :is(.wp-block-gutena-form-confirm-msg, .wp-block-gutena-form-error-msg) > .wp-block-group > .form-message-icon img {
+	visibility: hidden;
+}
+
+.icademie-habillage .wp-block-gutena-forms .wp-block-gutena-form-confirm-msg {
+	--ih-message-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+}
+
+.icademie-habillage .wp-block-gutena-forms .wp-block-gutena-form-error-msg {
+	--ih-message-icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v4M12 16h.01'/%3E%3C/svg%3E");
+}
+
+/*
+ * Simulateur de revenus (bloc HTML de l'article « Amortissez votre bateau ») : ses couleurs sont des
+ * variables « --sl-… » posées sur « .slsim ». Elles prennent ici les jetons de la charte : encre,
+ * manche pour l'action et le choix en cours, écume pour le panneau de résultat. « Frais couverts »
+ * n'est ni écologique ni une confirmation : manche-strong (avec la coche et le texte) au lieu du vert.
+ */
+.icademie-habillage .slsim {
+	--sl-ink: var(--ih-encre);
+	--sl-muted: var(--ih-encre-muted);
+	--sl-line: var(--ih-trait);
+	--sl-soft: var(--ih-ecume);
+	--sl-card: var(--ih-blanc);
+	--sl-accent: var(--ih-manche);
+	--sl-accent-soft: var(--ih-ecume);
+	--sl-ok: var(--ih-manche-strong);
+	--sl-ok-soft: var(--ih-blanc);
+}
+
 /* ------------------------------------------------------------------------------------------------
  * Cartes d'articles (listes, articles liés), pagination, liste vide.
  * --------------------------------------------------------------------------------------------- */
@@ -2833,7 +2903,8 @@ body.icademie-habillage-large .icademie-habillage > .wc-block-store-notices {
 	text-decoration: none;
 }
 
-/* Instantané des ventes : tuiles écume, sable et varech (au lieu des pastels), chiffres encre. */
+/* Instantané des ventes : tuiles écume (au lieu des pastels), icônes manche ou encre, chiffres encre.
+ * Pas de sable ni de varech : réservés à l'évasion et à l'écologie (charte). */
 .icademie-habillage .wcvendors-pro-dashboard-wrapper .wcv-section {
 	border: 0;
 	border-radius: 8px;
@@ -2847,14 +2918,6 @@ body.icademie-habillage-large .icademie-habillage > .wc-block-store-notices {
 	color: var(--ih-encre);
 }
 
-.icademie-habillage .wcvendors-pro-dashboard-wrapper .wcv-sales-snapshot-item:nth-child(2) {
-	background: var(--ih-sable);
-}
-
-.icademie-habillage .wcvendors-pro-dashboard-wrapper .wcv-sales-snapshot-item:nth-child(3) {
-	background: var(--ih-varech-soft);
-}
-
 .icademie-habillage .wcvendors-pro-dashboard-wrapper .wcv-sales-snapshot-item-icon {
 	background: var(--ih-manche);
 	color: var(--ih-blanc);
@@ -2863,10 +2926,6 @@ body.icademie-habillage-large .icademie-habillage > .wc-block-store-notices {
 
 .icademie-habillage .wcvendors-pro-dashboard-wrapper .wcv-sales-snapshot-item:nth-child(2) .wcv-sales-snapshot-item-icon {
 	background: var(--ih-encre);
-}
-
-.icademie-habillage .wcvendors-pro-dashboard-wrapper .wcv-sales-snapshot-item:nth-child(3) .wcv-sales-snapshot-item-icon {
-	background: var(--ih-varech);
 }
 
 .icademie-habillage .wcvendors-pro-dashboard-wrapper .wcv-sales-snapshot-item-icon :is(svg, .wcv-icon) {
@@ -2891,24 +2950,12 @@ body.icademie-habillage-large .icademie-habillage > .wc-block-store-notices {
 	background: var(--ih-ecume);
 }
 
-.icademie-habillage .wcvendors-pro-dashboard-wrapper .wcv-section .wcv-sales-snapshot-content .wcv-sales-snapshot-item.gross-commissions {
-	background: var(--ih-sable);
-}
-
-.icademie-habillage .wcvendors-pro-dashboard-wrapper .wcv-section .wcv-sales-snapshot-content .wcv-sales-snapshot-item.total-orders {
-	background: var(--ih-varech-soft);
-}
-
 .icademie-habillage .wcvendors-pro-dashboard-wrapper .wcv-section .wcv-sales-snapshot-content .wcv-sales-snapshot-item:is(.gross-sales, .gross-commissions, .total-orders) .wcv-sales-snapshot-item-icon {
 	background: var(--ih-manche);
 }
 
 .icademie-habillage .wcvendors-pro-dashboard-wrapper .wcv-section .wcv-sales-snapshot-content .wcv-sales-snapshot-item.gross-commissions .wcv-sales-snapshot-item-icon {
 	background: var(--ih-encre);
-}
-
-.icademie-habillage .wcvendors-pro-dashboard-wrapper .wcv-section .wcv-sales-snapshot-content .wcv-sales-snapshot-item.total-orders .wcv-sales-snapshot-item-icon {
-	background: var(--ih-varech);
 }
 
 .icademie-habillage .wcvendors-pro-dashboard-wrapper .wcv-store-setup-steps-wrapper .wcv-store-setup-content-wrapper .wcv-store-setup-steps .wcv-store-setup-step.current .wcv-store-setup-step-content {

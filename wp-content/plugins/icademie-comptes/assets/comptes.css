@@ -45,6 +45,12 @@
 	font-weight: 700;
 }
 
+/* Erreur (charte) : jamais la couleur seule, icône et texte. Icône décorative, non lue. */
+.icademie-comptes__erreur::before {
+	content: "⚠ ";
+	content: "⚠ " / "";
+}
+
 .icademie-comptes .woocommerce-invalid input[aria-invalid="true"] {
 	border-color: var(--ih-balise, #b83a24);
 }
@@ -71,11 +77,15 @@
 }
 
 /*
- * Action définitive : bouton balise (rouge de la charte). Sélecteur plus précis que ceux des
- * boutons d'envoi de l'habillage (« .icademie-habillage:not(…) .icademie-habillage__contenu
- * :is(…button[type="submit"]):not(…) »), chargés après cette feuille.
+ * Action définitive : bouton balise (rouge de la charte : un danger, signalé par une icône et un
+ * texte). Sélecteur plus précis que ceux des boutons d'envoi de l'habillage
+ * (« .icademie-habillage:not(…) .icademie-habillage__contenu :is(…button[type="submit"]):not(…) »),
+ * chargés après cette feuille.
  */
 .icademie-comptes .icademie-comptes__formulaire .icademie-comptes__actions button.icademie-comptes__supprimer.woocommerce-Button[type="submit"] {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
 	border-color: var(--ih-balise, #b83a24);
 	background: var(--ih-balise, #b83a24);
 	color: var(--ih-blanc, #fff);
@@ -85,6 +95,10 @@
 	border-color: #8f2c1b;
 	background: #8f2c1b;
 	color: var(--ih-blanc, #fff);
+}
+
+.icademie-comptes__supprimer-icone {
+	flex: none;
 }
 
 .icademie-comptes__legende {
@@ -98,13 +112,14 @@
 	font-size: 14px;
 }
 
-/* Connexion sécurisée (Opquast 27), sous le bouton du formulaire. */
+/* Connexion sécurisée (Opquast 27), sous le bouton du formulaire. Texte secondaire : le varech est
+ * réservé à l'écologie et aux confirmations (charte). */
 .icademie-comptes-securise {
 	display: flex;
 	align-items: center;
 	gap: 8px;
 	margin: 12px 0 0;
-	color: var(--ih-varech, #2e6b4f);
+	color: var(--ih-encre-muted, #4a5866);
 	font-size: 14px;
 	line-height: 20px;
 }

@@ -1208,12 +1208,13 @@
 	font-size: inherit;
 }
 
+/* « Avis vérifié » : information secondaire, pas un signal écologique (le varech y est réservé). */
 .icademie-accueil__review-verified {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
 	margin-top: auto;
-	color: var(--ia-success);
+	color: var(--ia-text-muted);
 	font-size: 14px;
 	font-weight: 700;
 }

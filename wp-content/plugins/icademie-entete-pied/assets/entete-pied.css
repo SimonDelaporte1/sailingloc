@@ -37,6 +37,28 @@
 	-webkit-font-smoothing: antialiased;
 }
 
+/*
+ * Fond de page : craie (charte), sur toutes les pages qui ont cet en-tête. Le thème peint le corps
+ * de la page en blanc pur (couleur « Base ») : il apparaissait en bande de 20 px sous l'en-tête des
+ * pages catégorie, recherche et fiche bateau. « html body » l'emporte sur les styles globaux du
+ * thème quel que soit l'ordre des feuilles.
+ */
+html body {
+	background-color: #f7f5f0;
+}
+
+/* Lien d'évitement (WordPress) : gris #444 sur #eee par défaut ; carte blanche, lien manche. */
+html body .skip-link.screen-reader-text:focus {
+	border-radius: 8px;
+	background-color: #fff;
+	box-shadow: 0 2px 4px rgba(15, 34, 51, 0.1), 0 10px 24px rgba(15, 34, 51, 0.1);
+	color: #1d5a80;
+	font-weight: 700;
+	text-decoration: underline;
+	outline: 2px solid #1d5a80;
+	outline-offset: 2px;
+}
+
 .icademie-entete *,
 .icademie-entete *::before,
 .icademie-entete *::after,
