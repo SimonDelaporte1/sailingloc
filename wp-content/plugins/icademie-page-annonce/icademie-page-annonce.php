@@ -396,6 +396,8 @@ final class Icademie_Page_Annonce {
 			'engine'        => '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
 			'licence'       => '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.5 1.8-2.3 3.2-2.3s2.6.8 3.2 2.3M14.5 10h4M14.5 13.5h3"/>',
 			'check'         => '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+			// Feuille (éco-navigation), comme celle des badges.
+			'leaf'          => '<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="m5 19 7-7"/>',
 			'compass'       => '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
 			'snow'          => '<path d="M12 2v20M4.2 7l15.6 10M4.2 17 19.8 7M9 4l3 2 3-2M9 20l3-2 3 2"/>',
 			'drop'          => '<path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3z"/>',
@@ -432,25 +434,13 @@ final class Icademie_Page_Annonce {
 	}
 
 	/**
-	 * Équipement écologique (charte : vert « varech », jamais décoratif) : panneaux solaires,
-	 * éolienne, produits d'entretien bio.
-	 *
-	 * @param string $name Équipement.
-	 * @return bool
-	 */
-	public static function is_eco_equipment( $name ) {
-		$name = remove_accents( function_exists( 'mb_strtolower' ) ? mb_strtolower( $name ) : strtolower( $name ) );
-
-		return (bool) preg_match( '/(?<![a-z])(solaire|eolien|bio)/', $name );
-	}
-
-	/**
 	 * Icône d'un équipement, d'après son nom.
 	 *
-	 * @param string $name Équipement (« Réfrigérateur », « GPS / traceur »…).
+	 * @param string $name     Équipement (« Réfrigérateur », « GPS / traceur »…).
+	 * @param string $fallback Icône d'un nom sans mot reconnu (« leaf » pour l'éco-navigation).
 	 * @return string Nom de l'icône.
 	 */
-	public static function equipment_icon( $name ) {
+	public static function equipment_icon( $name, $fallback = 'check' ) {
 		$name = remove_accents( function_exists( 'mb_strtolower' ) ? mb_strtolower( $name ) : strtolower( $name ) );
 
 		$keywords = array(
@@ -479,7 +469,7 @@ final class Icademie_Page_Annonce {
 			}
 		}
 
-		return 'check';
+		return $fallback;
 	}
 
 	/**

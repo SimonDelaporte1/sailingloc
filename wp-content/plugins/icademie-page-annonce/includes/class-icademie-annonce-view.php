@@ -432,26 +432,70 @@ final class Icademie_Annonce_View {
 	}
 
 	/**
-	 * Zone 8 : équipements choisis pour ce bateau (attribut « Équipements »).
+	 * Zone 8 : valeurs d'éco-navigation du bateau (attribut « Eco navigation ») en premier, icône en
+	 * vert, puis ses autres équipements (attribut « Équipements »), présentés de la même façon. Une
+	 * valeur des deux attributs (panneaux solaires) n'est affichée qu'une fois, avec l'éco-navigation.
 	 *
 	 * @param WC_Product $product Bateau.
-	 * @return string[]
+	 * @return array[] « name », « icon » (nom de l'icône) et « eco » (valeur d'éco-navigation).
 	 */
 	private static function equipments( $product ) {
-		$taxonomy = wc_attribute_taxonomy_name( 'equipements' );
+		$keys  = array();
+		$items = array();
 
-		if ( ! taxonomy_exists( $taxonomy ) ) {
-			return array();
+		foreach ( self::terms( $product, 'eco-navigation' ) as $term ) {
+			// Nom tel que saisi (« panneaux solaires ») : majuscule initiale, comme les équipements.
+			$name  = self::term_name( $term );
+			$first = mb_substr( $name, 0, 1 );
+
+			$keys[ $term->slug ]             = true;
+			$keys[ sanitize_title( $name ) ] = true;
+
+			$items[] = array(
+				'name' => ( function_exists( 'mb_strtoupper' ) ? mb_strtoupper( $first ) : strtoupper( $first ) ) . mb_substr( $name, 1 ),
+				'icon' => Icademie_Page_Annonce::equipment_icon( $name, 'leaf' ),
+				'eco'  => true,
+			);
 		}
 
-		$names = wc_get_product_terms( $product->get_id(), $taxonomy, array( 'fields' => 'names' ) );
+		foreach ( self::terms( $product, 'equipements' ) as $term ) {
+			$name = self::term_name( $term );
 
-		return array_map(
-			static function ( $name ) {
-				return html_entity_decode( $name, ENT_QUOTES, 'UTF-8' );
-			},
-			is_array( $names ) ? $names : array()
-		);
+			if ( isset( $keys[ $term->slug ] ) || isset( $keys[ sanitize_title( $name ) ] ) ) {
+				continue;
+			}
+
+			$items[] = array(
+				'name' => $name,
+				'icon' => Icademie_Page_Annonce::equipment_icon( $name ),
+				'eco'  => false,
+			);
+		}
+
+		return $items;
+	}
+
+	/**
+	 * Valeurs d'un attribut du produit, dans l'ordre de l'attribut.
+	 *
+	 * @param WC_Product $product   Produit.
+	 * @param string     $attribute Slug de l'attribut, sans « pa_ ».
+	 * @return WP_Term[] Vide si l'attribut n'existe pas sur le site.
+	 */
+	private static function terms( $product, $attribute ) {
+		$terms = wc_get_product_terms( $product->get_id(), wc_attribute_taxonomy_name( $attribute ) );
+
+		return is_array( $terms ) ? array_values( $terms ) : array();
+	}
+
+	/**
+	 * Nom d'une valeur d'attribut, sans entités HTML.
+	 *
+	 * @param WP_Term $term Valeur.
+	 * @return string
+	 */
+	private static function term_name( $term ) {
+		return trim( html_entity_decode( $term->name, ENT_QUOTES, 'UTF-8' ) );
 	}
 
 	/**
