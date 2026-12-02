@@ -635,6 +635,8 @@ final class Icademie_Page_Categorie_View {
 			'control' => $definition['control'],
 			'label'   => $definition['label'],
 			'id'      => 'icademie-categorie-filtre-' . sanitize_html_class( $key ),
+			'icon'    => isset( $definition['icon'] ) ? (string) $definition['icon'] : '',
+			'tone'    => isset( $definition['tone'] ) ? sanitize_html_class( (string) $definition['tone'] ) : '',
 		);
 
 		if ( 'price' === $definition['control'] ) {

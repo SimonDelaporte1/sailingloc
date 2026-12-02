@@ -9,11 +9,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$group_id = $group['id'];
-$name     = $group['key'];
+$group_id  = $group['id'];
+$name      = $group['key'];
+$classes   = 'icademie-categorie__group icademie-categorie__group--' . $group['control'] . ( '' !== $group['tone'] ? ' icademie-categorie__group--' . $group['tone'] : '' );
+$pictogram = '' !== $group['icon'] ? Icademie_Page_Categorie::icon( $group['icon'], 16 ) : '';
 ?>
-<fieldset class="icademie-categorie__group icademie-categorie__group--<?php echo esc_attr( $group['control'] ); ?>"<?php echo 'price' === $group['control'] ? ' data-price' : ''; ?><?php echo 'range' === $group['control'] ? ' data-range data-steps="' . esc_attr( (string) wp_json_encode( $group['steps'] ) ) . '"' : ''; ?><?php echo 'stepper' === $group['control'] ? ' data-stepper' : ''; ?>>
-	<legend class="icademie-categorie__legend"><?php echo esc_html( $group['label'] ); ?></legend>
+<fieldset class="<?php echo esc_attr( $classes ); ?>"<?php echo 'price' === $group['control'] ? ' data-price' : ''; ?><?php echo 'range' === $group['control'] ? ' data-range data-steps="' . esc_attr( (string) wp_json_encode( $group['steps'] ) ) . '"' : ''; ?><?php echo 'stepper' === $group['control'] ? ' data-stepper' : ''; ?>>
+	<legend class="icademie-categorie__legend<?php echo '' !== $pictogram ? ' has-icon' : ''; ?>"><?php echo $pictogram; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG fixe. ?><?php echo esc_html( $group['label'] ); ?></legend>
 
 	<?php if ( 'price' === $group['control'] ) : ?>
 		<?php
