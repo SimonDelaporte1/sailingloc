@@ -48,8 +48,8 @@ final class Icademie_Page_Categorie {
 	/** Poignée commune de la feuille de styles et du script. */
 	const HANDLE = 'icademie-page-categorie';
 
-	/** Bateaux par page : des lignes complètes sur 3, 2 et 1 colonnes. */
-	const PER_PAGE = 12;
+	/** Bateaux par page : des lignes complètes sur 3 colonnes (ordinateur) et 1 colonne (smartphone). */
+	const PER_PAGE = 9;
 
 	/** Avis affiché une fois après l'activation. */
 	const NOTICE_TRANSIENT = 'icademie_page_categorie_activation';
@@ -282,7 +282,7 @@ final class Icademie_Page_Categorie {
 		/**
 		 * Bateaux par page sur les pages des catégories, la boutique et les résultats de recherche.
 		 *
-		 * @param int $per_page 12 par défaut (4 lignes de 3, 6 de 2 ou 12 de 1).
+		 * @param int $per_page 9 par défaut (3 lignes de 3 sur ordinateur, 9 de 1 sur smartphone).
 		 */
 		return max( 1, (int) apply_filters( 'icademie_page_categorie_par_page', self::PER_PAGE ) );
 	}
