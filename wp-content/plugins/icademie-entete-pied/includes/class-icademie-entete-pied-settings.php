@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Page de réglages : bouton « Proposer mon bateau », menu, colonnes et liens du pied de page.
+ * Page de réglages : logo, bouton « Proposer mon bateau », menu, colonnes et liens du pied de page.
  *
  * Les liens se saisissent comme des adresses (champs texte). Tant qu'une partie n'a pas été
  * enregistrée, ses valeurs par défaut sont tirées du site (boutique, catégories, pages Contact et
@@ -35,6 +35,7 @@ final class Icademie_Entete_Pied_Settings {
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'add_page' ) );
 		add_action( 'admin_init', array( __CLASS__, 'register' ) );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
 	}
 
 	/**
@@ -59,6 +60,18 @@ final class Icademie_Entete_Pied_Settings {
 		$options = self::options();
 
 		return array_key_exists( $key, $options ) && is_string( $options[ $key ] ) ? $options[ $key ] : $default;
+	}
+
+	/**
+	 * Logo de l'en-tête : image de la médiathèque (0 : aucune, ou image supprimée depuis).
+	 *
+	 * @return int ID de la pièce jointe.
+	 */
+	public static function logo_id() {
+		$options = self::options();
+		$id      = isset( $options['logo'] ) ? absint( $options['logo'] ) : 0;
+
+		return $id && wp_attachment_is_image( $id ) ? $id : 0;
 	}
 
 	/**
@@ -130,6 +143,22 @@ final class Icademie_Entete_Pied_Settings {
 	}
 
 	/**
+	 * Médiathèque et script du champ « Logo » (ceux des champs d'image de l'extension de la page
+	 * d'accueil), sur la page de réglages seulement.
+	 *
+	 * @param string $hook Page de l'administration.
+	 */
+	public static function enqueue_assets( $hook ) {
+		if ( 'settings_page_' . self::PAGE !== $hook || ! method_exists( 'Icademie_Page_Accueil_Settings', 'enqueue_media_script' ) ) {
+			return;
+		}
+
+		Icademie_Page_Accueil_Settings::enqueue_media_script();
+		// Aperçu sur le fond de l'en-tête (encre) : un logo clair reste visible.
+		wp_add_inline_style( 'common', '.icademie-entete-logo [data-media-preview]:not(:empty){display:inline-block;padding:12px 16px;background:#0f2233}' );
+	}
+
+	/**
 	 * Déclare l'option.
 	 */
 	public static function register() {
@@ -152,7 +181,9 @@ final class Icademie_Entete_Pied_Settings {
 	 */
 	public static function sanitize( $input ) {
 		$input = is_array( $input ) ? $input : array();
+		$logo  = isset( $input['logo'] ) ? absint( $input['logo'] ) : 0;
 		$clean = array(
+			'logo'          => $logo && wp_attachment_is_image( $logo ) ? $logo : 0,
 			'menu'          => isset( $input['menu'] ) ? absint( $input['menu'] ) : 0,
 			'proposer_url'  => isset( $input['proposer_url'] ) ? esc_url_raw( trim( (string) $input['proposer_url'] ) ) : '',
 			'langue'        => isset( $input['langue'] ) ? sanitize_text_field( (string) $input['langue'] ) : '',
@@ -308,6 +339,27 @@ final class Icademie_Entete_Pied_Settings {
 
 				<h2><?php esc_html_e( 'En-tête', 'icademie-entete-pied' ); ?></h2>
 				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Logo', 'icademie-entete-pied' ); ?></th>
+						<td class="icademie-entete-logo">
+							<?php if ( method_exists( 'Icademie_Page_Accueil_Settings', 'media_field' ) ) : ?>
+								<?php Icademie_Page_Accueil_Settings::media_field( self::OPTION . '[logo]', self::logo_id() ); ?>
+								<p class="description">
+									<?php
+									echo esc_html(
+										sprintf(
+											/* translators: %s: nom du site. */
+											__( 'Affiché à la place du nom du site (« %s ») dans l\'en-tête et dans le panneau du menu, sur fond encre (bleu nuit) : préférez un logo clair, sur fond transparent (PNG ou WebP). Hauteur affichée : 60 px à toutes les largeurs d\'écran ; largeur : d\'après les proportions de l\'image, sans limite. Sur smartphone seulement, un logo trop large pour la place entre « Menu » et le compte est réduit, sans déformation. Envoyez une image d\'au moins 120 px de haut pour les écrans haute densité. Son texte de remplacement est le nom du site. Sans image : le nom du site.', 'icademie-entete-pied' ),
+											Icademie_Entete_Pied_View::logo()['name']
+										)
+									);
+									?>
+								</p>
+							<?php else : ?>
+								<p class="description"><?php esc_html_e( 'Le choix d\'une image demande l\'extension « SailingLoc – Page d\'accueil », inactive. L\'en-tête affiche le nom du site.', 'icademie-entete-pied' ); ?></p>
+							<?php endif; ?>
+						</td>
+					</tr>
 					<tr>
 						<th scope="row"><label for="icademie-entete-menu"><?php esc_html_e( 'Menu principal', 'icademie-entete-pied' ); ?></label></th>
 						<td>

@@ -1,8 +1,8 @@
 /* Icademie – En-tête et pied de page
  *
  * D'après la charte graphique et les maquettes SailingLoc : fond encre, logo typographique en
- * Fraunces (« Sailing » craie, « Loc » écume), liens craie, page affichée soulignée d'écume,
- * boutons clairs ; texte en Atkinson Hyperlegible.
+ * Fraunces (« Sailing » craie, « Loc » écume) ou image des réglages dans l'en-tête, liens craie,
+ * page affichée soulignée d'écume, boutons clairs ; texte en Atkinson Hyperlegible.
  *
  * Largeurs (requêtes de conteneur) : ordinateur à partir de 1024 px, tablette de 600 à 1023 px,
  * smartphone en dessous. La classe « has-js » (posée dès l'affichage par le script de démarrage écrit
@@ -127,6 +127,25 @@ html body .skip-link.screen-reader-text:focus {
 .icademie-entete a.icademie-ep__logo:hover,
 .icademie-pied a.icademie-ep__logo:hover {
 	color: var(--ep-blanc);
+}
+
+/* Logo image (Réglages › En-tête et pied de page) : 60 px de haut à toutes les largeurs, largeur
+   d'après ses proportions, sans limite (place réservée avant le chargement, grâce à la largeur et à
+   la hauteur de la balise) ; sur smartphone seulement, réduit s'il ne tient pas dans la barre. */
+.icademie-entete .icademie-ep__logo--image {
+	display: flex;
+	align-items: center;
+	min-width: 0;
+}
+
+.icademie-entete .icademie-ep__logo-image {
+	display: block;
+	width: auto;
+	height: 60px;
+}
+
+.icademie-entete a.icademie-ep__logo--image:hover .icademie-ep__logo-image {
+	opacity: 0.85;
 }
 
 /* ------------------------------------------------------------------------------------------------
@@ -929,6 +948,25 @@ html.icademie-entete-panneau {
 		margin: 0;
 		font-size: 26px;
 		text-align: center;
+	}
+
+	.icademie-entete .icademie-entete__logo.icademie-ep__logo--image {
+		justify-content: center;
+	}
+
+	/* Logo image trop large pour la place entre « Menu » et le compte (ou à côté de « Fermer le
+	   menu ») : réduit dans son cadre, sans déformation ; 60 px de haut dès qu'il tient. */
+	.icademie-entete .icademie-ep__logo--image {
+		flex-shrink: 1;
+	}
+
+	.icademie-entete .icademie-ep__logo-image {
+		max-width: 100%;
+		object-fit: contain;
+	}
+
+	.icademie-entete .icademie-entete__panel-head .icademie-ep__logo-image {
+		object-position: left center;
 	}
 
 	.icademie-entete.has-js .icademie-entete__propose,

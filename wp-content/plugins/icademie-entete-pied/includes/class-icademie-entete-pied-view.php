@@ -19,6 +19,9 @@ final class Icademie_Entete_Pied_View {
 	/** Niveaux de catégories du menu des destinations (pays, région, port…). */
 	const DESTINATIONS_DEPTH = 3;
 
+	/** Logo image de l'en-tête : hauteur affichée, en pixels (largeur d'après ses proportions). */
+	const LOGO_HEIGHT = 60;
+
 	/** Centre d'aide du pied de page : catégorie d'articles (slug). */
 	const HELP_CATEGORY = 'aide';
 
@@ -49,6 +52,40 @@ final class Icademie_Entete_Pied_View {
 			'first' => $name,
 			'last'  => '',
 			'name'  => $name,
+		);
+	}
+
+	/**
+	 * Logo image de l'en-tête (Réglages › En-tête et pied de page), à la place du logo typographique.
+	 *
+	 * Image originale, jamais une variante choisie par WordPress : pour une taille demandée sans
+	 * variante aux mêmes proportions (petit logo), WordPress se rabat sur la miniature, recadrée
+	 * (150 × 100 pour un logo de 100 px de haut). Largeur et hauteur de la balise à la taille affichée
+	 * (LOGO_HEIGHT, largeur d'après les proportions : place réservée avant le chargement, pas de
+	 * décalage de la page) ; variantes aux mêmes proportions proposées pour les écrans haute densité.
+	 * Ni chargement différé (en haut de chaque page), ni priorité haute : celle-ci revient à la grande
+	 * image de la page.
+	 *
+	 * @return string Balise img, texte de remplacement : le nom du site ; vide sans logo.
+	 */
+	public static function logo_image() {
+		$id    = Icademie_Entete_Pied_Settings::logo_id();
+		$image = $id ? wp_get_attachment_image_src( $id, 'full' ) : false;
+
+		if ( ! $image || empty( $image[1] ) || empty( $image[2] ) ) {
+			return '';
+		}
+
+		$width  = max( 1, (int) round( self::LOGO_HEIGHT * $image[1] / $image[2] ) );
+		$srcset = wp_get_attachment_image_srcset( $id, 'full' );
+
+		return sprintf(
+			'<img class="icademie-ep__logo-image" src="%1$s" width="%2$d" height="%3$d" alt="%4$s"%5$s decoding="async">',
+			esc_url( $image[0] ),
+			$width,
+			self::LOGO_HEIGHT,
+			esc_attr( self::logo()['name'] ),
+			$srcset ? ' srcset="' . esc_attr( $srcset ) . '" sizes="' . $width . 'px"' : ''
 		);
 	}
 
@@ -520,6 +557,7 @@ final class Icademie_Entete_Pied_View {
 		return array(
 			'compact'       => $compact,
 			'logo'          => self::logo(),
+			'logo_image'    => self::logo_image(),
 			'home'          => home_url( '/' ),
 			'menu'          => $compact ? array() : self::menu( null !== $destinations ),
 			'lang'          => Icademie_Entete_Pied_Settings::get( 'langue', 'FR · €' ),

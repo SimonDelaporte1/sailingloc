@@ -2,9 +2,9 @@
 /**
  * En-tête SailingLoc.
  *
- * Ordinateur : logo, menu principal (sous-menus déroulants), langue, recherche, panier,
- * « Top destinations » (bouton qui déplie l'arborescence des catégories), « Proposer mon bateau » et
- * connexion. Tablette et smartphone : le menu s'ouvre en plein écran ; sur smartphone, « Top
+ * Ordinateur : logo (image des réglages, sinon nom du site), menu principal (sous-menus déroulants),
+ * langue, recherche, panier, « Top destinations » (bouton qui déplie l'arborescence des catégories),
+ * « Proposer mon bateau » et connexion. Tablette et smartphone : le menu s'ouvre en plein écran ; sur smartphone, « Top
  * destinations » et « Proposer mon bateau » y sont rangés, au-dessus de la connexion.
  * Sans script, le menu reste affiché dans la barre, à toutes les largeurs.
  *
@@ -146,8 +146,26 @@ $icademie_entete_search = static function ( $id, $data, $icon ) {
 	<?php
 };
 
-$logo      = $data['logo'];
+$has_image = '' !== $data['logo_image'];
 $has_panel = $data['menu'] || $data['destinations'];
+
+/**
+ * Logo : image des réglages (texte de remplacement : nom du site), sinon logo typographique
+ * (« Sailing » et « Loc » de deux couleurs).
+ *
+ * @param array $data Données de l'en-tête.
+ */
+$icademie_entete_logo = static function ( $data ) {
+	if ( '' !== $data['logo_image'] ) {
+		echo $data['logo_image']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Image produite par WordPress.
+		return;
+	}
+
+	echo esc_html( $data['logo']['first'] );
+	if ( '' !== $data['logo']['last'] ) {
+		echo '<b>' . esc_html( $data['logo']['last'] ) . '</b>';
+	}
+};
 
 /**
  * Bouton « Menu » (icône et libellé visible), qui ouvre le panneau.
@@ -189,8 +207,8 @@ $icademie_entete_access = static function ( $note, $visible, $icon ) {
 			<?php $icademie_entete_menu_button( 'debut', $uid, $icon ); ?>
 		<?php endif; ?>
 
-		<a class="icademie-ep__logo icademie-entete__logo" href="<?php echo esc_url( $data['home'] ); ?>"<?php echo is_front_page() ? ' aria-current="page"' : ''; ?>>
-			<?php echo esc_html( $logo['first'] ); ?><?php if ( '' !== $logo['last'] ) : ?><b><?php echo esc_html( $logo['last'] ); ?></b><?php endif; ?><span class="icademie-ep__sr"><?php esc_html_e( ', accueil', 'icademie-entete-pied' ); ?></span>
+		<a class="icademie-ep__logo icademie-entete__logo<?php echo $has_image ? ' icademie-ep__logo--image' : ''; ?>" href="<?php echo esc_url( $data['home'] ); ?>"<?php echo is_front_page() ? ' aria-current="page"' : ''; ?>>
+			<?php $icademie_entete_logo( $data ); ?><span class="icademie-ep__sr"><?php esc_html_e( ', accueil', 'icademie-entete-pied' ); ?></span>
 		</a>
 
 		<?php if ( $data['menu'] ) : ?>
@@ -242,7 +260,7 @@ $icademie_entete_access = static function ( $note, $visible, $icon ) {
 	<?php if ( $has_panel ) : ?>
 		<dialog class="icademie-entete__panel" id="<?php echo esc_attr( $uid ); ?>-panneau" aria-label="<?php esc_attr_e( 'Menu', 'icademie-entete-pied' ); ?>" data-menu-panel>
 			<div class="icademie-entete__panel-head">
-				<span class="icademie-ep__logo" aria-hidden="true"><?php echo esc_html( $logo['first'] ); ?><?php if ( '' !== $logo['last'] ) : ?><b><?php echo esc_html( $logo['last'] ); ?></b><?php endif; ?></span>
+				<span class="icademie-ep__logo<?php echo $has_image ? ' icademie-ep__logo--image' : ''; ?>" aria-hidden="true"><?php $icademie_entete_logo( $data ); ?></span>
 				<button type="button" class="icademie-entete__icon-button icademie-entete__menu-close" data-menu-close>
 					<?php echo call_user_func( $icon, 'close', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG fixe. ?>
 					<span class="icademie-ep__sr icademie-entete__infobulle"><?php esc_html_e( 'Fermer le menu', 'icademie-entete-pied' ); ?></span>
