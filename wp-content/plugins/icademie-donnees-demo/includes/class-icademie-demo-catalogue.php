@@ -171,6 +171,37 @@ final class Icademie_Demo_Catalogue {
 	}
 
 	/**
+	 * Éco-navigation (valeurs de l'attribut « Eco navigation » de la production) : chance de chaque
+	 * valeur, en %, selon le bateau.
+	 *
+	 * Cuves à eaux noires et grises : avec des cabines (toilettes) ; filtration d'eau : avec des
+	 * cabines, à partir de 9 m (réservoir d'eau douce) ; éolienne et hydrogénérateur (qui tourne sous
+	 * voile) : catamarans et voiliers de croisière ; produit d'entretien bio : tous les bateaux, plus
+	 * souvent les électriques et hybrides. Les panneaux solaires suivent surtout l'attribut
+	 * « Équipements » (voir Icademie_Demo_Generateur::plan_listing()) ; ici, ceux des bateaux
+	 * électriques, qui n'en ont pas dans leurs équipements.
+	 *
+	 * @param string $type   Type.
+	 * @param float  $length Longueur.
+	 * @param int    $cabins Cabines.
+	 * @return int[] Pourcentage, par slug (ordre de l'attribut en production).
+	 */
+	public static function eco_navigation( $type, $length, $cabins ) {
+		$sail  = 'catamaran' === $type || ( 'voilier' === $type && $length >= 10 );
+		$large = in_array( $type, array( 'catamaran', 'hybride' ), true );
+		$green = in_array( $type, array( 'electrique', 'hybride' ), true );
+
+		return array(
+			'cuves-eaux-noires-grise' => $cabins > 0 ? ( $large ? 60 : ( 'voilier' === $type ? 40 : 25 ) ) : 0,
+			'eolienne'                => $sail ? ( 'catamaran' === $type ? 35 : 20 ) : 0,
+			'hydrogenerateur'         => $sail ? 15 : 0,
+			'panneaux-solaires'       => 'electrique' === $type ? 40 : 0,
+			'produit-entretien-bio'   => $green ? 50 : 20,
+			'filtration-eau'          => $cabins > 0 && $length >= 9 ? ( $large ? 40 : 15 ) : 0,
+		);
+	}
+
+	/**
 	 * Prénoms (avec le genre, pour l'accord des textes) et noms de famille fictifs.
 	 *
 	 * @return array{0: array[], 1: string[]}

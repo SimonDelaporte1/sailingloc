@@ -20,6 +20,7 @@ final class Icademie_Page_Accueil_Zones {
 	const PASSENGERS_ATTRIBUTE = 'passagers';
 	const BERTHS_ATTRIBUTE     = 'nombre-de-couchages';
 	const LENGTH_ATTRIBUTE     = 'longueur-du-bateau';
+	const ECO_ATTRIBUTE        = 'eco-navigation';
 
 	/** Nombre d'éléments affichés. */
 	const BOATS_LIMIT        = 8;
@@ -318,15 +319,46 @@ final class Icademie_Page_Accueil_Zones {
 			'reviews'  => (int) $product->get_review_count(),
 			'price'    => $product->get_price_html(),
 			'per_day'  => class_exists( 'Icademie_Dates_Produit' ) && Icademie_Dates_Produit::requires_dates( $product ),
-			'badges'   => array_slice( self::badges( $product ), 0, 1 ),
+			'badges'   => array_slice( self::eco_badges( $product ), 0, 1 ),
 		);
 	}
 
 	/**
-	 * Badges d'un bateau, d'après ses attributs (charte graphique : trois au plus, l'écologie
-	 * d'abord). Vert « varech » seulement pour un engagement écologique réel : propulsion
-	 * électrique ou hybride, panneaux solaires. Puis le skipper (service) et « Sans permis »
-	 * (caractéristique). Utilisés aussi par les pages catégorie et annonce.
+	 * Badges des vignettes de bateaux (cartes de l'accueil, des pages catégorie et recherche, des
+	 * bateaux similaires) : seulement les valeurs de l'attribut « Eco navigation », en vert
+	 * « varech », dans l'ordre de l'attribut. Un bateau sans valeur n'a pas de badge.
+	 *
+	 * @param WC_Product $product Bateau.
+	 * @return array[] « label », « kind » (eco) et « icon ».
+	 */
+	public static function eco_badges( $product ) {
+		$terms  = wc_get_product_terms( $product->get_id(), wc_attribute_taxonomy_name( self::ECO_ATTRIBUTE ) );
+		$icons  = array( 'panneaux-solaires' => 'solar' );
+		$badges = array();
+
+		foreach ( is_array( $terms ) ? $terms : array() as $term ) {
+			// Nom tel que saisi (« panneaux solaires ») : majuscule initiale, comme les autres badges.
+			$name = trim( html_entity_decode( $term->name, ENT_QUOTES, 'UTF-8' ) );
+
+			if ( '' === $name ) {
+				continue;
+			}
+
+			$badges[] = array(
+				'label' => self::initial( $name ) . mb_substr( $name, 1 ),
+				'kind'  => 'eco',
+				'icon'  => isset( $icons[ $term->slug ] ) ? $icons[ $term->slug ] : 'leaf',
+			);
+		}
+
+		return $badges;
+	}
+
+	/**
+	 * Badges sous le titre de la fiche annonce, d'après les attributs du bateau (charte
+	 * graphique : trois au plus, l'écologie d'abord). Vert « varech » seulement pour un engagement
+	 * écologique réel : propulsion électrique ou hybride, panneaux solaires. Puis le skipper
+	 * (service) et « Sans permis » (caractéristique). Les vignettes utilisent eco_badges().
 	 *
 	 * @param WC_Product $product Bateau.
 	 * @return array[] « label », « kind » (eco, service, neutral) et « icon » (vide : sans icône).

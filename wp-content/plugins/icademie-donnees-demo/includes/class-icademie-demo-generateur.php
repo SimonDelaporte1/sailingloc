@@ -1176,7 +1176,24 @@ final class Icademie_Demo_Generateur {
 			'carburant'    => $fuel,
 		);
 
-		// Attributs (valeurs par slug ; année et puissance par nom, créées si besoin).
+		// Éco-navigation : valeurs tirées selon le bateau. Panneaux solaires dans les deux attributs
+		// (« Équipements » et « Eco navigation ») dès qu'ils sont dans l'un.
+		$eco_chances = Icademie_Demo_Catalogue::eco_navigation( $type, $length, $cabins );
+		$eco         = array();
+
+		foreach ( $eco_chances as $slug => $percent ) {
+			if ( $percent > 0 && self::chance( $percent ) ) {
+				$eco[] = $slug;
+			}
+		}
+
+		if ( in_array( 'panneaux-solaires', $equipment, true ) || in_array( 'panneaux-solaires', $eco, true ) ) {
+			$equipment = array_values( array_unique( array_merge( $equipment, array( 'panneaux-solaires' ) ) ) );
+			$eco       = array_values( array_intersect( array_keys( $eco_chances ), array_merge( $eco, array( 'panneaux-solaires' ) ) ) );
+		}
+
+		// Attributs (valeurs par slug ; année et puissance par nom, créées si besoin). Un attribut
+		// absent du site (« Eco navigation », par exemple) est laissé de côté à la création.
 		$attributes = array(
 			'pa_type-de-bateau'        => array( $types[ $type ]['attribut'] ),
 			'pa_passagers'             => array_map( 'strval', range( 1, max( 1, min( 15, (int) $model['passagers'] ) ) ) ),
@@ -1186,6 +1203,7 @@ final class Icademie_Demo_Generateur {
 			'pa_skipper'               => array( $skipper ? 'avec-skipper' : 'sans-skipper' ),
 			'pa_permis-bateau'         => $free ? array( 'sans-permis-bateau-requis' ) : array(),
 			'pa_equipements'           => $equipment,
+			'pa_eco-navigation'        => $eco,
 			'pa_annee-de-construction' => array( (string) self::rand( in_array( $type, array( 'catamaran', 'hybride' ), true ) ? 2015 : 2008, 2024 ) ),
 			'pa_puissance-du-moteur'   => '' !== $model['puissance'] ? array( $model['puissance'] ) : array(),
 		);
