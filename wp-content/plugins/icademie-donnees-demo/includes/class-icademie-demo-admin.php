@@ -245,7 +245,7 @@ final class Icademie_Demo_Admin {
 		?>
 		<div class="wrap icademie-demo" data-icademie-demo>
 			<h1><?php esc_html_e( 'Données de démonstration', 'icademie-donnees-demo' ); ?></h1>
-			<p><?php esc_html_e( 'Remplit le site de démonstration : propriétaires fictifs et leurs annonces complètes, locataires fictifs, réservations datées et avis des locataires. Tout ce qui est créé est marqué et se supprime en un clic, sans toucher au reste du site.', 'icademie-donnees-demo' ); ?></p>
+			<p><?php esc_html_e( 'Remplit le site de démonstration : propriétaires fictifs et leurs annonces complètes (avec leur méta description pour Yoast SEO), locataires fictifs, réservations datées et avis des locataires. Tout ce qui est créé est marqué et se supprime en un clic, sans toucher au reste du site.', 'icademie-donnees-demo' ); ?></p>
 
 			<?php if ( $notice ) : ?>
 				<div class="notice notice-<?php echo esc_attr( 'error' === $notice['type'] ? 'error' : 'success' ); ?>" data-demo-notice><p><?php echo esc_html( $notice['message'] ); ?></p></div>
@@ -365,14 +365,22 @@ final class Icademie_Demo_Admin {
 				<form data-demo-form>
 					<table class="form-table" role="presentation">
 						<?php
+						$winter = Icademie_Demo_Generateur::winter_period();
 						$fields = array(
-							'proprietaires' => array( __( 'Comptes propriétaires', 'icademie-donnees-demo' ), 1, 30, '' ),
-							'annonces_min'  => array( __( 'Annonces par propriétaire, au moins', 'icademie-donnees-demo' ), 1, 20, '' ),
-							'annonces_max'  => array( __( 'Annonces par propriétaire, au plus', 'icademie-donnees-demo' ), 1, 20, '' ),
-							'commandes'     => array( __( 'Réservations par bateau', 'icademie-donnees-demo' ), 0, 10, __( 'Passées (terminées, quelques annulées) et à venir, sans chevauchement : elles remplissent les calendriers de disponibilité.', 'icademie-donnees-demo' ) ),
-							'locataires'    => array( __( 'Comptes locataires', 'icademie-donnees-demo' ), 1, 200, '' ),
-							'avis'          => array( __( 'Locations terminées suivies d\'un avis (%)', 'icademie-donnees-demo' ), 0, 100, __( 'Avis du locataire, après la fin de sa location, avec les quatre notes détaillées. La plupart sont positifs, quelques-uns négatifs.', 'icademie-donnees-demo' ) ),
-							'graine'        => array( __( 'Graine (facultatif)', 'icademie-donnees-demo' ), 0, 999999999, __( 'Vide : tirage au hasard. La même graine redonne les mêmes données.', 'icademie-donnees-demo' ) ),
+							'proprietaires'   => array( __( 'Comptes propriétaires', 'icademie-donnees-demo' ), 1, 30, '' ),
+							'annonces_min'    => array( __( 'Annonces par propriétaire, au moins', 'icademie-donnees-demo' ), 1, 20, '' ),
+							'annonces_max'    => array( __( 'Annonces par propriétaire, au plus', 'icademie-donnees-demo' ), 1, 20, '' ),
+							'commandes'       => array( __( 'Réservations par bateau', 'icademie-donnees-demo' ), 0, 10, __( 'Passées (terminées, quelques annulées) et à venir, sans chevauchement : elles remplissent les calendriers de disponibilité.', 'icademie-donnees-demo' ) ),
+							'commandes_hiver' => array(
+								__( 'Réservations en plus par bateau, fin décembre et janvier', 'icademie-donnees-demo' ),
+								0,
+								10,
+								/* translators: 1: premier jour, 2: dernier jour. */
+								sprintf( __( 'En plus des précédentes, entre le %1$s et le %2$s, sans chevauchement : les calendriers sont bien remplis pendant les fêtes et en janvier.', 'icademie-donnees-demo' ), wp_date( 'j F Y', $winter[0]->getTimestamp() ), wp_date( 'j F Y', $winter[1]->getTimestamp() ) ),
+							),
+							'locataires'      => array( __( 'Comptes locataires', 'icademie-donnees-demo' ), 1, 200, '' ),
+							'avis'            => array( __( 'Locations terminées suivies d\'un avis (%)', 'icademie-donnees-demo' ), 0, 100, __( 'Avis du locataire, après la fin de sa location, avec les quatre notes détaillées. La plupart sont positifs, quelques-uns négatifs.', 'icademie-donnees-demo' ) ),
+							'graine'          => array( __( 'Graine (facultatif)', 'icademie-donnees-demo' ), 0, 999999999, __( 'Vide : tirage au hasard. La même graine redonne les mêmes données.', 'icademie-donnees-demo' ) ),
 						);
 
 						foreach ( $fields as $key => $field ) :

@@ -42,7 +42,6 @@ final class Icademie_Demo_Photos {
 			'semi-rigide' => __( 'Semi-rigide', 'icademie-donnees-demo' ),
 			'electrique'  => __( 'Bateau électrique', 'icademie-donnees-demo' ),
 			'hybride'     => __( 'Bateau de croisière à moteur', 'icademie-donnees-demo' ),
-			'rame'        => __( 'Barque à rames', 'icademie-donnees-demo' ),
 			'interieur'   => __( 'Intérieur du bateau', 'icademie-donnees-demo' ),
 			'pont'        => __( 'Pont du bateau', 'icademie-donnees-demo' ),
 			'barre'       => __( 'Poste de barre', 'icademie-donnees-demo' ),
@@ -78,14 +77,22 @@ final class Icademie_Demo_Photos {
 	}
 
 	/**
-	 * Photos du lot déposé.
+	 * Photos du lot déposé, sauf celles d'une catégorie qui n'existe plus (les barques à rames,
+	 * retirées le 2026-12-04, dans un lot déposé avant) : jamais importées.
 	 *
 	 * @return array[] Vide sans lot.
 	 */
 	public static function photos() {
-		$package = get_option( self::OPTION );
+		$package    = get_option( self::OPTION );
+		$photos     = is_array( $package ) && ! empty( $package['photos'] ) ? (array) $package['photos'] : array();
+		$categories = self::categories();
 
-		return is_array( $package ) && ! empty( $package['photos'] ) ? (array) $package['photos'] : array();
+		return array_filter(
+			$photos,
+			static function ( $photo ) use ( $categories ) {
+				return isset( $photo['categorie'] ) && isset( $categories[ $photo['categorie'] ] );
+			}
+		);
 	}
 
 	/**
