@@ -319,14 +319,29 @@ final class Icademie_Page_Accueil_Zones {
 			'reviews'  => (int) $product->get_review_count(),
 			'price'    => $product->get_price_html(),
 			'per_day'  => class_exists( 'Icademie_Dates_Produit' ) && Icademie_Dates_Produit::requires_dates( $product ),
-			'badges'   => array_slice( self::eco_badges( $product ), 0, 1 ),
+			'badges'   => self::card_badges( $product ),
 		);
+	}
+
+	/**
+	 * Badge d'une vignette de bateau : un seul, comme dans les maquettes, tiré au hasard parmi ses
+	 * valeurs « Eco navigation » à chaque calcul de la page. Le cache des pages (WP Super Cache)
+	 * garde le même tirage jusqu'à une heure, ce qui est accepté.
+	 *
+	 * @param WC_Product $product Bateau.
+	 * @return array[] Aucun ou un badge de eco_badges().
+	 */
+	public static function card_badges( $product ) {
+		$badges = self::eco_badges( $product );
+
+		return $badges ? array( $badges[ array_rand( $badges ) ] ) : array();
 	}
 
 	/**
 	 * Badges des vignettes de bateaux (cartes de l'accueil, des pages catégorie et recherche, des
 	 * bateaux similaires) : seulement les valeurs de l'attribut « Eco navigation », en vert
-	 * « varech », dans l'ordre de l'attribut. Un bateau sans valeur n'a pas de badge.
+	 * « varech », dans l'ordre de l'attribut. Un bateau sans valeur n'a pas de badge. Les cartes en
+	 * affichent une seule, tirée au hasard : voir card_badges().
 	 *
 	 * @param WC_Product $product Bateau.
 	 * @return array[] « label », « kind » (eco) et « icon ».

@@ -986,8 +986,9 @@ final class Icademie_Page_Categorie_View {
 			'reviews' => (int) $product->get_review_count(),
 			'price'   => $product->get_price_html(),
 			'per_day' => class_exists( 'Icademie_Dates_Produit' ) && Icademie_Dates_Produit::requires_dates( $product ),
-			// Un badge par carte, comme dans les maquettes : valeurs de l'attribut « Eco navigation » seules.
-			'badges'  => method_exists( 'Icademie_Page_Accueil_Zones', 'eco_badges' ) ? array_slice( Icademie_Page_Accueil_Zones::eco_badges( $product ), 0, 1 ) : array(),
+			// Un badge par carte, comme dans les maquettes : une valeur de l'attribut « Eco navigation »,
+			// tirée au hasard parmi celles du bateau.
+			'badges'  => method_exists( 'Icademie_Page_Accueil_Zones', 'card_badges' ) ? Icademie_Page_Accueil_Zones::card_badges( $product ) : array(),
 		);
 	}
 
