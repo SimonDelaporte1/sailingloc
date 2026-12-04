@@ -56,14 +56,29 @@ final class Icademie_Demo_Generateur {
 	 */
 	public static function defaults() {
 		return array(
-			'proprietaires' => 10,
-			'annonces_min'  => 5,
-			'annonces_max'  => 10,
-			'commandes'     => 3,
-			'locataires'    => 30,
-			'avis'          => 70,
-			'graine'        => 0,
+			'proprietaires'   => 10,
+			'annonces_min'    => 5,
+			'annonces_max'    => 10,
+			'commandes'       => 3,
+			'commandes_hiver' => 2,
+			'locataires'      => 30,
+			'avis'            => 70,
+			'graine'          => 0,
 		);
+	}
+
+	/**
+	 * Période des réservations en plus (réglage « commandes_hiver ») : du 20 décembre au 31 janvier,
+	 * celle en cours en janvier, sinon la prochaine.
+	 *
+	 * @param DateTimeImmutable|null $today Aujourd'hui (fuseau du site) ; maintenant par défaut.
+	 * @return DateTimeImmutable[] Premier et dernier jour, à minuit.
+	 */
+	public static function winter_period( $today = null ) {
+		$today = ( $today ? $today : new DateTimeImmutable( 'now', wp_timezone() ) )->setTime( 0, 0 );
+		$year  = (int) $today->format( 'Y' ) - ( 1 === (int) $today->format( 'n' ) ? 1 : 0 );
+
+		return array( $today->setDate( $year, 12, 20 ), $today->setDate( $year + 1, 1, 31 ) );
 	}
 
 	/**
@@ -76,13 +91,14 @@ final class Icademie_Demo_Generateur {
 		$input    = is_array( $input ) ? $input : array();
 		$settings = self::defaults();
 		$limits   = array(
-			'proprietaires' => array( 1, 30 ),
-			'annonces_min'  => array( 1, 20 ),
-			'annonces_max'  => array( 1, 20 ),
-			'commandes'     => array( 0, 10 ),
-			'locataires'    => array( 1, 200 ),
-			'avis'          => array( 0, 100 ),
-			'graine'        => array( 0, 999999999 ),
+			'proprietaires'   => array( 1, 30 ),
+			'annonces_min'    => array( 1, 20 ),
+			'annonces_max'    => array( 1, 20 ),
+			'commandes'       => array( 0, 10 ),
+			'commandes_hiver' => array( 0, 10 ),
+			'locataires'      => array( 1, 200 ),
+			'avis'            => array( 0, 100 ),
+			'graine'          => array( 0, 999999999 ),
 		);
 
 		foreach ( $limits as $key => $range ) {
@@ -755,8 +771,9 @@ final class Icademie_Demo_Generateur {
 				$person,
 				array(
 					'port'        => $home,
-					'boutique'    => sprintf( self::pick( Icademie_Demo_Catalogue::shop_patterns() ), $person['prenom'], $person['nom'] ),
+					'boutique'    => sprintf( self::pick( Icademie_Demo_Catalogue::shop_patterns() ), $person['prenom'], $person['nom'], self::de( $person['prenom'] ) ),
 					'description' => sprintf( self::pick( Icademie_Demo_Catalogue::owner_bios() ), $person['prenom'], $ports[ $home ]['a'], $since, 'f' === $person['genre'] ? 'e' : '', 'f' === $person['genre'] ? 'Navigatrice' : 'Navigateur' ),
+					'depuis'      => $since,
 					'inscrit'     => $now - self::rand( 30, 400 ) * DAY_IN_SECONDS,
 				)
 			);
@@ -801,6 +818,11 @@ final class Icademie_Demo_Generateur {
 			}
 		}
 
+		// Méta description de chaque propriétaire (Yoast SEO), d'après ses annonces.
+		foreach ( $owners as $owner_index => $owner ) {
+			$owners[ $owner_index ]['metadesc'] = self::owner_metadesc( $owner, $ports[ $owner['port'] ], wp_list_filter( $listings, array( 'proprietaire' => $owner_index ) ) );
+		}
+
 		// Locataires.
 		$cities = Icademie_Demo_Catalogue::cities();
 
@@ -809,10 +831,24 @@ final class Icademie_Demo_Generateur {
 		}
 
 		// Commandes : sans chevauchement sur un même bateau, ni (si possible) pour un même locataire.
+		// D'abord les réservations passées et à venir, puis celles en plus de la période du
+		// 20 décembre au 31 janvier (jours comptés depuis aujourd'hui).
 		$orders    = array();
 		$busy      = array();
 		$weights   = array();
 		$renter_ct = count( $renters );
+		$winter    = array_map(
+			static function ( $day ) use ( $today ) {
+				// Dates du calendrier comparées en UTC : pas d'heure en trop ou en moins au
+				// changement d'heure.
+				return (int) round( ( strtotime( $day->format( 'Y-m-d' ) . ' UTC' ) - strtotime( $today->format( 'Y-m-d' ) . ' UTC' ) ) / DAY_IN_SECONDS );
+			},
+			self::winter_period( $today )
+		);
+		$requests  = array_merge(
+			array_fill( 0, $settings['commandes'], null ),
+			array_fill( 0, isset( $settings['commandes_hiver'] ) ? (int) $settings['commandes_hiver'] : 0, $winter )
+		);
 
 		foreach ( array_keys( $renters ) as $r ) {
 			// Quelques fidèles : les premiers locataires réservent plus souvent.
@@ -822,14 +858,32 @@ final class Icademie_Demo_Generateur {
 		foreach ( $listings as $listing_index => $listing ) {
 			$periods = array();
 
-			for ( $n = 0; $n < $settings['commandes']; $n++ ) {
+			foreach ( $requests as $window ) {
 				$slot = null;
 
 				for ( $try = 0; $try < 60 && ! $slot; $try++ ) {
-					$future = self::chance( 30 );
-					$start  = $future ? self::rand( 2, 80 ) : -self::rand( 4, 250 );
-					$days   = (int) self::weighted( self::durations( $listing ) );
-					$end    = $start + $days - 1;
+					if ( $window ) {
+						// Location entière dans la période, sans commencer aujourd'hui ni dans les
+						// jours proches (comme les autres).
+						$days   = (int) self::weighted( self::durations( $listing ) );
+						$latest = $window[1] - $days + 1;
+
+						if ( $latest < $window[0] ) {
+							continue;
+						}
+
+						$start = self::rand( $window[0], $latest );
+
+						if ( $start > -4 && $start < 2 ) {
+							continue;
+						}
+					} else {
+						$future = self::chance( 30 );
+						$start  = $future ? self::rand( 2, 80 ) : -self::rand( 4, 250 );
+						$days   = (int) self::weighted( self::durations( $listing ) );
+					}
+
+					$end = $start + $days - 1;
 
 					foreach ( $periods as $period ) {
 						if ( $start <= $period[1] + 1 && $end >= $period[0] - 1 ) {
@@ -1009,7 +1063,6 @@ final class Icademie_Demo_Generateur {
 	 */
 	private static function durations( $listing ) {
 		switch ( $listing['type'] ) {
-			case 'rame':
 			case 'electrique':
 				return array(
 					1 => 70,
@@ -1090,7 +1143,7 @@ final class Icademie_Demo_Generateur {
 			)[ $type ] ?? 0
 		);
 		$power   = self::power_kw( $model['puissance'] );
-		$free    = $skipper || 'rame' === $type || ( null !== $power && $power <= 4.5 );
+		$free    = $skipper || ( null !== $power && $power <= 4.5 );
 
 		// Équipements : ceux de série, puis quelques autres.
 		list( $core, $more ) = Icademie_Demo_Catalogue::equipment( $type, $length );
@@ -1115,7 +1168,7 @@ final class Icademie_Demo_Generateur {
 			$permit = 'cotier';
 		}
 
-		if ( in_array( $type, array( 'rame', 'electrique' ), true ) ) {
+		if ( 'electrique' === $type ) {
 			$fuel = 'sans_objet';
 		} elseif ( $skipper && self::chance( 50 ) ) {
 			$fuel = 'inclus';
@@ -1195,7 +1248,7 @@ final class Icademie_Demo_Generateur {
 		// Attributs (valeurs par slug ; année et puissance par nom, créées si besoin). Un attribut
 		// absent du site (« Eco navigation », par exemple) est laissé de côté à la création.
 		$attributes = array(
-			'pa_type-de-bateau'        => array( $types[ $type ]['attribut'] ),
+			'pa_type-de-bateau'        => '' !== $types[ $type ]['attribut'] ? array( $types[ $type ]['attribut'] ) : array(),
 			'pa_passagers'             => array_map( 'strval', range( 1, max( 1, min( 15, (int) $model['passagers'] ) ) ) ),
 			'pa_cabine'                => $cabins > 0 ? array( (string) min( 4, $cabins ) ) : array(),
 			'pa_nombre-de-couchages'   => $model['couchages'] > 0 ? array( (string) min( 10, (int) $model['couchages'] ) ) : array(),
@@ -1220,14 +1273,14 @@ final class Icademie_Demo_Generateur {
 		if ( in_array( $type, array( 'voilier', 'catamaran' ), true ) ) {
 			$wanted[] = 'pont';
 			$wanted[] = 'pont';
-		} elseif ( 'rame' !== $type ) {
+		} else {
 			$wanted[] = 'barre';
 		}
 
 		$wanted[] = 'lac' === $water ? 'lac' : 'navigation';
 		$wanted[] = 'lac' === $water ? 'lac' : ( self::chance( 50 ) ? 'port' : 'navigation' );
 
-		if ( 'rame' === $type || 'electrique' === $type ) {
+		if ( 'electrique' === $type ) {
 			$wanted[] = $type;
 		}
 
@@ -1293,11 +1346,36 @@ final class Icademie_Demo_Generateur {
 			)
 		);
 		$quality = 'bon' === $tier ? self::rand( 410, 480 ) / 100 : ( 'moyen' === $tier ? self::rand( 330, 400 ) / 100 : self::rand( 240, 320 ) / 100 );
+		$title   = $types[ $type ]['titre'] . ' ' . $model['modele'];
+
+		// Méta description (Yoast SEO) : la plus complète qui tient en 156 caractères.
+		$facts = array( self::length_text( $length ), (int) $model['passagers'] . ' personnes' );
+
+		if ( $cabins > 0 ) {
+			$facts[] = self::cabins_text( $cabins );
+		}
+
+		if ( $skipper ) {
+			$facts[] = 'avec skipper';
+		} elseif ( $free ) {
+			$facts[] = 'sans permis';
+		}
+
+		$site     = self::site_name();
+		$per_day  = number_format( $price, 0, ',', ' ' ) . ' € par jour';
+		$metadesc = self::fit_metadesc(
+			array(
+				sprintf( '%1$s à louer entre particuliers %2$s : %3$s. %4$s, réservation en ligne sur %5$s.', $title, $port['a'], implode( ', ', $facts ), $per_day, $site ),
+				sprintf( '%1$s à louer %2$s : %3$s. %4$s, réservation en ligne sur %5$s.', $title, $port['a'], implode( ', ', $facts ), $per_day, $site ),
+				sprintf( '%1$s à louer %2$s : %3$s. %4$s sur %5$s.', $title, $port['a'], implode( ', ', $facts ), $per_day, $site ),
+				sprintf( '%1$s à louer %2$s : %3$s. %4$s sur %5$s.', $title, $port['a'], implode( ', ', array_slice( $facts, 0, 2 ) ), $per_day, $site ),
+			)
+		);
 
 		return array(
 			'proprietaire' => $owner_index,
 			'type'         => $type,
-			'titre'        => $types[ $type ]['titre'] . ' ' . $model['modele'],
+			'titre'        => $title,
 			'port'         => $port['id'],
 			'prix'         => $price,
 			'passagers'    => (int) $model['passagers'],
@@ -1309,8 +1387,87 @@ final class Icademie_Demo_Generateur {
 			'description'  => $html,
 			/* translators: 1: type de bateau, 2: longueur, 3: passagers, 4: lieu. */
 			'resume'       => sprintf( '%1$s de %2$s pour %3$d personnes, %4$s.', ucfirst( $types[ $type ]['nom'] ), self::length_text( $length ), (int) $model['passagers'], $port['a'] ),
+			'metadesc'     => $metadesc,
 			'qualite'      => $quality,
 			'cree'         => 0,
+		);
+	}
+
+	/** Longueur maximale d'une méta description (Yoast SEO : de 120 à 156 caractères). */
+	const METADESC_MAX = 156;
+
+	/** Méta description de Yoast SEO : métadonnée d'une annonce. */
+	const YOAST_POST_METADESC = '_yoast_wpseo_metadesc';
+
+	/** Méta description de Yoast SEO : métadonnée d'un compte (page d'auteur). */
+	const YOAST_USER_METADESC = 'wpseo_metadesc';
+
+	/**
+	 * Nom du site, pour les méta descriptions.
+	 *
+	 * @return string
+	 */
+	private static function site_name() {
+		$name = trim( html_entity_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES, 'UTF-8' ) );
+
+		return '' !== $name ? $name : 'SailingLoc';
+	}
+
+	/**
+	 * Méta description : la première des versions (de la plus complète à la plus courte) qui tient
+	 * dans la longueur conseillée par Yoast SEO, sinon la dernière, coupée au dernier mot.
+	 *
+	 * @param string[] $versions Versions.
+	 * @return string
+	 */
+	private static function fit_metadesc( $versions ) {
+		foreach ( $versions as $text ) {
+			if ( mb_strlen( $text ) <= self::METADESC_MAX ) {
+				return $text;
+			}
+		}
+
+		$text = mb_substr( (string) end( $versions ), 0, self::METADESC_MAX - 1 );
+
+		return preg_replace( '/[\s,;:.]+\S*$/u', '', $text ) . '…';
+	}
+
+	/**
+	 * Méta description d'un propriétaire (Yoast SEO) : sa boutique, ses bateaux, son port.
+	 *
+	 * @param array   $owner    Propriétaire.
+	 * @param array   $port     Port du propriétaire.
+	 * @param array[] $listings Ses annonces.
+	 * @return string
+	 */
+	private static function owner_metadesc( $owner, $port, $listings ) {
+		$types  = Icademie_Demo_Catalogue::types();
+		$counts = array_count_values( wp_list_pluck( $listings, 'type' ) );
+		$total  = count( $listings );
+		$parts  = array();
+
+		arsort( $counts );
+
+		foreach ( $counts as $type => $count ) {
+			$parts[] = $count . ' ' . ( $count > 1 ? $types[ $type ]['pluriel'] : $types[ $type ]['nom'] );
+		}
+
+		$boats = sprintf( '%d %s', $total, $total > 1 ? 'bateaux' : 'bateau' );
+		$list  = self::join_list( $parts );
+		$since = isset( $owner['depuis'] ) ? sprintf( ' depuis %d', (int) $owner['depuis'] ) : '';
+		$site  = self::site_name();
+
+		if ( ! $listings ) {
+			return self::fit_metadesc( array( sprintf( '%1$s : location de bateaux entre particuliers. %2$s vous accueille %3$s%4$s. Réservation en ligne sur %5$s.', $owner['boutique'], $owner['prenom'], $port['a'], $since, $site ) ) );
+		}
+
+		return self::fit_metadesc(
+			array(
+				sprintf( '%1$s : %2$s à louer (%3$s). %4$s, propriétaire %5$s%6$s, vous accueille au départ.', $owner['boutique'], $boats, $list, $owner['prenom'], $port['a'], $since ),
+				sprintf( '%1$s : %2$s à louer (%3$s). %4$s vous accueille %5$s%6$s.', $owner['boutique'], $boats, $list, $owner['prenom'], $port['a'], $since ),
+				sprintf( '%1$s : %2$s à louer %3$s (%4$s). Réservation en ligne sur %5$s.', $owner['boutique'], $boats, $port['a'], $list, $site ),
+				sprintf( '%1$s : %2$s à louer entre particuliers. %3$s vous accueille %4$s%5$s. Réservation en ligne sur %6$s.', $owner['boutique'], $boats, $owner['prenom'], $port['a'], $since, $site ),
+			)
 		);
 	}
 
@@ -1606,6 +1763,12 @@ final class Icademie_Demo_Generateur {
 		update_user_meta( $id, 'pv_shop_description', $spec['description'] );
 		update_user_meta( $id, 'pv_seller_info', '' );
 		update_user_meta( $id, '_wcv_vendor_status', 'active' );
+
+		// Méta description du profil (Yoast SEO, champ « Méta description » du compte).
+		if ( ! empty( $spec['metadesc'] ) ) {
+			update_user_meta( $id, self::YOAST_USER_METADESC, $spec['metadesc'] );
+		}
+
 		update_user_meta( $id, Icademie_Donnees_Demo::META, '1' );
 
 		return $id;
@@ -1656,7 +1819,8 @@ final class Icademie_Demo_Generateur {
 
 	/**
 	 * Valeur d'attribut : terme existant (par slug, ou par nom pour l'année et la puissance), créé
-	 * si besoin pour l'année et la puissance (gardé dans le lot pour la suppression).
+	 * si besoin pour l'année, la puissance et les types qui ont une « valeur » (« Catamaran ») ;
+	 * gardé dans le lot pour la suppression.
 	 *
 	 * @param string $taxonomy Attribut.
 	 * @param string $value    Slug ou nom.
@@ -1675,11 +1839,21 @@ final class Icademie_Demo_Generateur {
 			return (int) $term->term_id;
 		}
 
-		if ( ! $by_name ) {
+		$name = $by_name ? $value : '';
+
+		if ( 'pa_type-de-bateau' === $taxonomy ) {
+			foreach ( Icademie_Demo_Catalogue::types() as $type ) {
+				if ( $value === $type['attribut'] && ! empty( $type['valeur'] ) ) {
+					$name = $type['valeur'];
+				}
+			}
+		}
+
+		if ( '' === $name ) {
 			return 0;
 		}
 
-		$created = wp_insert_term( $value, $taxonomy, array( 'slug' => sanitize_title( $value ) ) );
+		$created = wp_insert_term( $name, $taxonomy, array( 'slug' => sanitize_title( $value ) ) );
 
 		if ( is_wp_error( $created ) ) {
 			return 0;
@@ -1763,6 +1937,11 @@ final class Icademie_Demo_Generateur {
 		$product->update_meta_data( Icademie_Donnees_Demo::META, '1' );
 		// Google Listings & Ads : annonces fictives jamais envoyées à Google Merchant Center.
 		$product->update_meta_data( '_wc_gla_visibility', 'dont-sync-and-show' );
+
+		// Méta description (Yoast SEO, champ « Méta description » de l'annonce).
+		if ( ! empty( $spec['metadesc'] ) ) {
+			$product->update_meta_data( self::YOAST_POST_METADESC, $spec['metadesc'] );
+		}
 
 		if ( class_exists( 'Icademie_Annonce_Conditions' ) ) {
 			$definitions = Icademie_Annonce_Conditions::definitions();

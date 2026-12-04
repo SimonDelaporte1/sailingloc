@@ -32,6 +32,9 @@ final class Icademie_Demo_CLI {
 	 * [--commandes=<nombre>]
 	 * : Réservations par bateau (3).
 	 *
+	 * [--commandes-hiver=<nombre>]
+	 * : Réservations en plus par bateau, du 20 décembre au 31 janvier (2).
+	 *
 	 * [--locataires=<nombre>]
 	 * : Comptes locataires (30).
 	 *
@@ -58,13 +61,14 @@ final class Icademie_Demo_CLI {
 		$settings = array();
 
 		foreach ( array(
-			'proprietaires' => 'proprietaires',
-			'annonces-min'  => 'annonces_min',
-			'annonces-max'  => 'annonces_max',
-			'commandes'     => 'commandes',
-			'locataires'    => 'locataires',
-			'avis'          => 'avis',
-			'graine'        => 'graine',
+			'proprietaires'   => 'proprietaires',
+			'annonces-min'    => 'annonces_min',
+			'annonces-max'    => 'annonces_max',
+			'commandes'       => 'commandes',
+			'commandes-hiver' => 'commandes_hiver',
+			'locataires'      => 'locataires',
+			'avis'            => 'avis',
+			'graine'          => 'graine',
 		) as $option => $key ) {
 			if ( isset( $assoc[ $option ] ) ) {
 				$settings[ $key ] = $assoc[ $option ];

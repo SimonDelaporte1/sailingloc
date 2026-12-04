@@ -16,19 +16,26 @@ defined( 'ABSPATH' ) || exit;
 final class Icademie_Demo_Catalogue {
 
 	/**
-	 * Types de bateau : valeur de l'attribut « Type de bateau », libellé du titre, libellé du texte.
+	 * Types de bateau : valeur de l'attribut « Type de bateau », libellé du titre, libellé du texte
+	 * (singulier, pluriel).
+	 *
+	 * « valeur » : nom de la valeur à créer quand l'attribut ne l'a pas (la valeur « Catamaran »,
+	 * absente de la production le 2026-12-04, où les catamarans étaient classés en « Voile ») ; créée
+	 * par la génération, elle est retirée à la suppression si plus aucun bateau ne l'utilise.
+	 *
+	 * « attribut » vide : le bateau n'a aucune valeur de « Type de bateau » (les hybrides, à la
+	 * demande du 2026-12-04 ; la production n'a pas de valeur « Hybride »).
 	 *
 	 * @return array[]
 	 */
 	public static function types() {
 		return array(
-			'voilier'     => array( 'attribut' => 'voile', 'titre' => 'Voilier', 'nom' => 'voilier' ),
-			'catamaran'   => array( 'attribut' => 'voile', 'titre' => 'Catamaran', 'nom' => 'catamaran' ),
-			'moteur'      => array( 'attribut' => 'moteur', 'titre' => 'Bateau à moteur', 'nom' => 'bateau à moteur' ),
-			'semi-rigide' => array( 'attribut' => 'semi-rigide', 'titre' => 'Semi-rigide', 'nom' => 'semi-rigide' ),
-			'electrique'  => array( 'attribut' => 'electrique', 'titre' => 'Bateau électrique', 'nom' => 'bateau électrique' ),
-			'hybride'     => array( 'attribut' => 'hybride', 'titre' => 'Bateau hybride', 'nom' => 'bateau hybride' ),
-			'rame'        => array( 'attribut' => 'rame', 'titre' => 'Barque à rames', 'nom' => 'barque' ),
+			'voilier'     => array( 'attribut' => 'voile', 'titre' => 'Voilier', 'nom' => 'voilier', 'pluriel' => 'voiliers' ),
+			'catamaran'   => array( 'attribut' => 'catamaran', 'valeur' => 'Catamaran', 'titre' => 'Catamaran', 'nom' => 'catamaran', 'pluriel' => 'catamarans' ),
+			'moteur'      => array( 'attribut' => 'moteur', 'titre' => 'Bateau à moteur', 'nom' => 'bateau à moteur', 'pluriel' => 'bateaux à moteur' ),
+			'semi-rigide' => array( 'attribut' => 'semi-rigide', 'titre' => 'Semi-rigide', 'nom' => 'semi-rigide', 'pluriel' => 'semi-rigides' ),
+			'electrique'  => array( 'attribut' => 'electrique', 'titre' => 'Bateau électrique', 'nom' => 'bateau électrique', 'pluriel' => 'bateaux électriques' ),
+			'hybride'     => array( 'attribut' => '', 'titre' => 'Bateau hybride', 'nom' => 'bateau hybride', 'pluriel' => 'bateaux hybrides' ),
 		);
 	}
 
@@ -40,15 +47,15 @@ final class Icademie_Demo_Catalogue {
 	 */
 	public static function type_weights( $water ) {
 		return 'lac' === $water
-			? array( 'electrique' => 30, 'moteur' => 25, 'voilier' => 25, 'rame' => 15, 'semi-rigide' => 5 )
-			: array( 'voilier' => 32, 'catamaran' => 13, 'moteur' => 32, 'semi-rigide' => 12, 'hybride' => 8, 'rame' => 3 );
+			? array( 'electrique' => 35, 'moteur' => 30, 'voilier' => 30, 'semi-rigide' => 5 )
+			: array( 'voilier' => 32, 'catamaran' => 16, 'moteur' => 32, 'semi-rigide' => 12, 'hybride' => 8 );
 	}
 
 	/**
 	 * Modèles : type, nom, longueur (m), cabines, couchages, passagers, puissance, prix par jour, lac.
 	 *
 	 * « lac » : modèle loué aussi sur un lac (petite taille). Puissance : moteur principal, ou
-	 * moteur auxiliaire d'un voilier ; vide pour les barques.
+	 * moteur auxiliaire d'un voilier.
 	 *
 	 * @return array[]
 	 */
@@ -111,10 +118,6 @@ final class Icademie_Demo_Catalogue {
 			// Bateaux hybrides.
 			array( 'hybride', 'Greenline 33', 10.0, 2, 4, 8, '220 CV et 7 kW', 450, false ),
 			array( 'hybride', 'Greenline 39', 11.9, 2, 6, 10, '2 × 220 CV et 7 kW', 520, false ),
-			// Barques.
-			array( 'rame', 'Rigiflex Cap 370', 3.7, 0, 0, 4, '', 45, true ),
-			array( 'rame', 'Pioner 12', 3.7, 0, 0, 4, '', 40, true ),
-			array( 'rame', 'Linder 410', 4.1, 0, 0, 4, '', 50, true ),
 		);
 		$models = array();
 
@@ -234,12 +237,13 @@ final class Icademie_Demo_Catalogue {
 	}
 
 	/**
-	 * Noms des boutiques des propriétaires (« %1$s » prénom, « %2$s » nom).
+	 * Noms des boutiques des propriétaires (« %1$s » prénom, « %2$s » nom, « %3$s » « de » ou
+	 * « d' » devant le prénom).
 	 *
 	 * @return string[]
 	 */
 	public static function shop_patterns() {
-		return array( 'Les bateaux de %1$s', '%1$s Nautique', 'Croisières %2$s', '%2$s Plaisance', 'Escales %2$s', 'Location %2$s', 'Voiles %2$s', 'Atelier nautique %2$s', 'Les escapades de %1$s', '%2$s Marine' );
+		return array( 'Les bateaux %3$s%1$s', '%1$s Nautique', 'Croisières %2$s', '%2$s Plaisance', 'Escales %2$s', 'Location %2$s', 'Voiles %2$s', 'Atelier nautique %2$s', 'Les escapades %3$s%1$s', '%2$s Marine' );
 	}
 
 	/**
@@ -354,16 +358,6 @@ final class Icademie_Demo_Catalogue {
 				),
 				'ouvert'    => array(),
 			),
-			'rame'        => array(
-				'intro'     => array(
-					'Barque {modele} à rames, stable et légère, pour une balade tranquille {lieu}.',
-					'Envie de calme ? Ma barque {modele} se manie sans effort, même pour les débutants.',
-				),
-				'interieur' => array(),
-				'ouvert'    => array(
-					'Jusqu\'à {passagers} personnes à bord ; gilets de sauvetage fournis pour toute la famille.',
-				),
-			),
 		);
 	}
 
@@ -437,7 +431,6 @@ final class Icademie_Demo_Catalogue {
 				'semi-rigide' => array( 'Parfait pour rejoindre les plages inaccessibles à pied.', 'Rapide et très stable, même avec un peu de clapot.' ),
 				'electrique'  => array( 'Silencieux et très simple à piloter, idéal en famille.', 'Quel plaisir de naviguer sans bruit.' ),
 				'hybride'     => array( 'Navigation silencieuse en mode électrique, très agréable.', 'Très bonne autonomie, nous avons peu utilisé le diesel.' ),
-				'rame'        => array( 'Idéal pour une balade tranquille.', 'Les enfants ont adoré ramer à tour de rôle.' ),
 			),
 			'fin'      => array(
 				'+' => array( 'Merci {proprietaire} !', 'Nous reviendrons l\'an prochain.', 'À recommander les yeux fermés.', 'Merci pour ce beau séjour.' ),
