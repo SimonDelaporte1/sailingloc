@@ -1,6 +1,6 @@
 <?php
 /**
- * Réservation d'un bateau : disponibilités, passagers, frais de service (encarts 5 et 9).
+ * Réservation d'un bateau : disponibilités, frais de service (encarts 5 et 9).
  *
  * @package Icademie_Page_Annonce
  */
@@ -15,15 +15,13 @@ defined( 'ABSPATH' ) || exit;
  * - les jours déjà réservés : dates des commandes du bateau en cours, terminées ou en attente de
  *   paiement par virement (en cours, terminée, en attente) ; une réservation qui chevauche ces jours,
  *   ou un autre bateau identique du panier, est refusée à l'ajout au panier et à la commande ;
- * - le nombre de passagers, gardé dans le panier et la commande ;
+ * - le nombre de passagers d'une réservation qui en a un (panier commencé avant le retrait de ce
+ *   choix du module, commandes de démonstration), affiché au panier et gardé dans la commande ;
  * - les frais de service : 10 % du montant de la location, ajoutés au panier ;
  * - une réservation par bateau et par période (le nombre ne se choisit pas), et le passage direct
  *   à la commande après « Demander à réserver ».
  */
 final class Icademie_Annonce_Reservation {
-
-	/** Champ du nombre de passagers. */
-	const FIELD_PASSENGERS = 'icademie_passagers';
 
 	/** Champ caché du module de réservation (passage direct à la commande). */
 	const MARKER = 'icademie_reserver';
@@ -42,7 +40,6 @@ final class Icademie_Annonce_Reservation {
 	 */
 	public static function init() {
 		add_filter( 'woocommerce_add_to_cart_validation', array( __CLASS__, 'validate' ), 20, 2 );
-		add_filter( 'woocommerce_add_cart_item_data', array( __CLASS__, 'add_cart_item_data' ), 10, 2 );
 		add_filter( 'woocommerce_get_item_data', array( __CLASS__, 'display_cart_item_data' ), 20, 2 );
 		add_action( 'woocommerce_checkout_create_order_line_item', array( __CLASS__, 'add_order_item_meta' ), 20, 3 );
 		add_action( 'woocommerce_cart_calculate_fees', array( __CLASS__, 'add_service_fee' ) );
@@ -246,19 +243,6 @@ final class Icademie_Annonce_Reservation {
 	}
 
 	/**
-	 * Nombre de passagers maximal d'un bateau (attribut « Passagers »).
-	 *
-	 * @param WC_Product $product Bateau.
-	 * @return int 0 si l'attribut n'est pas renseigné.
-	 */
-	public static function max_passengers( $product ) {
-		$attribute = class_exists( 'Icademie_Page_Accueil_Zones' ) ? Icademie_Page_Accueil_Zones::PASSENGERS_ATTRIBUTE : 'passagers';
-		$max       = class_exists( 'Icademie_Page_Categorie_View' ) ? Icademie_Page_Categorie_View::attribute_max( $product, $attribute ) : null;
-
-		return $max ? (int) floor( $max['number'] ) : 0;
-	}
-
-	/**
 	 * Valeur envoyée d'un champ du formulaire d'ajout au panier.
 	 *
 	 * @param string $field Nom du champ.
@@ -270,7 +254,7 @@ final class Icademie_Annonce_Reservation {
 	}
 
 	/**
-	 * Refuse une réservation sur des jours déjà réservés, ou un nombre de passagers impossible.
+	 * Refuse une réservation sur des jours déjà réservés.
 	 *
 	 * Après le contrôle des dates de l'extension des dates (dates présentes et dans l'ordre).
 	 *
@@ -294,20 +278,6 @@ final class Icademie_Annonce_Reservation {
 		if ( '' !== $start && '' !== $end && self::overlaps_cart( $product_id, $start, $end ) ) {
 			wc_add_notice( __( 'Votre panier contient déjà une réservation de ce bateau sur une partie de ces dates.', 'icademie-page-annonce' ), 'error' );
 			return false;
-		}
-
-		$passengers = self::posted( self::FIELD_PASSENGERS );
-
-		if ( '' !== $passengers ) {
-			$product = wc_get_product( $product_id );
-			$max     = $product ? self::max_passengers( $product ) : 0;
-			$number  = ctype_digit( $passengers ) ? (int) $passengers : 0;
-
-			if ( $number < 1 || ( $max && $number > $max ) ) {
-				/* translators: %d: nombre de passagers maximal. */
-				wc_add_notice( $max ? sprintf( __( 'Choisissez de 1 à %d passagers.', 'icademie-page-annonce' ), $max ) : __( 'Choisissez un nombre de passagers.', 'icademie-page-annonce' ), 'error' );
-				return false;
-			}
 		}
 
 		return true;
@@ -340,24 +310,7 @@ final class Icademie_Annonce_Reservation {
 	}
 
 	/**
-	 * Garde le nombre de passagers dans l'article du panier.
-	 *
-	 * @param array $cart_item_data Données de l'article.
-	 * @param int   $product_id     Bateau.
-	 * @return array
-	 */
-	public static function add_cart_item_data( $cart_item_data, $product_id ) {
-		$passengers = self::posted( self::FIELD_PASSENGERS );
-
-		if ( self::is_rental( $product_id ) && '' !== $passengers && ctype_digit( $passengers ) && (int) $passengers > 0 ) {
-			$cart_item_data[ self::CART_PASSENGERS ] = (int) $passengers;
-		}
-
-		return $cart_item_data;
-	}
-
-	/**
-	 * Nombre de passagers affiché dans le panier et la commande.
+	 * Nombre de passagers affiché dans le panier et la commande, pour un article qui en a un.
 	 *
 	 * @param array[] $item_data Lignes affichées.
 	 * @param array   $cart_item Article.

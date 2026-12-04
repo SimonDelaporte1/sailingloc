@@ -112,6 +112,13 @@
 	margin-top: 0.4em;
 	color: #b83a24;
 	font-size: 0.875em;
+	font-weight: 700;
+}
+
+/* Erreur (charte) : jamais la couleur seule, icône et texte. Icône décorative, non lue. */
+.icademie-avis-critere__erreur::before {
+	content: "⚠ ";
+	content: "⚠ " / "";
 }
 
 .icademie-avis-critere__erreur[hidden] {

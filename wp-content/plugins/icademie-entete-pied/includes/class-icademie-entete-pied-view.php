@@ -19,6 +19,9 @@ final class Icademie_Entete_Pied_View {
 	/** Niveaux de catégories du menu des destinations (pays, région, port…). */
 	const DESTINATIONS_DEPTH = 3;
 
+	/** Logo image de l'en-tête : hauteur affichée, en pixels (largeur d'après ses proportions). */
+	const LOGO_HEIGHT = 60;
+
 	/** Centre d'aide du pied de page : catégorie d'articles (slug). */
 	const HELP_CATEGORY = 'aide';
 
@@ -49,6 +52,40 @@ final class Icademie_Entete_Pied_View {
 			'first' => $name,
 			'last'  => '',
 			'name'  => $name,
+		);
+	}
+
+	/**
+	 * Logo image de l'en-tête (Réglages › En-tête et pied de page), à la place du logo typographique.
+	 *
+	 * Image originale, jamais une variante choisie par WordPress : pour une taille demandée sans
+	 * variante aux mêmes proportions (petit logo), WordPress se rabat sur la miniature, recadrée
+	 * (150 × 100 pour un logo de 100 px de haut). Largeur et hauteur de la balise à la taille affichée
+	 * (LOGO_HEIGHT, largeur d'après les proportions : place réservée avant le chargement, pas de
+	 * décalage de la page) ; variantes aux mêmes proportions proposées pour les écrans haute densité.
+	 * Ni chargement différé (en haut de chaque page), ni priorité haute : celle-ci revient à la grande
+	 * image de la page.
+	 *
+	 * @return string Balise img, texte de remplacement : le nom du site ; vide sans logo.
+	 */
+	public static function logo_image() {
+		$id    = Icademie_Entete_Pied_Settings::logo_id();
+		$image = $id ? wp_get_attachment_image_src( $id, 'full' ) : false;
+
+		if ( ! $image || empty( $image[1] ) || empty( $image[2] ) ) {
+			return '';
+		}
+
+		$width  = max( 1, (int) round( self::LOGO_HEIGHT * $image[1] / $image[2] ) );
+		$srcset = wp_get_attachment_image_srcset( $id, 'full' );
+
+		return sprintf(
+			'<img class="icademie-ep__logo-image" src="%1$s" width="%2$d" height="%3$d" alt="%4$s"%5$s decoding="async">',
+			esc_url( $image[0] ),
+			$width,
+			self::LOGO_HEIGHT,
+			esc_attr( self::logo()['name'] ),
+			$srcset ? ' srcset="' . esc_attr( $srcset ) . '" sizes="' . $width . 'px"' : ''
 		);
 	}
 
@@ -516,16 +553,18 @@ final class Icademie_Entete_Pied_View {
 		$logged_in    = is_user_logged_in();
 		$account      = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : wp_login_url();
 		$destinations = $compact || ! Icademie_Entete_Pied_Settings::destinations_enabled() ? null : self::destinations();
+		$propose      = $compact || ! Icademie_Entete_Pied_Settings::propose_enabled() ? '' : self::propose_url();
 
 		return array(
 			'compact'       => $compact,
 			'logo'          => self::logo(),
+			'logo_image'    => self::logo_image(),
 			'home'          => home_url( '/' ),
 			'menu'          => $compact ? array() : self::menu( null !== $destinations ),
 			'lang'          => Icademie_Entete_Pied_Settings::get( 'langue', 'FR · €' ),
 			'destinations'  => $destinations,
-			'propose'       => $compact ? '' : self::propose_url(),
-			'propose_note'  => $compact ? '' : self::access_note( self::propose_url() ),
+			'propose'       => $propose,
+			'propose_note'  => '' === $propose ? '' : self::access_note( $propose ),
 			'account_url'   => $account,
 			'account_label' => $logged_in ? __( 'Mon compte', 'icademie-entete-pied' ) : __( 'Connexion', 'icademie-entete-pied' ),
 			'cart_url'      => function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '',
@@ -774,15 +813,17 @@ final class Icademie_Entete_Pied_View {
 		}
 
 		return array(
-			'logo'     => self::logo(),
-			'home'     => home_url( '/' ),
-			'baseline' => Icademie_Entete_Pied_Settings::get( 'baseline', (string) get_bloginfo( 'description' ) ),
-			'contact'  => self::contact_details(),
-			'columns'  => $columns,
-			'legal'    => $legal,
-			'lang'     => Icademie_Entete_Pied_Settings::get( 'langue_longue', 'Français · €' ),
-			'payments' => Icademie_Entete_Pied_Settings::get( 'paiements' ),
-			'year'     => wp_date( 'Y' ),
+			'logo'       => self::logo(),
+			'home'       => home_url( '/' ),
+			'baseline'   => Icademie_Entete_Pied_Settings::get( 'baseline', (string) get_bloginfo( 'description' ) ),
+			'contact'    => self::contact_details(),
+			'columns'    => $columns,
+			'legal'      => $legal,
+			// Code des réglages ajouté à la suite des liens légaux (lien qui rouvre le bandeau de cookies…).
+			'legal_code' => Icademie_Entete_Pied_Settings::get( 'legal_code' ),
+			'lang'       => Icademie_Entete_Pied_Settings::get( 'langue_longue', 'Français · €' ),
+			'payments'   => Icademie_Entete_Pied_Settings::get( 'paiements' ),
+			'year'       => wp_date( 'Y' ),
 		);
 	}
 }

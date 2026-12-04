@@ -560,6 +560,18 @@ html.icademie-categorie-panneau {
 	text-transform: uppercase;
 }
 
+/* Titre précédé d'une icône (feuille de l'éco-navigation). */
+.icademie-categorie .icademie-categorie__legend.has-icon {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+/* Éco-navigation : titre et feuille en vert « varech », comme les badges écologiques. */
+.icademie-categorie .icademie-categorie__group--eco .icademie-categorie__legend {
+	color: var(--ic-eco);
+}
+
 /* Tout le contenu du groupe sous le titre (le titre est flottant pour garder sa marge). */
 .icademie-categorie__group > :not(.icademie-categorie__legend) {
 	clear: left;
@@ -1952,22 +1964,30 @@ html.icademie-categorie-panneau {
 		min-height: 40px;
 	}
 
-	/* Barre collante en haut de l'écran : « Filtres (n) » et « Trier », filtres actifs dessous. */
+	/*
+	 * Barre collante en bas de l'écran : « Filtres (n) » et « Trier », filtres actifs dessous.
+	 * Affichée après les résultats (et « Afficher plus »), sur toute la largeur de l'écran : elle
+	 * reste au bas de l'écran pendant qu'on parcourt les bateaux, puis se pose à la fin de la liste,
+	 * sans couvrir le pied de page. Dans le code, elle reste avant les bateaux : ordre de lecture et
+	 * de tabulation inchangé (filtres, puis résultats).
+	 */
 	.icademie-categorie__toolbar,
 	.icademie-categorie__toolbar:not(.has-chips) {
 		position: sticky;
-		top: 0;
+		bottom: 0;
 		z-index: 5;
+		order: 1;
 		grid-template-areas:
 			"button sort"
 			"active active";
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 8px;
 		min-height: 0;
-		padding: 12px 16px;
-		border: 1px solid var(--ic-border);
-		border-radius: 8px;
+		margin: 0 -16px;
+		padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+		border-top: 1px solid var(--ic-border);
 		background: var(--ic-surface);
+		box-shadow: 0 -4px 16px rgba(15, 34, 51, 0.14);
 	}
 
 	.icademie-categorie__toolbar {

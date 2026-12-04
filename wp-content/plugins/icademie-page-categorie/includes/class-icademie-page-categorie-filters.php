@@ -66,6 +66,9 @@ final class Icademie_Page_Categorie_Filters {
 	 * La clé sert de nom aux champs du formulaire. Un filtre d'attribut n'est affiché que si des
 	 * bateaux de la catégorie ont une valeur pour cet attribut.
 	 *
+	 * Facultatifs : « icon » (nom d'une icône de Icademie_Page_Categorie::icon(), avant le titre) et
+	 * « tone » (« eco » : titre en vert « varech », comme les badges écologiques des cartes).
+	 *
 	 * @return array[]
 	 */
 	public static function definitions() {
@@ -109,6 +112,15 @@ final class Icademie_Page_Categorie_Filters {
 				'attribute'  => 'permis-bateau',
 				'label'      => __( 'Permis bateau', 'icademie-page-categorie' ),
 				'query_type' => 'or',
+			),
+			// Attribut « Eco navigation » : équipements écologiques, tous les choix requis.
+			'eco'         => array(
+				'control'    => 'checkboxes',
+				'attribute'  => 'eco-navigation',
+				'label'      => __( 'Eco-navigation', 'icademie-page-categorie' ),
+				'query_type' => 'and',
+				'icon'       => 'leaf',
+				'tone'       => 'eco',
 			),
 			'equipements' => array(
 				'control'    => 'checkboxes',

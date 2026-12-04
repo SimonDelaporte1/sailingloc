@@ -566,9 +566,79 @@ html.icademie-annonce-barre body {
 }
 
 .icademie-annonce__dates {
+	position: relative;
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 10px;
+}
+
+/* Dates (script) : boutons à la place des champs du navigateur, calendrier dessous. */
+.icademie-annonce .icademie-annonce__date-button {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	text-align: left;
+	cursor: pointer;
+}
+
+.icademie-annonce .icademie-annonce__date-button[aria-expanded="true"] {
+	border-color: var(--ic-primary);
+}
+
+.icademie-annonce__date-value {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.icademie-annonce__date-button.is-empty .icademie-annonce__date-value {
+	color: var(--ic-placeholder);
+}
+
+.icademie-annonce__date-button .icademie-annonce__icon {
+	color: var(--ic-muted);
+}
+
+.icademie-annonce__picker {
+	position: absolute;
+	top: calc(100% + 8px);
+	left: 0;
+	z-index: 20;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	width: 100%;
+	min-width: 288px;
+	padding: 12px 16px 16px;
+	border: 1px solid var(--ic-border);
+	border-radius: 12px;
+	background: var(--ic-surface);
+	box-shadow: var(--ic-shadow-panel);
+}
+
+.icademie-annonce__picker-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.icademie-annonce__picker-hint {
+	padding-top: 2px;
+	color: var(--ic-text);
+	font-size: 14px;
+	line-height: 20px;
+}
+
+.icademie-annonce__picker .icademie-annonce__close {
+	margin: -8px -10px 0 0;
+}
+
+.icademie-annonce__picker .icademie-annonce__legend {
+	gap: 6px 14px;
+	font-size: 13px;
 }
 
 .icademie-annonce__field {
@@ -2004,8 +2074,14 @@ html.icademie-annonce-barre body {
 		flex-basis: 300px;
 	}
 
-	.icademie-annonce__similar-nav {
-		display: none;
+	/*
+	 * Flèches gardées avec une souris ou un pavé tactile (sans elles, les cartes ne défilent pas) ;
+	 * écrans seulement tactiles : on fait glisser les cartes, avec les points.
+	 */
+	@media (hover: none) and (pointer: coarse) {
+		.icademie-annonce__similar-nav {
+			display: none;
+		}
 	}
 
 	.icademie-annonce.has-js .icademie-annonce__dots {
@@ -2146,8 +2222,10 @@ html.icademie-annonce-barre body {
 		display: none;
 	}
 
+	/* Une colonne, blocs sur toute la largeur (« start » vient de la grille de la tablette). */
 	.icademie-annonce__booking-form {
 		display: flex;
+		align-items: stretch;
 		gap: 14px;
 	}
 

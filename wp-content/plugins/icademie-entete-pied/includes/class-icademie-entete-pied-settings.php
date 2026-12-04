@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Page de réglages : bouton « Proposer mon bateau », menu, colonnes et liens du pied de page.
+ * Page de réglages : logo, bouton « Proposer mon bateau », menu, colonnes et liens du pied de page.
  *
  * Les liens se saisissent comme des adresses (champs texte). Tant qu'une partie n'a pas été
  * enregistrée, ses valeurs par défaut sont tirées du site (boutique, catégories, pages Contact et
@@ -35,6 +35,7 @@ final class Icademie_Entete_Pied_Settings {
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'add_page' ) );
 		add_action( 'admin_init', array( __CLASS__, 'register' ) );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
 	}
 
 	/**
@@ -62,6 +63,18 @@ final class Icademie_Entete_Pied_Settings {
 	}
 
 	/**
+	 * Logo de l'en-tête : image de la médiathèque (0 : aucune, ou image supprimée depuis).
+	 *
+	 * @return int ID de la pièce jointe.
+	 */
+	public static function logo_id() {
+		$options = self::options();
+		$id      = isset( $options['logo'] ) ? absint( $options['logo'] ) : 0;
+
+		return $id && wp_attachment_is_image( $id ) ? $id : 0;
+	}
+
+	/**
 	 * La recherche de bateaux est-elle dans l'en-tête ?
 	 *
 	 * @return bool
@@ -70,6 +83,17 @@ final class Icademie_Entete_Pied_Settings {
 		$options = self::options();
 
 		return ! array_key_exists( 'recherche', $options ) || ! empty( $options['recherche'] );
+	}
+
+	/**
+	 * Bouton « Proposer mon bateau » dans l'en-tête (barre et panneau du menu) ?
+	 *
+	 * @return bool
+	 */
+	public static function propose_enabled() {
+		$options = self::options();
+
+		return ! array_key_exists( 'proposer', $options ) || ! empty( $options['proposer'] );
 	}
 
 	/**
@@ -130,6 +154,22 @@ final class Icademie_Entete_Pied_Settings {
 	}
 
 	/**
+	 * Médiathèque et script du champ « Logo » (ceux des champs d'image de l'extension de la page
+	 * d'accueil), sur la page de réglages seulement.
+	 *
+	 * @param string $hook Page de l'administration.
+	 */
+	public static function enqueue_assets( $hook ) {
+		if ( 'settings_page_' . self::PAGE !== $hook || ! method_exists( 'Icademie_Page_Accueil_Settings', 'enqueue_media_script' ) ) {
+			return;
+		}
+
+		Icademie_Page_Accueil_Settings::enqueue_media_script();
+		// Aperçu sur le fond de l'en-tête (encre) : un logo clair reste visible.
+		wp_add_inline_style( 'common', '.icademie-entete-logo [data-media-preview]:not(:empty){display:inline-block;padding:12px 16px;background:#0f2233}' );
+	}
+
+	/**
 	 * Déclare l'option.
 	 */
 	public static function register() {
@@ -152,8 +192,11 @@ final class Icademie_Entete_Pied_Settings {
 	 */
 	public static function sanitize( $input ) {
 		$input = is_array( $input ) ? $input : array();
+		$logo  = isset( $input['logo'] ) ? absint( $input['logo'] ) : 0;
 		$clean = array(
+			'logo'          => $logo && wp_attachment_is_image( $logo ) ? $logo : 0,
 			'menu'          => isset( $input['menu'] ) ? absint( $input['menu'] ) : 0,
+			'proposer'      => empty( $input['proposer'] ) ? 0 : 1,
 			'proposer_url'  => isset( $input['proposer_url'] ) ? esc_url_raw( trim( (string) $input['proposer_url'] ) ) : '',
 			'langue'        => isset( $input['langue'] ) ? sanitize_text_field( (string) $input['langue'] ) : '',
 			'langue_longue' => isset( $input['langue_longue'] ) ? sanitize_text_field( (string) $input['langue_longue'] ) : '',
@@ -164,6 +207,7 @@ final class Icademie_Entete_Pied_Settings {
 			'paiements'     => isset( $input['paiements'] ) ? sanitize_text_field( (string) $input['paiements'] ) : '',
 			'colonnes'      => array(),
 			'legal'         => self::sanitize_links( isset( $input['legal'] ) ? $input['legal'] : array(), self::LEGAL_LINKS ),
+			'legal_code'    => self::sanitize_code( isset( $input['legal_code'] ) ? $input['legal_code'] : '' ),
 		);
 
 		for ( $i = 0; $i < self::COLUMNS; $i++ ) {
@@ -208,6 +252,21 @@ final class Icademie_Entete_Pied_Settings {
 		}
 
 		return $links;
+	}
+
+	/**
+	 * Code HTML à la suite des liens légaux (lien qui rouvre le bandeau de cookies…).
+	 *
+	 * Gardé tel quel, JavaScript compris (attribut « onclick », balise script), pour qui peut
+	 * publier du HTML non filtré (les administrateurs) ; sinon nettoyé comme le contenu d'un article.
+	 *
+	 * @param mixed $code Code envoyé.
+	 * @return string
+	 */
+	private static function sanitize_code( $code ) {
+		$code = trim( is_string( $code ) ? $code : '' );
+
+		return current_user_can( 'unfiltered_html' ) ? $code : wp_kses_post( $code );
 	}
 
 	/**
@@ -293,6 +352,27 @@ final class Icademie_Entete_Pied_Settings {
 				<h2><?php esc_html_e( 'En-tête', 'icademie-entete-pied' ); ?></h2>
 				<table class="form-table" role="presentation">
 					<tr>
+						<th scope="row"><?php esc_html_e( 'Logo', 'icademie-entete-pied' ); ?></th>
+						<td class="icademie-entete-logo">
+							<?php if ( method_exists( 'Icademie_Page_Accueil_Settings', 'media_field' ) ) : ?>
+								<?php Icademie_Page_Accueil_Settings::media_field( self::OPTION . '[logo]', self::logo_id() ); ?>
+								<p class="description">
+									<?php
+									echo esc_html(
+										sprintf(
+											/* translators: %s: nom du site. */
+											__( 'Affiché à la place du nom du site (« %s ») dans l\'en-tête et dans le panneau du menu, sur fond encre (bleu nuit) : préférez un logo clair, sur fond transparent (PNG ou WebP). Hauteur affichée : 60 px à toutes les largeurs d\'écran ; largeur : d\'après les proportions de l\'image, sans limite. Sur smartphone seulement, un logo trop large pour la place entre « Menu » et le compte est réduit, sans déformation. Envoyez une image d\'au moins 120 px de haut pour les écrans haute densité. Son texte de remplacement est le nom du site. Sans image : le nom du site.', 'icademie-entete-pied' ),
+											Icademie_Entete_Pied_View::logo()['name']
+										)
+									);
+									?>
+								</p>
+							<?php else : ?>
+								<p class="description"><?php esc_html_e( 'Le choix d\'une image demande l\'extension « SailingLoc – Page d\'accueil », inactive. L\'en-tête affiche le nom du site.', 'icademie-entete-pied' ); ?></p>
+							<?php endif; ?>
+						</td>
+					</tr>
+					<tr>
 						<th scope="row"><label for="icademie-entete-menu"><?php esc_html_e( 'Menu principal', 'icademie-entete-pied' ); ?></label></th>
 						<td>
 							<select id="icademie-entete-menu" name="<?php echo esc_attr( self::OPTION . '[menu]' ); ?>">
@@ -325,10 +405,14 @@ final class Icademie_Entete_Pied_Settings {
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="icademie-entete-proposer"><?php esc_html_e( 'Bouton « Proposer mon bateau »', 'icademie-entete-pied' ); ?></label></th>
+						<th scope="row"><?php esc_html_e( 'Bouton « Proposer mon bateau »', 'icademie-entete-pied' ); ?></th>
 						<td>
-							<?php self::input( '[proposer_url]', self::get( 'proposer_url' ), 'url', '', 'https://', 'icademie-entete-proposer' ); ?>
-							<p class="description"><?php esc_html_e( 'Vide : le lien « Proposer mon bateau » des réglages de la page d\'accueil, sinon le tableau de bord des vendeurs. Sans adresse, le bouton n\'est pas affiché.', 'icademie-entete-pied' ); ?></p>
+							<label><input type="checkbox" name="<?php echo esc_attr( self::OPTION . '[proposer]' ); ?>" value="1"<?php checked( self::propose_enabled() ); ?>> <?php esc_html_e( 'Afficher le bouton « Proposer mon bateau » dans l\'en-tête (et dans le menu sur smartphone)', 'icademie-entete-pied' ); ?></label>
+							<p>
+								<label for="icademie-entete-proposer"><?php esc_html_e( 'Adresse', 'icademie-entete-pied' ); ?></label>
+								<?php self::input( '[proposer_url]', self::get( 'proposer_url' ), 'url', '', 'https://', 'icademie-entete-proposer' ); ?>
+							</p>
+							<p class="description"><?php esc_html_e( 'Adresse vide : le lien « Proposer mon bateau » des réglages de la page d\'accueil, sinon le tableau de bord des vendeurs. Pour masquer le bouton, décochez la case : vider l\'adresse ne suffit pas.', 'icademie-entete-pied' ); ?></p>
 						</td>
 					</tr>
 					<tr>
@@ -396,6 +480,19 @@ final class Icademie_Entete_Pied_Settings {
 
 				<h3><?php esc_html_e( 'Liens légaux (bas du pied de page)', 'icademie-entete-pied' ); ?></h3>
 				<?php self::link_rows( '[legal]', $legal, self::LEGAL_LINKS, __( 'Liens légaux', 'icademie-entete-pied' ) ); ?>
+				<p style="max-width:720px">
+					<label for="icademie-pied-legal-code"><strong><?php esc_html_e( 'Code HTML à la suite des liens légaux', 'icademie-entete-pied' ); ?></strong></label>
+					<textarea id="icademie-pied-legal-code" class="large-text code" rows="3" name="<?php echo esc_attr( self::OPTION . '[legal_code]' ); ?>" placeholder="<?php echo esc_attr( '<a href="#" onclick="window.Cookiebot.show(); return false;">' . __( 'Paramètres des cookies', 'icademie-entete-pied' ) . '</a>' ); ?>" aria-describedby="icademie-pied-legal-code-aide"><?php echo esc_textarea( self::get( 'legal_code' ) ); ?></textarea>
+				</p>
+				<p class="description" id="icademie-pied-legal-code-aide" style="max-width:720px">
+					<?php
+					if ( current_user_can( 'unfiltered_html' ) ) {
+						esc_html_e( 'Ajouté en dernier dans la liste des liens légaux (après le plan du site), avec leur présentation : par exemple le lien qui rouvre le bandeau de cookies. Enregistré tel quel, JavaScript compris (attribut onclick, balise script). Vide : rien n\'est ajouté.', 'icademie-entete-pied' );
+					} else {
+						esc_html_e( 'Ajouté en dernier dans la liste des liens légaux (après le plan du site), avec leur présentation. Votre compte ne peut pas enregistrer de JavaScript : les scripts et les attributs onclick sont retirés. Vide : rien n\'est ajouté.', 'icademie-entete-pied' );
+					}
+					?>
+				</p>
 				<?php if ( null === self::columns() ) : ?>
 					<p class="description"><?php esc_html_e( 'Colonnes et liens proposés d\'après le site (boutique, catégories, pages Contact et Mon compte…) tant qu\'ils n\'ont pas été enregistrés. Une ligne sans libellé ou sans adresse n\'est pas affichée.', 'icademie-entete-pied' ); ?></p>
 				<?php endif; ?>

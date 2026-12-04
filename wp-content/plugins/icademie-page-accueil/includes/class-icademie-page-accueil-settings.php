@@ -124,7 +124,7 @@ final class Icademie_Page_Accueil_Settings {
 			),
 			'avis'        => array(
 				'title'       => __( 'Avis des membres (zone 9)', 'icademie-page-accueil' ),
-				'description' => __( 'Note moyenne des avis publiés sur les bateaux et trois derniers avis, les avis vérifiés (laissés après une location) en premier. La zone s\'affiche dès le premier avis publié.', 'icademie-page-accueil' ),
+				'description' => __( 'Note moyenne des avis publiés sur les bateaux et neuf derniers avis en carrousel (trois visibles sur ordinateur, flèches pour les suivants), les avis vérifiés (laissés après une location) en premier. La zone s\'affiche dès le premier avis publié.', 'icademie-page-accueil' ),
 				'rows'        => array(
 					'avis_url' => array(
 						'label'       => __( 'Adresse du lien « Tous les avis »', 'icademie-page-accueil' ),

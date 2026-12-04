@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       SailingLoc – Page annonce
- * Description:       Fiche d'un bateau (page produit) intégrée d'après les zonings « Produit » ordinateur (1440 px), tablette (768 px) et smartphone (390 px) : fil d'Ariane, en-tête (type de bateau, port de départ, note, partage sur les réseaux sociaux), galerie photos, module de réservation (dates, passagers, prix, frais de service de 10 %, caution, total mis à jour selon le nombre de jours), caractéristiques, description, équipements, calendrier des disponibilités (jours des commandes déjà passées), conditions de location, carte du port de départ, avis et bateaux similaires. Les six conditions de location (caution, annulation, embarquement, débarquement, permis, carburant) se choisissent dans le formulaire du vendeur et sur la fiche du produit ; la position de chaque port, sur la fiche de sa catégorie. L'en-tête et le pied de page sont ceux du site : ceux du thème, ou ceux de l'extension « SailingLoc – En-tête et pied de page ». Habillage d'après la charte graphique et les maquettes SailingLoc (couleurs craie, encre et bleu Manche, titres en Fraunces, texte en Atkinson Hyperlegible, polices hébergées avec l'extension).
- * Version:           1.1.0
+ * Description:       Fiche d'un bateau (page produit) intégrée d'après les zonings « Produit » ordinateur (1440 px), tablette (768 px) et smartphone (390 px) : fil d'Ariane, en-tête (type de bateau, port de départ, note, partage sur les réseaux sociaux), galerie photos, module de réservation (dates, prix, frais de service de 10 %, caution, total mis à jour selon le nombre de jours), caractéristiques, description, équipements, calendrier des disponibilités (jours des commandes déjà passées), conditions de location, carte du port de départ, avis et bateaux similaires. Les six conditions de location (caution, annulation, embarquement, débarquement, permis, carburant) se choisissent dans le formulaire du vendeur et sur la fiche du produit ; la position de chaque port, sur la fiche de sa catégorie. L'en-tête et le pied de page sont ceux du site : ceux du thème, ou ceux de l'extension « SailingLoc – En-tête et pied de page ». Habillage d'après la charte graphique et les maquettes SailingLoc (couleurs craie, encre et bleu Manche, titres en Fraunces, texte en Atkinson Hyperlegible, polices hébergées avec l'extension).
+ * Version:           1.2.0
  * Requires at least: 7.0
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce, icademie-page-accueil, icademie-page-categorie, icademie-dates-produit
@@ -34,7 +34,7 @@ require_once __DIR__ . '/includes/class-icademie-annonce-view.php';
  */
 final class Icademie_Page_Annonce {
 
-	const VERSION = '1.1.0';
+	const VERSION = '1.2.0';
 
 	/** Fichier principal de l'extension. */
 	const FILE = __FILE__;
@@ -366,7 +366,7 @@ final class Icademie_Page_Annonce {
 			return;
 		}
 
-		$content = '<p>' . __( 'Sur la fiche d\'un bateau, la carte du port de départ est fournie par OpenStreetMap : elle n\'est chargée, et OpenStreetMap n\'est contacté, que si vous cliquez sur « Afficher la carte ». Les boutons de partage ouvrent le site du réseau choisi (Facebook, X, WhatsApp, LinkedIn, Pinterest) seulement quand vous cliquez dessus ; aucun de leurs scripts n\'est chargé sur nos pages. Les dates et le nombre de passagers choisis pour une réservation sont gardés dans votre panier, puis dans votre commande.', 'icademie-page-annonce' ) . '</p>';
+		$content = '<p>' . __( 'Sur la fiche d\'un bateau, la carte du port de départ est fournie par OpenStreetMap : elle n\'est chargée, et OpenStreetMap n\'est contacté, que si vous cliquez sur « Afficher la carte ». Les boutons de partage ouvrent le site du réseau choisi (Facebook, X, WhatsApp, LinkedIn, Pinterest) seulement quand vous cliquez dessus ; aucun de leurs scripts n\'est chargé sur nos pages. Les dates choisies pour une réservation sont gardées dans votre panier, puis dans votre commande.', 'icademie-page-annonce' ) . '</p>';
 
 		wp_add_privacy_policy_content( __( 'SailingLoc – Page annonce', 'icademie-page-annonce' ), wp_kses_post( $content ) );
 	}
@@ -396,6 +396,8 @@ final class Icademie_Page_Annonce {
 			'engine'        => '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
 			'licence'       => '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.5 1.8-2.3 3.2-2.3s2.6.8 3.2 2.3M14.5 10h4M14.5 13.5h3"/>',
 			'check'         => '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+			// Feuille (éco-navigation), comme celle des badges.
+			'leaf'          => '<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="m5 19 7-7"/>',
 			'compass'       => '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
 			'snow'          => '<path d="M12 2v20M4.2 7l15.6 10M4.2 17 19.8 7M9 4l3 2 3-2M9 20l3-2 3 2"/>',
 			'drop'          => '<path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3z"/>',
@@ -432,25 +434,13 @@ final class Icademie_Page_Annonce {
 	}
 
 	/**
-	 * Équipement écologique (charte : vert « varech », jamais décoratif) : panneaux solaires,
-	 * éolienne, produits d'entretien bio.
-	 *
-	 * @param string $name Équipement.
-	 * @return bool
-	 */
-	public static function is_eco_equipment( $name ) {
-		$name = remove_accents( function_exists( 'mb_strtolower' ) ? mb_strtolower( $name ) : strtolower( $name ) );
-
-		return (bool) preg_match( '/(?<![a-z])(solaire|eolien|bio)/', $name );
-	}
-
-	/**
 	 * Icône d'un équipement, d'après son nom.
 	 *
-	 * @param string $name Équipement (« Réfrigérateur », « GPS / traceur »…).
+	 * @param string $name     Équipement (« Réfrigérateur », « GPS / traceur »…).
+	 * @param string $fallback Icône d'un nom sans mot reconnu (« leaf » pour l'éco-navigation).
 	 * @return string Nom de l'icône.
 	 */
-	public static function equipment_icon( $name ) {
+	public static function equipment_icon( $name, $fallback = 'check' ) {
 		$name = remove_accents( function_exists( 'mb_strtolower' ) ? mb_strtolower( $name ) : strtolower( $name ) );
 
 		$keywords = array(
@@ -479,7 +469,7 @@ final class Icademie_Page_Annonce {
 			}
 		}
 
-		return 'check';
+		return $fallback;
 	}
 
 	/**

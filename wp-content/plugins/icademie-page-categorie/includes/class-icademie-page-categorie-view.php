@@ -635,6 +635,8 @@ final class Icademie_Page_Categorie_View {
 			'control' => $definition['control'],
 			'label'   => $definition['label'],
 			'id'      => 'icademie-categorie-filtre-' . sanitize_html_class( $key ),
+			'icon'    => isset( $definition['icon'] ) ? (string) $definition['icon'] : '',
+			'tone'    => isset( $definition['tone'] ) ? sanitize_html_class( (string) $definition['tone'] ) : '',
 		);
 
 		if ( 'price' === $definition['control'] ) {
@@ -984,8 +986,8 @@ final class Icademie_Page_Categorie_View {
 			'reviews' => (int) $product->get_review_count(),
 			'price'   => $product->get_price_html(),
 			'per_day' => class_exists( 'Icademie_Dates_Produit' ) && Icademie_Dates_Produit::requires_dates( $product ),
-			// Un badge par carte, comme dans les maquettes (écologie d'abord).
-			'badges'  => method_exists( 'Icademie_Page_Accueil_Zones', 'badges' ) ? array_slice( Icademie_Page_Accueil_Zones::badges( $product ), 0, 1 ) : array(),
+			// Un badge par carte, comme dans les maquettes : valeurs de l'attribut « Eco navigation » seules.
+			'badges'  => method_exists( 'Icademie_Page_Accueil_Zones', 'eco_badges' ) ? array_slice( Icademie_Page_Accueil_Zones::eco_badges( $product ), 0, 1 ) : array(),
 		);
 	}
 
