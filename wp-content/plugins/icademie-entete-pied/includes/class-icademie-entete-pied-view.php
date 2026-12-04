@@ -553,6 +553,7 @@ final class Icademie_Entete_Pied_View {
 		$logged_in    = is_user_logged_in();
 		$account      = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : wp_login_url();
 		$destinations = $compact || ! Icademie_Entete_Pied_Settings::destinations_enabled() ? null : self::destinations();
+		$propose      = $compact || ! Icademie_Entete_Pied_Settings::propose_enabled() ? '' : self::propose_url();
 
 		return array(
 			'compact'       => $compact,
@@ -562,8 +563,8 @@ final class Icademie_Entete_Pied_View {
 			'menu'          => $compact ? array() : self::menu( null !== $destinations ),
 			'lang'          => Icademie_Entete_Pied_Settings::get( 'langue', 'FR · €' ),
 			'destinations'  => $destinations,
-			'propose'       => $compact ? '' : self::propose_url(),
-			'propose_note'  => $compact ? '' : self::access_note( self::propose_url() ),
+			'propose'       => $propose,
+			'propose_note'  => '' === $propose ? '' : self::access_note( $propose ),
 			'account_url'   => $account,
 			'account_label' => $logged_in ? __( 'Mon compte', 'icademie-entete-pied' ) : __( 'Connexion', 'icademie-entete-pied' ),
 			'cart_url'      => function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '',

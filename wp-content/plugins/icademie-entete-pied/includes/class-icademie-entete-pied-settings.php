@@ -86,6 +86,17 @@ final class Icademie_Entete_Pied_Settings {
 	}
 
 	/**
+	 * Bouton « Proposer mon bateau » dans l'en-tête (barre et panneau du menu) ?
+	 *
+	 * @return bool
+	 */
+	public static function propose_enabled() {
+		$options = self::options();
+
+		return ! array_key_exists( 'proposer', $options ) || ! empty( $options['proposer'] );
+	}
+
+	/**
 	 * Bouton « Top destinations » (arborescence des catégories) dans l'en-tête ?
 	 *
 	 * @return bool
@@ -185,6 +196,7 @@ final class Icademie_Entete_Pied_Settings {
 		$clean = array(
 			'logo'          => $logo && wp_attachment_is_image( $logo ) ? $logo : 0,
 			'menu'          => isset( $input['menu'] ) ? absint( $input['menu'] ) : 0,
+			'proposer'      => empty( $input['proposer'] ) ? 0 : 1,
 			'proposer_url'  => isset( $input['proposer_url'] ) ? esc_url_raw( trim( (string) $input['proposer_url'] ) ) : '',
 			'langue'        => isset( $input['langue'] ) ? sanitize_text_field( (string) $input['langue'] ) : '',
 			'langue_longue' => isset( $input['langue_longue'] ) ? sanitize_text_field( (string) $input['langue_longue'] ) : '',
@@ -393,10 +405,14 @@ final class Icademie_Entete_Pied_Settings {
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="icademie-entete-proposer"><?php esc_html_e( 'Bouton « Proposer mon bateau »', 'icademie-entete-pied' ); ?></label></th>
+						<th scope="row"><?php esc_html_e( 'Bouton « Proposer mon bateau »', 'icademie-entete-pied' ); ?></th>
 						<td>
-							<?php self::input( '[proposer_url]', self::get( 'proposer_url' ), 'url', '', 'https://', 'icademie-entete-proposer' ); ?>
-							<p class="description"><?php esc_html_e( 'Vide : le lien « Proposer mon bateau » des réglages de la page d\'accueil, sinon le tableau de bord des vendeurs. Sans adresse, le bouton n\'est pas affiché.', 'icademie-entete-pied' ); ?></p>
+							<label><input type="checkbox" name="<?php echo esc_attr( self::OPTION . '[proposer]' ); ?>" value="1"<?php checked( self::propose_enabled() ); ?>> <?php esc_html_e( 'Afficher le bouton « Proposer mon bateau » dans l\'en-tête (et dans le menu sur smartphone)', 'icademie-entete-pied' ); ?></label>
+							<p>
+								<label for="icademie-entete-proposer"><?php esc_html_e( 'Adresse', 'icademie-entete-pied' ); ?></label>
+								<?php self::input( '[proposer_url]', self::get( 'proposer_url' ), 'url', '', 'https://', 'icademie-entete-proposer' ); ?>
+							</p>
+							<p class="description"><?php esc_html_e( 'Adresse vide : le lien « Proposer mon bateau » des réglages de la page d\'accueil, sinon le tableau de bord des vendeurs. Pour masquer le bouton, décochez la case : vider l\'adresse ne suffit pas.', 'icademie-entete-pied' ); ?></p>
 						</td>
 					</tr>
 					<tr>

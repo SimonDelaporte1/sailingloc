@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       SailingLoc – En-tête et pied de page
  * Description:       En-tête et pied de page de tout le site d'après la charte graphique et les maquettes SailingLoc : fond encre, logo (image choisie dans les réglages, sinon nom du site en logo typographique), menu principal (le menu de navigation du site, avec ses sous-menus), bouton « Top destinations » (un clic déplie l'arborescence des catégories d'annonces), « Proposer mon bateau », connexion, recherche de bateaux ; pied de page avec assistance, réseaux sociaux, trois colonnes de liens, liens légaux, suivis au besoin d'un code HTML des réglages (par exemple le lien qui rouvre le bandeau de cookies), et plan du site (page « Plan du site » créée et mise à jour en un clic dans les réglages). Liens vers l'espace propriétaire signalés « connexion requise » (cadenas). Remplace l'en-tête et le pied de page du thème tant que l'extension est active ; l'en-tête s'affiche d'emblée dans sa présentation finale (pas de décalage de la page), et la police du texte du thème devient celle de la charte sur les pages du site (fichier Inter du thème plus téléchargé). Réglages › En-tête et pied de page.
- * Version:           1.3.0
+ * Version:           1.4.0
  * Requires at least: 7.0
  * Requires PHP:      7.4
  * Requires Plugins:  icademie-page-accueil
@@ -28,7 +28,7 @@ require_once __DIR__ . '/includes/class-icademie-entete-pied-plan.php';
  */
 final class Icademie_Entete_Pied {
 
-	const VERSION = '1.3.0';
+	const VERSION = '1.4.0';
 
 	/** Fichier principal. */
 	const FILE = __FILE__;
