@@ -8,7 +8,7 @@
  * Requires Plugins:  woocommerce
  * Text Domain:       sailingloc-dates-produit
  *
- * @package Icademie_Dates_Produit
+ * @package Sailingloc_Dates_Produit
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
  * prix × nombre de jours, dates de début et de fin comprises (du 10 au 12 :
  * 3 jours ; début et fin le même jour : 1 jour).
  */
-final class Icademie_Dates_Produit {
+final class Sailingloc_Dates_Produit {
 
 	const VERSION = '1.1.0';
 
@@ -439,4 +439,4 @@ final class Icademie_Dates_Produit {
 	}
 }
 
-Icademie_Dates_Produit::init();
+Sailingloc_Dates_Produit::init();

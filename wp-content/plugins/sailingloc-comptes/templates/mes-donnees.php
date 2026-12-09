@@ -2,7 +2,7 @@
 /**
  * Compte client › Mes données personnelles : téléchargement et suppression du compte.
  *
- * @package Icademie_Comptes
+ * @package Sailingloc_Comptes
  *
  * @var array $data « url », « errors » (par champ), « blockers » (HTML échappé), « nonces » (action et nom
  *                   du champ de sécurité de chaque formulaire), « field », « size » (taille du fichier).
@@ -51,7 +51,7 @@ $icademie_listed = array_intersect_key( $icademie_errors, $icademie_fields );
 				<div>
 					<p><strong><?php esc_html_e( 'Votre compte ne peut pas être supprimé pour le moment.', 'sailingloc-comptes' ); ?></strong></p>
 					<?php foreach ( $data['blockers'] as $icademie_blocker ) : ?>
-						<p><?php echo $icademie_blocker; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Échappé par Icademie_Comptes_Donnees::blockers(). ?></p>
+						<p><?php echo $icademie_blocker; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Échappé par Sailingloc_Comptes_Donnees::blockers(). ?></p>
 					<?php endforeach; ?>
 				</div>
 			</div>

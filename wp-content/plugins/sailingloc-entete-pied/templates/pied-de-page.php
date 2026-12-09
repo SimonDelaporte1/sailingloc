@@ -5,9 +5,9 @@
  * Logo, phrase, assistance pendant la location et réseaux sociaux ; trois colonnes de liens
  * (repliables sur smartphone) ; liens légaux, langue et moyens de paiement.
  *
- * @package Icademie_Entete_Pied
+ * @package Sailingloc_Entete_Pied
  *
- * @var array    $data Données préparées par Icademie_Entete_Pied_View::footer().
+ * @var array    $data Données préparées par Sailingloc_Entete_Pied_View::footer().
  * @var callable $icon Fonction des icônes.
  */
 

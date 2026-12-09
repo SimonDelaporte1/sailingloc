@@ -8,15 +8,15 @@
  * Requires Plugins:  woocommerce, sailingloc-page-accueil
  * Text Domain:       sailingloc-page-categorie
  *
- * @package Icademie_Page_Categorie
+ * @package Sailingloc_Page_Categorie
  */
 
 defined( 'ABSPATH' ) || exit;
 
-require_once __DIR__ . '/includes/class-icademie-page-categorie-filters.php';
-require_once __DIR__ . '/includes/class-icademie-page-categorie-prices.php';
-require_once __DIR__ . '/includes/class-icademie-page-categorie-content.php';
-require_once __DIR__ . '/includes/class-icademie-page-categorie-view.php';
+require_once __DIR__ . '/includes/class-sailingloc-page-categorie-filters.php';
+require_once __DIR__ . '/includes/class-sailingloc-page-categorie-prices.php';
+require_once __DIR__ . '/includes/class-sailingloc-page-categorie-content.php';
+require_once __DIR__ . '/includes/class-sailingloc-page-categorie-view.php';
 
 /**
  * Page catégorie : bloc, modèle et affichage.
@@ -31,7 +31,7 @@ require_once __DIR__ . '/includes/class-icademie-page-categorie-view.php';
  * pied de page du thème). Un modèle créé dans l'éditeur du site pour une catégorie précise reste
  * prioritaire. Désactiver l'extension rend les modèles du thème.
  */
-final class Icademie_Page_Categorie {
+final class Sailingloc_Page_Categorie {
 
 	const VERSION = '1.3.0';
 
@@ -66,7 +66,7 @@ final class Icademie_Page_Categorie {
 	 * Lighthouse). Le script de démarrage de l'en-tête pose cette classe et affiche les boutons
 	 * « Votre recherche » et « Filtres » dès la lecture de la page, comme le fera le script.
 	 *
-	 * @param array[] $components Composants (voir Icademie_Entete_Pied::print_boot_script()).
+	 * @param array[] $components Composants (voir Sailingloc_Entete_Pied::print_boot_script()).
 	 * @return array[]
 	 */
 	public static function boot_component( $components ) {
@@ -91,14 +91,14 @@ final class Icademie_Page_Categorie {
 		add_filter( 'search_template_hierarchy', array( __CLASS__, 'search_template_hierarchy' ), 20 );
 		add_filter( 'loop_shop_per_page', array( __CLASS__, 'per_page' ), 20 );
 		// Boutique d'un propriétaire (WC Vendors) : « Accueil › Boutique › Nom de la boutique ».
-		add_filter( 'woocommerce_get_breadcrumb', array( 'Icademie_Page_Categorie_View', 'vendor_breadcrumb' ) );
+		add_filter( 'woocommerce_get_breadcrumb', array( 'Sailingloc_Page_Categorie_View', 'vendor_breadcrumb' ) );
 		// Boutique filtrée : le nom des filtres choisis (« Rame ») à la place de « Boutique ».
-		add_filter( 'woocommerce_get_breadcrumb', array( 'Icademie_Page_Categorie_View', 'filters_breadcrumb' ) );
-		add_filter( 'document_title_parts', array( 'Icademie_Page_Categorie_View', 'document_title_parts' ) );
+		add_filter( 'woocommerce_get_breadcrumb', array( 'Sailingloc_Page_Categorie_View', 'filters_breadcrumb' ) );
+		add_filter( 'document_title_parts', array( 'Sailingloc_Page_Categorie_View', 'document_title_parts' ) );
 		// Présentation « avec script » dès l'affichage (script de démarrage de l'en-tête du site).
 		add_filter( 'icademie_entete_pied_premier_affichage', array( __CLASS__, 'boot_component' ) );
-		add_filter( 'wpseo_title', array( 'Icademie_Page_Categorie_View', 'seo_title' ) );
-		add_filter( 'wpseo_opengraph_title', array( 'Icademie_Page_Categorie_View', 'seo_title' ) );
+		add_filter( 'wpseo_title', array( 'Sailingloc_Page_Categorie_View', 'seo_title' ) );
+		add_filter( 'wpseo_opengraph_title', array( 'Sailingloc_Page_Categorie_View', 'seo_title' ) );
 		// Boutique renommée (« /boutique/ » devenue « /location/ ») : les anciennes adresses redirigées,
 		// avant la redirection « devinée » de WordPress (priorité 10), qui irait vers un article.
 		add_action( 'post_updated', array( __CLASS__, 'remember_shop_path' ), 10, 3 );
@@ -112,9 +112,9 @@ final class Icademie_Page_Categorie {
 		add_action( 'edited_product_cat', array( __CLASS__, 'clear_term_cache' ) );
 		add_action( 'delete_product_cat', array( __CLASS__, 'clear_term_cache' ) );
 
-		Icademie_Page_Categorie_Filters::init();
-		Icademie_Page_Categorie_Prices::init();
-		Icademie_Page_Categorie_Content::init();
+		Sailingloc_Page_Categorie_Filters::init();
+		Sailingloc_Page_Categorie_Prices::init();
+		Sailingloc_Page_Categorie_Content::init();
 	}
 
 	/**
@@ -122,7 +122,7 @@ final class Icademie_Page_Categorie {
 	 */
 	public static function register() {
 		// Polices de la charte : feuille commune de l'extension de la page d'accueil.
-		wp_register_style( self::HANDLE, plugins_url( 'assets/page-categorie.css', __FILE__ ), self::has_fonts() ? array( Icademie_Page_Accueil::FONTS_HANDLE ) : array(), self::VERSION );
+		wp_register_style( self::HANDLE, plugins_url( 'assets/page-categorie.css', __FILE__ ), self::has_fonts() ? array( Sailingloc_Page_Accueil::FONTS_HANDLE ) : array(), self::VERSION );
 
 		wp_register_script(
 			self::HANDLE,
@@ -293,7 +293,7 @@ final class Icademie_Page_Categorie {
 	 * @return bool
 	 */
 	private static function has_fonts() {
-		return class_exists( 'Icademie_Page_Accueil' ) && defined( 'Icademie_Page_Accueil::FONTS_HANDLE' );
+		return class_exists( 'Sailingloc_Page_Accueil' ) && defined( 'Sailingloc_Page_Accueil::FONTS_HANDLE' );
 	}
 
 	/**
@@ -301,7 +301,7 @@ final class Icademie_Page_Categorie {
 	 */
 	public static function preload_font() {
 		if ( self::has_fonts() && self::is_listing() ) {
-			Icademie_Page_Accueil::print_font_preloads();
+			Sailingloc_Page_Accueil::print_font_preloads();
 		}
 	}
 
@@ -311,7 +311,7 @@ final class Icademie_Page_Categorie {
 	 * @return string
 	 */
 	public static function render_block() {
-		$data = Icademie_Page_Categorie_View::data();
+		$data = Sailingloc_Page_Categorie_View::data();
 
 		if ( null === $data ) {
 			return '';
@@ -457,7 +457,7 @@ final class Icademie_Page_Categorie {
 	 * bienvenue avec ce qu'il reste à faire, cache des catégories vidé.
 	 */
 	public static function activate() {
-		Icademie_Page_Categorie_Prices::repair();
+		Sailingloc_Page_Categorie_Prices::repair();
 		set_transient( self::NOTICE_TRANSIENT, 1, HOUR_IN_SECONDS );
 		self::clear_all_terms_cache();
 	}
@@ -546,8 +546,8 @@ final class Icademie_Page_Categorie {
 		);
 
 		// Icônes des badges (écologie, skipper), communes aux pages.
-		if ( method_exists( 'Icademie_Page_Accueil_Zones', 'badge_icons' ) ) {
-			$paths += Icademie_Page_Accueil_Zones::badge_icons();
+		if ( method_exists( 'Sailingloc_Page_Accueil_Zones', 'badge_icons' ) ) {
+			$paths += Sailingloc_Page_Accueil_Zones::badge_icons();
 		}
 
 		if ( ! isset( $paths[ $name ] ) ) {
@@ -562,7 +562,7 @@ final class Icademie_Page_Categorie {
 	}
 }
 
-Icademie_Page_Categorie::init();
+Sailingloc_Page_Categorie::init();
 
-register_activation_hook( __FILE__, array( 'Icademie_Page_Categorie', 'activate' ) );
-register_deactivation_hook( __FILE__, array( 'Icademie_Page_Categorie', 'deactivate' ) );
+register_activation_hook( __FILE__, array( 'Sailingloc_Page_Categorie', 'activate' ) );
+register_deactivation_hook( __FILE__, array( 'Sailingloc_Page_Categorie', 'deactivate' ) );

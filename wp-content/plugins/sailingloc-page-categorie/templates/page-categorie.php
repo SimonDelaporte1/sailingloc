@@ -2,14 +2,14 @@
 /**
  * Contenu de la page catégorie : zones 2 à 10 des zonings.
  *
- * @package Icademie_Page_Categorie
+ * @package Sailingloc_Page_Categorie
  *
- * @var array $data Données préparées par Icademie_Page_Categorie_View::data().
+ * @var array $data Données préparées par Sailingloc_Page_Categorie_View::data().
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$icon = array( 'Icademie_Page_Categorie', 'icon' );
+$icon = array( 'Sailingloc_Page_Categorie', 'icon' );
 
 $header     = $data['header'];
 $search     = $data['search'];
@@ -17,13 +17,13 @@ $groups     = $data['filters']['groups'];
 $chips      = $data['chips'];
 $results    = $data['results'];
 $pagination = $data['pagination'];
-$active     = Icademie_Page_Categorie_Filters::count_active( $chips );
+$active     = Sailingloc_Page_Categorie_Filters::count_active( $chips );
 
 /* translators: Note moyenne, par exemple « 4,5 ». */
 $rating_format = __( '%s sur 5', 'sailingloc-page-categorie' );
 
 // Champs cachés : dates de la recherche et tri, gardés par le formulaire des filtres.
-$filters_hidden = Icademie_Page_Categorie_Filters::without_filters( $data['params'] );
+$filters_hidden = Sailingloc_Page_Categorie_Filters::without_filters( $data['params'] );
 ?>
 <div class="icademie-categorie__inner">
 
@@ -128,7 +128,7 @@ $filters_hidden = Icademie_Page_Categorie_Filters::without_filters( $data['param
 			<div class="icademie-categorie__search-slot" data-search-slot>
 				<form class="icademie-categorie__search-form" role="search" aria-label="<?php esc_attr_e( 'Rechercher un bateau', 'sailingloc-page-categorie' ); ?>" method="get" action="<?php echo esc_url( $search['action'] ); ?>" data-search-form>
 					<input type="hidden" name="<?php echo esc_attr( $search['marker'] ); ?>" value="1">
-					<input type="hidden" name="<?php echo esc_attr( Icademie_Page_Categorie_Filters::SEARCH_MARKER ); ?>" value="1">
+					<input type="hidden" name="<?php echo esc_attr( Sailingloc_Page_Categorie_Filters::SEARCH_MARKER ); ?>" value="1">
 					<?php foreach ( $search['hidden'] as $name => $value ) : ?>
 						<input type="hidden" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>">
 					<?php endforeach; ?>
@@ -156,7 +156,7 @@ $filters_hidden = Icademie_Page_Categorie_Filters::without_filters( $data['param
 					<?php if ( $search['has_passengers'] ) : ?>
 						<div class="icademie-categorie__field icademie-categorie__field--passagers">
 							<label class="icademie-categorie__label" for="icademie-categorie-passagers"><?php esc_html_e( 'Passagers', 'sailingloc-page-categorie' ); ?></label>
-							<input class="icademie-categorie__control" type="number" id="icademie-categorie-passagers" name="passagers" value="<?php echo $search['passengers'] ? (int) $search['passengers'] : ''; ?>" min="1" max="<?php echo (int) ( $search['passengers_max'] ? $search['passengers_max'] : Icademie_Page_Accueil_Search::PASSENGERS_LIMIT ); ?>" step="1" inputmode="numeric" placeholder="2">
+							<input class="icademie-categorie__control" type="number" id="icademie-categorie-passagers" name="passagers" value="<?php echo $search['passengers'] ? (int) $search['passengers'] : ''; ?>" min="1" max="<?php echo (int) ( $search['passengers_max'] ? $search['passengers_max'] : Sailingloc_Page_Accueil_Search::PASSENGERS_LIMIT ); ?>" step="1" inputmode="numeric" placeholder="2">
 						</div>
 					<?php endif; ?>
 
@@ -187,7 +187,7 @@ $filters_hidden = Icademie_Page_Categorie_Filters::without_filters( $data['param
 			<aside class="icademie-categorie__sidebar" aria-labelledby="icademie-categorie-filtres-titre" data-filters-slot>
 				<form class="icademie-categorie__filters" method="get" action="<?php echo esc_url( $data['base'] ); ?>#icademie-categorie-resultats" data-filters-form>
 					<h2 class="icademie-categorie__filters-title" id="icademie-categorie-filtres-titre"><?php esc_html_e( 'Filtres', 'sailingloc-page-categorie' ); ?></h2>
-					<input type="hidden" name="<?php echo esc_attr( Icademie_Page_Categorie_Filters::MARKER ); ?>" value="1">
+					<input type="hidden" name="<?php echo esc_attr( Sailingloc_Page_Categorie_Filters::MARKER ); ?>" value="1">
 					<?php foreach ( $data['base_args'] as $name => $value ) : ?>
 						<input type="hidden" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>">
 					<?php endforeach; ?>
@@ -384,7 +384,7 @@ $filters_hidden = Icademie_Page_Categorie_Filters::without_filters( $data['param
 							</div>
 						</details>
 					<?php endforeach; ?>
-					<script type="application/ld+json"><?php echo Icademie_Page_Categorie_View::faq_schema( $data['faq'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON encodé, balises échappées. ?></script>
+					<script type="application/ld+json"><?php echo Sailingloc_Page_Categorie_View::faq_schema( $data['faq'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON encodé, balises échappées. ?></script>
 				</div>
 			<?php endif; ?>
 		</section>

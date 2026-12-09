@@ -8,7 +8,7 @@
  * Requires Plugins:  woocommerce, wc-vendors
  * Text Domain:       sailingloc-formulaire-vendeur
  *
- * @package Icademie_Formulaire_Vendeur
+ * @package Sailingloc_Formulaire_Vendeur
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Formulaire produit du tableau de bord vendeur.
  */
-final class Icademie_Formulaire_Vendeur {
+final class Sailingloc_Formulaire_Vendeur {
 
 	/**
 	 * Branche les filtres et actions.
@@ -69,4 +69,4 @@ final class Icademie_Formulaire_Vendeur {
 	}
 }
 
-Icademie_Formulaire_Vendeur::init();
+Sailingloc_Formulaire_Vendeur::init();

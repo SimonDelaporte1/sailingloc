@@ -8,12 +8,12 @@
  * Requires Plugins:  woocommerce
  * Text Domain:       sailingloc-avis-produits
  *
- * @package Icademie_Avis_Produits
+ * @package Sailingloc_Avis_Produits
  */
 
 defined( 'ABSPATH' ) || exit;
 
-require_once __DIR__ . '/includes/class-icademie-avis-criteres.php';
+require_once __DIR__ . '/includes/class-sailingloc-avis-criteres.php';
 
 /**
  * Avis activés sur chaque nouveau produit.
@@ -38,7 +38,7 @@ require_once __DIR__ . '/includes/class-icademie-avis-criteres.php';
  * Les notes (étoiles) font partie des avis : elles s'affichent si l'option de WooCommerce « Activer
  * les évaluations par étoiles sur les avis » est cochée (WooCommerce › Réglages › Produits).
  */
-final class Icademie_Avis_Produits {
+final class Sailingloc_Avis_Produits {
 
 	const VERSION = '1.2.0';
 
@@ -110,5 +110,5 @@ final class Icademie_Avis_Produits {
 	}
 }
 
-Icademie_Avis_Produits::init();
-Icademie_Avis_Criteres::init();
+Sailingloc_Avis_Produits::init();
+Sailingloc_Avis_Criteres::init();

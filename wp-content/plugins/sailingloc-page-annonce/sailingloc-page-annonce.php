@@ -8,16 +8,16 @@
  * Requires Plugins:  woocommerce, sailingloc-page-accueil, sailingloc-page-categorie, sailingloc-dates-produit
  * Text Domain:       sailingloc-page-annonce
  *
- * @package Icademie_Page_Annonce
+ * @package Sailingloc_Page_Annonce
  */
 
 defined( 'ABSPATH' ) || exit;
 
-require_once __DIR__ . '/includes/class-icademie-annonce-conditions.php';
-require_once __DIR__ . '/includes/class-icademie-annonce-reservation.php';
-require_once __DIR__ . '/includes/class-icademie-annonce-taxes.php';
-require_once __DIR__ . '/includes/class-icademie-annonce-ports.php';
-require_once __DIR__ . '/includes/class-icademie-annonce-view.php';
+require_once __DIR__ . '/includes/class-sailingloc-annonce-conditions.php';
+require_once __DIR__ . '/includes/class-sailingloc-annonce-reservation.php';
+require_once __DIR__ . '/includes/class-sailingloc-annonce-taxes.php';
+require_once __DIR__ . '/includes/class-sailingloc-annonce-ports.php';
+require_once __DIR__ . '/includes/class-sailingloc-annonce-view.php';
 
 /**
  * Page annonce : bloc, modèle et affichage.
@@ -32,7 +32,7 @@ require_once __DIR__ . '/includes/class-icademie-annonce-view.php';
  * l'éditeur du site pour un bateau précis reste prioritaire. Désactiver l'extension rend le modèle
  * « Produit unique » de WooCommerce.
  */
-final class Icademie_Page_Annonce {
+final class Sailingloc_Page_Annonce {
 
 	const VERSION = '1.2.0';
 
@@ -68,10 +68,10 @@ final class Icademie_Page_Annonce {
 		add_action( 'woocommerce_order_status_changed', array( __CLASS__, 'clear_order_cache' ) );
 		add_action( 'woocommerce_new_order', array( __CLASS__, 'clear_order_cache' ) );
 
-		Icademie_Annonce_Conditions::init();
-		Icademie_Annonce_Reservation::init();
-		Icademie_Annonce_Taxes::init();
-		Icademie_Annonce_Ports::init();
+		Sailingloc_Annonce_Conditions::init();
+		Sailingloc_Annonce_Reservation::init();
+		Sailingloc_Annonce_Taxes::init();
+		Sailingloc_Annonce_Ports::init();
 	}
 
 	/**
@@ -79,11 +79,11 @@ final class Icademie_Page_Annonce {
 	 */
 	public static function register() {
 		// Cartes des bateaux similaires : celles des pages catégorie.
-		$dependencies = class_exists( 'Icademie_Page_Categorie' ) && wp_style_is( Icademie_Page_Categorie::HANDLE, 'registered' ) ? array( Icademie_Page_Categorie::HANDLE ) : array();
+		$dependencies = class_exists( 'Sailingloc_Page_Categorie' ) && wp_style_is( Sailingloc_Page_Categorie::HANDLE, 'registered' ) ? array( Sailingloc_Page_Categorie::HANDLE ) : array();
 
 		// Polices de la charte : feuille commune de l'extension de la page d'accueil.
 		if ( self::has_fonts() ) {
-			$dependencies[] = Icademie_Page_Accueil::FONTS_HANDLE;
+			$dependencies[] = Sailingloc_Page_Accueil::FONTS_HANDLE;
 		}
 
 		wp_register_style( self::HANDLE, plugins_url( 'assets/page-annonce.css', __FILE__ ), $dependencies, self::VERSION );
@@ -192,7 +192,7 @@ final class Icademie_Page_Annonce {
 	 * @return bool
 	 */
 	private static function has_fonts() {
-		return class_exists( 'Icademie_Page_Accueil' ) && defined( 'Icademie_Page_Accueil::FONTS_HANDLE' );
+		return class_exists( 'Sailingloc_Page_Accueil' ) && defined( 'Sailingloc_Page_Accueil::FONTS_HANDLE' );
 	}
 
 	/**
@@ -200,7 +200,7 @@ final class Icademie_Page_Annonce {
 	 */
 	public static function preload_font() {
 		if ( self::has_fonts() && is_singular( 'product' ) ) {
-			Icademie_Page_Accueil::print_font_preloads();
+			Sailingloc_Page_Accueil::print_font_preloads();
 		}
 	}
 
@@ -210,7 +210,7 @@ final class Icademie_Page_Annonce {
 	 * @return string
 	 */
 	public static function render_block() {
-		$data = Icademie_Annonce_View::data();
+		$data = Sailingloc_Annonce_View::data();
 
 		if ( null === $data ) {
 			return '';
@@ -318,7 +318,7 @@ final class Icademie_Page_Annonce {
 	 */
 	public static function activate() {
 		set_transient( self::NOTICE_TRANSIENT, 1, HOUR_IN_SECONDS );
-		update_option( Icademie_Annonce_Reservation::VERSION_OPTION, (string) microtime( true ), false );
+		update_option( Sailingloc_Annonce_Reservation::VERSION_OPTION, (string) microtime( true ), false );
 
 		if ( function_exists( 'wp_cache_clear_cache' ) ) {
 			wp_cache_clear_cache();
@@ -418,8 +418,8 @@ final class Icademie_Page_Annonce {
 		);
 
 		// Icônes des badges (écologie, skipper), communes aux pages.
-		if ( method_exists( 'Icademie_Page_Accueil_Zones', 'badge_icons' ) ) {
-			$paths += Icademie_Page_Accueil_Zones::badge_icons();
+		if ( method_exists( 'Sailingloc_Page_Accueil_Zones', 'badge_icons' ) ) {
+			$paths += Sailingloc_Page_Accueil_Zones::badge_icons();
 		}
 
 		if ( ! isset( $paths[ $name ] ) ) {
@@ -531,7 +531,7 @@ final class Icademie_Page_Annonce {
 	}
 }
 
-Icademie_Page_Annonce::init();
+Sailingloc_Page_Annonce::init();
 
-register_activation_hook( __FILE__, array( 'Icademie_Page_Annonce', 'activate' ) );
-register_deactivation_hook( __FILE__, array( 'Icademie_Page_Annonce', 'deactivate' ) );
+register_activation_hook( __FILE__, array( 'Sailingloc_Page_Annonce', 'activate' ) );
+register_deactivation_hook( __FILE__, array( 'Sailingloc_Page_Annonce', 'deactivate' ) );

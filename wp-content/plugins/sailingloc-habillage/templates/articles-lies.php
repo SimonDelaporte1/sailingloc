@@ -2,7 +2,7 @@
 /**
  * Articles liés, sous un article.
  *
- * @package Icademie_Habillage
+ * @package Sailingloc_Habillage
  *
  * @var array $data « cards ».
  */

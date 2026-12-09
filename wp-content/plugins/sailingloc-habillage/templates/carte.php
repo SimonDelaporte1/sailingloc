@@ -2,9 +2,9 @@
 /**
  * Carte d'un article (liste, articles liés).
  *
- * @package Icademie_Habillage
+ * @package Sailingloc_Habillage
  *
- * @var array $card Carte préparée par Icademie_Habillage_Blocks::card().
+ * @var array $card Carte préparée par Sailingloc_Habillage_Blocks::card().
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -17,7 +17,7 @@ $tag = 'h' . max( 2, min( 4, (int) $card['heading'] ) );
 			<?php if ( '' !== $card['image'] ) : ?>
 				<?php echo $card['image']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Image produite par WordPress. ?>
 			<?php else : ?>
-				<?php echo Icademie_Habillage::icon( 'anchor', 40 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?>
+				<?php echo Sailingloc_Habillage::icon( 'anchor', 40 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?>
 			<?php endif; ?>
 		</div>
 		<div class="icademie-habillage__carte-corps">

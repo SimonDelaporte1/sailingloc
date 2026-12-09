@@ -13,9 +13,9 @@
  * une seule étant affichée à chaque largeur. Les boutons sans texte visible (recherche, panier)
  * montrent leur nom dans une infobulle au survol et au focus (Opquast 159).
  *
- * @package Icademie_Entete_Pied
+ * @package Sailingloc_Entete_Pied
  *
- * @var array    $data Données préparées par Icademie_Entete_Pied_View::header().
+ * @var array    $data Données préparées par Sailingloc_Entete_Pied_View::header().
  * @var callable $icon Fonction des icônes.
  */
 

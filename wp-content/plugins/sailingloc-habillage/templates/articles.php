@@ -2,7 +2,7 @@
 /**
  * Liste d'articles en cartes, avec la pagination.
  *
- * @package Icademie_Habillage
+ * @package Sailingloc_Habillage
  *
  * @var array $data « cards », « pages » (liens de paginate_links()), « search ».
  */

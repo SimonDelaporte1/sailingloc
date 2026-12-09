@@ -5,9 +5,9 @@
  * Toute la carte mène à la fiche du bateau : les photos sont des liens (hors tabulation) et le
  * lien du titre couvre le texte de la carte.
  *
- * @package Icademie_Page_Categorie
+ * @package Sailingloc_Page_Categorie
  *
- * @var array $card          Carte préparée par Icademie_Page_Categorie_View::card().
+ * @var array $card          Carte préparée par Sailingloc_Page_Categorie_View::card().
  * @var array $icon          Fonction des icônes.
  * @var string $rating_format Format de la note (« %s sur 5 »).
  */

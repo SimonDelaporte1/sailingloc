@@ -7,9 +7,9 @@
  * et reste visible pendant le défilement ; sur smartphone, les photos passent au-dessus du titre et
  * la réservation s'ouvre en plein écran depuis la barre du bas.
  *
- * @package Icademie_Page_Annonce
+ * @package Sailingloc_Page_Annonce
  *
- * @var array    $data Données préparées par Icademie_Annonce_View::data().
+ * @var array    $data Données préparées par Sailingloc_Annonce_View::data().
  * @var callable $icon Fonction des icônes.
  */
 
@@ -35,7 +35,7 @@ if ( '' !== $booking['start'] && '' !== $booking['end'] && $booking['end'] >= $b
 
 $rental = $days ? round( $booking['price'] * $days, $decimals ) : 0;
 $fee    = $days ? round( $rental * $booking['fee_rate'], $decimals ) : 0;
-$taxes  = Icademie_Annonce_Taxes::split( $rental + $fee );
+$taxes  = Sailingloc_Annonce_Taxes::split( $rental + $fee );
 $dash   = '—';
 
 /* translators: %s: prix par jour. */
@@ -207,7 +207,7 @@ $star      = call_user_func( $icon, 'star', 16 );
 					<form class="cart icademie-annonce__booking-form" action="<?php echo esc_url( $data['url'] ); ?>" method="post" enctype="multipart/form-data" data-booking-form
 						data-price="<?php echo esc_attr( wc_format_decimal( $booking['price'] ) ); ?>"
 						data-fee-rate="<?php echo esc_attr( (string) $booking['fee_rate'] ); ?>"
-						data-vat-rate="<?php echo esc_attr( (string) Icademie_Annonce_Taxes::vat_rate() ); ?>"
+						data-vat-rate="<?php echo esc_attr( (string) Sailingloc_Annonce_Taxes::vat_rate() ); ?>"
 						data-format="<?php echo esc_attr( wp_json_encode( $booking['price_format'] ) ); ?>"
 						data-label-empty="<?php echo esc_attr( $rental_label_empty ); ?>"
 						data-label-one="<?php echo esc_attr( sprintf( $rental_label_one, wp_strip_all_tags( $booking['price_html'] ) ) ); ?>"
@@ -258,7 +258,7 @@ $star      = call_user_func( $icon, 'star', 16 );
 										<dd><?php echo esc_html( $booking['deposit_text'] ); ?></dd>
 									</div>
 								<?php endif; ?>
-								<?php $tax_labels = Icademie_Annonce_Taxes::labels(); ?>
+								<?php $tax_labels = Sailingloc_Annonce_Taxes::labels(); ?>
 								<div class="icademie-annonce__line icademie-annonce__line--total">
 									<dt><?php echo esc_html( $tax_labels['total'] ); ?></dt>
 									<dd data-line-total><?php echo $days ? wp_kses_post( wc_price( $rental + $fee ) ) : esc_html( $dash ); ?></dd>
@@ -274,7 +274,7 @@ $star      = call_user_func( $icon, 'star', 16 );
 							</dl>
 							<p class="icademie-annonce__hint" data-lines-hint<?php echo $days ? ' hidden' : ''; ?>><?php esc_html_e( 'Choisissez vos dates : le total se calcule selon le nombre de jours.', 'sailingloc-page-annonce' ); ?></p>
 							<p class="icademie-annonce__sr" role="status" data-booking-status></p>
-							<input type="hidden" name="<?php echo esc_attr( Icademie_Annonce_Reservation::MARKER ); ?>" value="1">
+							<input type="hidden" name="<?php echo esc_attr( Sailingloc_Annonce_Reservation::MARKER ); ?>" value="1">
 						<?php endif; ?>
 
 						<button type="submit" class="icademie-annonce__button icademie-annonce__submit" name="add-to-cart" value="<?php echo (int) $data['id']; ?>">
@@ -314,7 +314,7 @@ $star      = call_user_func( $icon, 'star', 16 );
 					<?php foreach ( $data['specs'] as $spec ) : ?>
 						<div class="icademie-annonce__spec">
 							<dt><span class="icademie-annonce__spec-icon"><?php echo call_user_func( $icon, $spec['icon'], 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG fixe. ?></span><?php echo esc_html( $spec['label'] ); ?></dt>
-							<dd><?php echo Icademie_Page_Annonce::with_abbreviations( $spec['value'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Texte échappé, abréviations ajoutées. ?></dd>
+							<dd><?php echo Sailingloc_Page_Annonce::with_abbreviations( $spec['value'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Texte échappé, abréviations ajoutées. ?></dd>
 						</div>
 					<?php endforeach; ?>
 				</dl>
@@ -337,7 +337,7 @@ $star      = call_user_func( $icon, 'star', 16 );
 			<?php
 			$equip_classes = 'icademie-annonce__zone icademie-annonce__equipments';
 
-			foreach ( Icademie_Annonce_View::EQUIPMENTS_VISIBLE as $visible ) {
+			foreach ( Sailingloc_Annonce_View::EQUIPMENTS_VISIBLE as $visible ) {
 				$equip_classes .= $equip_count > $visible ? ' is-over-' . (int) $visible : '';
 			}
 			?>
@@ -351,7 +351,7 @@ $star      = call_user_func( $icon, 'star', 16 );
 							<?php if ( $equipment['eco'] ) : ?>
 								<span class="icademie-annonce__sr"><?php esc_html_e( 'Éco-navigation :', 'sailingloc-page-annonce' ); ?></span>
 							<?php endif; ?>
-							<?php echo Icademie_Page_Annonce::with_abbreviations( $equipment['name'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Texte échappé, abréviations ajoutées. ?>
+							<?php echo Sailingloc_Page_Annonce::with_abbreviations( $equipment['name'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Texte échappé, abréviations ajoutées. ?>
 						</li>
 					<?php endforeach; ?>
 				</ul>
@@ -454,7 +454,7 @@ $star      = call_user_func( $icon, 'star', 16 );
 		<?php
 		$review_classes = 'icademie-annonce__zone icademie-annonce__reviews';
 
-		foreach ( array( 1, Icademie_Annonce_View::REVIEWS_VISIBLE ) as $visible ) {
+		foreach ( array( 1, Sailingloc_Annonce_View::REVIEWS_VISIBLE ) as $visible ) {
 			$review_classes .= $review_count > $visible ? ' is-over-' . (int) $visible : '';
 		}
 		?>
@@ -565,7 +565,7 @@ $star      = call_user_func( $icon, 'star', 16 );
 				<ul class="icademie-annonce__similar-list" data-similar-track>
 					<?php
 					foreach ( $data['similar'] as $card ) {
-						echo Icademie_Page_Categorie_View::render_card( $card ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Carte échappée par son modèle.
+						echo Sailingloc_Page_Categorie_View::render_card( $card ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Carte échappée par son modèle.
 					}
 					?>
 				</ul>

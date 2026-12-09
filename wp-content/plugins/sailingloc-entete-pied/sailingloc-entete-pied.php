@@ -8,14 +8,14 @@
  * Requires Plugins:  sailingloc-page-accueil
  * Text Domain:       sailingloc-entete-pied
  *
- * @package Icademie_Entete_Pied
+ * @package Sailingloc_Entete_Pied
  */
 
 defined( 'ABSPATH' ) || exit;
 
-require_once __DIR__ . '/includes/class-icademie-entete-pied-settings.php';
-require_once __DIR__ . '/includes/class-icademie-entete-pied-view.php';
-require_once __DIR__ . '/includes/class-icademie-entete-pied-plan.php';
+require_once __DIR__ . '/includes/class-sailingloc-entete-pied-settings.php';
+require_once __DIR__ . '/includes/class-sailingloc-entete-pied-view.php';
+require_once __DIR__ . '/includes/class-sailingloc-entete-pied-plan.php';
 
 /**
  * En-tête et pied de page : blocs, remplacement de ceux du thème, styles.
@@ -26,7 +26,7 @@ require_once __DIR__ . '/includes/class-icademie-entete-pied-plan.php';
  * en-tête si l'extension est désactivée. La page de commande garde un en-tête réduit (logo et
  * compte), sans menu, comme celui du thème.
  */
-final class Icademie_Entete_Pied {
+final class Sailingloc_Entete_Pied {
 
 	const VERSION = '1.4.0';
 
@@ -73,8 +73,8 @@ final class Icademie_Entete_Pied {
 		// Image du logo supprimée de la médiathèque : les pages en cache affichent le nom du site.
 		add_action( 'delete_attachment', array( __CLASS__, 'clear_cache_for_logo' ) );
 
-		Icademie_Entete_Pied_Settings::init();
-		Icademie_Entete_Pied_Plan::init();
+		Sailingloc_Entete_Pied_Settings::init();
+		Sailingloc_Entete_Pied_Plan::init();
 	}
 
 	/**
@@ -82,7 +82,7 @@ final class Icademie_Entete_Pied {
 	 */
 	public static function register() {
 		// Polices de la charte : feuille commune de l'extension de la page d'accueil.
-		wp_register_style( self::HANDLE, plugins_url( 'assets/entete-pied.css', __FILE__ ), defined( 'Icademie_Page_Accueil::FONTS_HANDLE' ) ? array( Icademie_Page_Accueil::FONTS_HANDLE ) : array(), self::VERSION );
+		wp_register_style( self::HANDLE, plugins_url( 'assets/entete-pied.css', __FILE__ ), defined( 'Sailingloc_Page_Accueil::FONTS_HANDLE' ) ? array( Sailingloc_Page_Accueil::FONTS_HANDLE ) : array(), self::VERSION );
 
 		wp_register_script(
 			self::HANDLE,
@@ -198,7 +198,7 @@ final class Icademie_Entete_Pied {
 	 * @return string
 	 */
 	public static function render_header( $attributes = array() ) {
-		$data = Icademie_Entete_Pied_View::header( ! empty( $attributes['compact'] ) );
+		$data = Sailingloc_Entete_Pied_View::header( ! empty( $attributes['compact'] ) );
 		$icon = array( __CLASS__, 'icon' );
 
 		ob_start();
@@ -289,7 +289,7 @@ final class Icademie_Entete_Pied {
 	 * @return string
 	 */
 	public static function render_footer() {
-		$data = Icademie_Entete_Pied_View::footer();
+		$data = Sailingloc_Entete_Pied_View::footer();
 		$icon = array( __CLASS__, 'icon' );
 
 		ob_start();
@@ -302,18 +302,18 @@ final class Icademie_Entete_Pied {
 	 * catégorie, annonce et contact les préchargent déjà).
 	 */
 	public static function preload_fonts() {
-		if ( ! method_exists( 'Icademie_Page_Accueil', 'print_font_preloads' ) ) {
+		if ( ! method_exists( 'Sailingloc_Page_Accueil', 'print_font_preloads' ) ) {
 			return;
 		}
 
 		$own = is_front_page()
 			|| ( function_exists( 'is_product' ) && ( is_product() || is_shop() || is_product_taxonomy() || is_search() ) )
-			|| ( method_exists( 'Icademie_Page_Contact', 'is_contact_page' ) && Icademie_Page_Contact::is_contact_page() )
+			|| ( method_exists( 'Sailingloc_Page_Contact', 'is_contact_page' ) && Sailingloc_Page_Contact::is_contact_page() )
 			// Pages habillées (compte, panier, commande, contenus) : préchargées par leur extension.
-			|| ( method_exists( 'Icademie_Habillage', 'is_active' ) && Icademie_Habillage::is_active() );
+			|| ( method_exists( 'Sailingloc_Habillage', 'is_active' ) && Sailingloc_Habillage::is_active() );
 
 		if ( ! $own ) {
-			Icademie_Page_Accueil::print_font_preloads();
+			Sailingloc_Page_Accueil::print_font_preloads();
 		}
 	}
 
@@ -328,7 +328,7 @@ final class Icademie_Entete_Pied {
 	 * télécharger : ses règles @font-face disparaissent. L'administration et l'éditeur gardent Inter.
 	 */
 	public static function use_charter_font() {
-		if ( ! defined( 'Icademie_Page_Accueil::FONTS_HANDLE' ) ) {
+		if ( ! defined( 'Sailingloc_Page_Accueil::FONTS_HANDLE' ) ) {
 			return;
 		}
 
@@ -383,7 +383,7 @@ final class Icademie_Entete_Pied {
 	 * @param int $attachment_id Pièce jointe supprimée.
 	 */
 	public static function clear_cache_for_logo( $attachment_id ) {
-		if ( (int) $attachment_id === Icademie_Entete_Pied_Settings::logo_id() ) {
+		if ( (int) $attachment_id === Sailingloc_Entete_Pied_Settings::logo_id() ) {
 			self::clear_cache();
 		}
 	}
@@ -424,7 +424,7 @@ final class Icademie_Entete_Pied {
 				sprintf(
 					/* translators: %s: adresse des réglages. */
 					__( 'L\'en-tête et le pied de page SailingLoc remplacent ceux du thème. Le menu principal est celui de l\'en-tête du site (Apparence › Éditeur › Navigation) ; le bouton « Proposer mon bateau » et les colonnes du pied de page se règlent dans <a href="%s">Réglages › En-tête et pied de page</a>.', 'sailingloc-entete-pied' ),
-					esc_url( admin_url( 'options-general.php?page=' . Icademie_Entete_Pied_Settings::PAGE ) )
+					esc_url( admin_url( 'options-general.php?page=' . Sailingloc_Entete_Pied_Settings::PAGE ) )
 				),
 				array( 'a' => array( 'href' => true ) )
 			)
@@ -440,7 +440,7 @@ final class Icademie_Entete_Pied {
 	public static function action_links( $links ) {
 		array_unshift(
 			$links,
-			sprintf( '<a href="%1$s">%2$s</a>', esc_url( admin_url( 'options-general.php?page=' . Icademie_Entete_Pied_Settings::PAGE ) ), esc_html__( 'Réglages', 'sailingloc-entete-pied' ) )
+			sprintf( '<a href="%1$s">%2$s</a>', esc_url( admin_url( 'options-general.php?page=' . Sailingloc_Entete_Pied_Settings::PAGE ) ), esc_html__( 'Réglages', 'sailingloc-entete-pied' ) )
 		);
 
 		return $links;
@@ -478,7 +478,7 @@ final class Icademie_Entete_Pied {
 	}
 }
 
-Icademie_Entete_Pied::init();
+Sailingloc_Entete_Pied::init();
 
-register_activation_hook( __FILE__, array( 'Icademie_Entete_Pied', 'activate' ) );
-register_deactivation_hook( __FILE__, array( 'Icademie_Entete_Pied', 'deactivate' ) );
+register_activation_hook( __FILE__, array( 'Sailingloc_Entete_Pied', 'activate' ) );
+register_deactivation_hook( __FILE__, array( 'Sailingloc_Entete_Pied', 'deactivate' ) );

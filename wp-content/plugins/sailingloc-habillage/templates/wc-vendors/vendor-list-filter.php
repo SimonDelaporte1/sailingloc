@@ -3,12 +3,12 @@
  * Liste des propriétaires (WC Vendors) : recherche et changement d'affichage.
  *
  * Remplace templates/front/vendor-list-filter.php de WC Vendors (version 2.6.5), voir
- * Icademie_Habillage_Vendeurs. Mêmes classes et mêmes paramètres d'adresse (« search »,
+ * Sailingloc_Habillage_Vendeurs. Mêmes classes et mêmes paramètres d'adresse (« search »,
  * « display_mode »), pour garder les styles et le fonctionnement de WC Vendors. WC Vendors passe
  * la sortie dans wp_kses() avec sa propre liste d'attributs : pas d'attributs data-* ni aria-*
- * (sauf aria-hidden sur span, ajouté par Icademie_Habillage_Vendeurs).
+ * (sauf aria-hidden sur span, ajouté par Sailingloc_Habillage_Vendeurs).
  *
- * @package Icademie_Habillage
+ * @package Sailingloc_Habillage
  *
  * @var string $display_mode  Affichage : « grid » (grille) ou « list » (liste).
  * @var string $search_term   Mots cherchés.
@@ -17,8 +17,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$icademie_singulier = Icademie_Habillage_Vendeurs::vendor_name( true );
-$icademie_pluriel   = Icademie_Habillage_Vendeurs::vendor_name( false );
+$icademie_singulier = Sailingloc_Habillage_Vendeurs::vendor_name( true );
+$icademie_pluriel   = Sailingloc_Habillage_Vendeurs::vendor_name( false );
 $icademie_modes     = array(
 	'grid' => array( 'dashicons-grid-view', __( 'Affichage en grille', 'sailingloc-habillage' ) ),
 	'list' => array( 'dashicons-menu-alt', __( 'Affichage en liste', 'sailingloc-habillage' ) ),

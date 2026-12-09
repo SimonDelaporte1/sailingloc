@@ -8,20 +8,20 @@
  * Requires Plugins:  woocommerce
  * Text Domain:       sailingloc-comptes
  *
- * @package Icademie_Comptes
+ * @package Sailingloc_Comptes
  */
 
 defined( 'ABSPATH' ) || exit;
 
-require_once __DIR__ . '/includes/class-icademie-comptes-messages.php';
-require_once __DIR__ . '/includes/class-icademie-comptes-confirmation.php';
-require_once __DIR__ . '/includes/class-icademie-comptes-donnees.php';
-require_once __DIR__ . '/includes/class-icademie-comptes-saisie.php';
+require_once __DIR__ . '/includes/class-sailingloc-comptes-messages.php';
+require_once __DIR__ . '/includes/class-sailingloc-comptes-confirmation.php';
+require_once __DIR__ . '/includes/class-sailingloc-comptes-donnees.php';
+require_once __DIR__ . '/includes/class-sailingloc-comptes-saisie.php';
 
 /**
  * Extension « Comptes clients ».
  */
-final class Icademie_Comptes {
+final class Sailingloc_Comptes {
 
 	/** Version. */
 	const VERSION = '1.0.0';
@@ -37,10 +37,10 @@ final class Icademie_Comptes {
 			return;
 		}
 
-		Icademie_Comptes_Messages::init();
-		Icademie_Comptes_Confirmation::init();
-		Icademie_Comptes_Donnees::init();
-		Icademie_Comptes_Saisie::init();
+		Sailingloc_Comptes_Messages::init();
+		Sailingloc_Comptes_Confirmation::init();
+		Sailingloc_Comptes_Donnees::init();
+		Sailingloc_Comptes_Saisie::init();
 
 		// Après l'ajout des points d'accès de WooCommerce (init, priorité 10).
 		add_action( 'init', array( __CLASS__, 'maybe_flush' ), 99 );
@@ -70,7 +70,7 @@ final class Icademie_Comptes {
 	 * @return string
 	 */
 	public static function contact_url() {
-		$page_id = method_exists( 'Icademie_Page_Contact', 'find_contact_page' ) ? (int) Icademie_Page_Contact::find_contact_page() : 0;
+		$page_id = method_exists( 'Sailingloc_Page_Contact', 'find_contact_page' ) ? (int) Sailingloc_Page_Contact::find_contact_page() : 0;
 		$page    = $page_id ? get_post( $page_id ) : get_page_by_path( 'contact' );
 
 		return $page instanceof WP_Post && 'publish' === $page->post_status ? (string) get_permalink( $page ) : home_url( '/' );
@@ -100,5 +100,5 @@ final class Icademie_Comptes {
 	}
 }
 
-register_activation_hook( __FILE__, array( 'Icademie_Comptes', 'activate' ) );
-add_action( 'plugins_loaded', array( 'Icademie_Comptes', 'init' ) );
+register_activation_hook( __FILE__, array( 'Sailingloc_Comptes', 'activate' ) );
+add_action( 'plugins_loaded', array( 'Sailingloc_Comptes', 'init' ) );

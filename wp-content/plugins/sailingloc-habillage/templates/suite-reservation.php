@@ -2,7 +2,7 @@
 /**
  * Après la commande : liens vers « Mes locations » et vers les bateaux.
  *
- * @package Icademie_Habillage
+ * @package Sailingloc_Habillage
  *
  * @var array $data « orders » (vide sans compte connecté), « shop ».
  */

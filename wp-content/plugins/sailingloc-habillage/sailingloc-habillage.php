@@ -8,22 +8,22 @@
  * Requires Plugins:  woocommerce, sailingloc-page-accueil
  * Text Domain:       sailingloc-habillage
  *
- * @package Icademie_Habillage
+ * @package Sailingloc_Habillage
  */
 
 defined( 'ABSPATH' ) || exit;
 
-require_once __DIR__ . '/includes/class-icademie-habillage-templates.php';
-require_once __DIR__ . '/includes/class-icademie-habillage-blocks.php';
-require_once __DIR__ . '/includes/class-icademie-habillage-compte.php';
-require_once __DIR__ . '/includes/class-icademie-habillage-textes.php';
-require_once __DIR__ . '/includes/class-icademie-habillage-vendeurs.php';
-require_once __DIR__ . '/includes/class-icademie-habillage-liens.php';
+require_once __DIR__ . '/includes/class-sailingloc-habillage-templates.php';
+require_once __DIR__ . '/includes/class-sailingloc-habillage-blocks.php';
+require_once __DIR__ . '/includes/class-sailingloc-habillage-compte.php';
+require_once __DIR__ . '/includes/class-sailingloc-habillage-textes.php';
+require_once __DIR__ . '/includes/class-sailingloc-habillage-vendeurs.php';
+require_once __DIR__ . '/includes/class-sailingloc-habillage-liens.php';
 
 /**
  * Extension « Habillage des pages ».
  */
-final class Icademie_Habillage {
+final class Sailingloc_Habillage {
 
 	/** Version (feuille de styles). */
 	const VERSION = '1.2.0';
@@ -35,12 +35,12 @@ final class Icademie_Habillage {
 	 * Branche l'extension.
 	 */
 	public static function init() {
-		Icademie_Habillage_Templates::init();
-		Icademie_Habillage_Blocks::init();
-		Icademie_Habillage_Compte::init();
-		Icademie_Habillage_Textes::init();
-		Icademie_Habillage_Vendeurs::init();
-		Icademie_Habillage_Liens::init();
+		Sailingloc_Habillage_Templates::init();
+		Sailingloc_Habillage_Blocks::init();
+		Sailingloc_Habillage_Compte::init();
+		Sailingloc_Habillage_Textes::init();
+		Sailingloc_Habillage_Vendeurs::init();
+		Sailingloc_Habillage_Liens::init();
 
 		add_action( 'init', array( __CLASS__, 'register_assets' ) );
 		// Tard : après les feuilles de WooCommerce, de WC Vendors et du thème.
@@ -57,7 +57,7 @@ final class Icademie_Habillage {
 	 * peut pas changer la couleur d'une icône tirée de ce fichier, un filtre SVG le peut.
 	 */
 	public static function print_icon_filter() {
-		if ( ! self::is_active() || ! Icademie_Habillage_Templates::is_vendor_page() ) {
+		if ( ! self::is_active() || ! Sailingloc_Habillage_Templates::is_vendor_page() ) {
 			return;
 		}
 
@@ -68,7 +68,7 @@ final class Icademie_Habillage {
 	 * Feuille de styles (après les polices de la charte, partagées avec les autres extensions).
 	 */
 	public static function register_assets() {
-		$fonts = defined( 'Icademie_Page_Accueil::FONTS_HANDLE' ) ? array( Icademie_Page_Accueil::FONTS_HANDLE ) : array();
+		$fonts = defined( 'Sailingloc_Page_Accueil::FONTS_HANDLE' ) ? array( Sailingloc_Page_Accueil::FONTS_HANDLE ) : array();
 
 		wp_register_style( self::HANDLE, plugins_url( 'assets/habillage.css', __FILE__ ), $fonts, self::VERSION );
 	}
@@ -134,7 +134,7 @@ final class Icademie_Habillage {
 		if ( self::is_active() ) {
 			$classes[] = 'icademie-habillage-page';
 
-			if ( Icademie_Habillage_Templates::is_wide_page() ) {
+			if ( Sailingloc_Habillage_Templates::is_wide_page() ) {
 				$classes[] = 'icademie-habillage-large';
 			}
 		}
@@ -146,8 +146,8 @@ final class Icademie_Habillage {
 	 * Précharge les polices de la charte (même liste que les autres pages).
 	 */
 	public static function preload_fonts() {
-		if ( self::is_active() && method_exists( 'Icademie_Page_Accueil', 'print_font_preloads' ) ) {
-			Icademie_Page_Accueil::print_font_preloads();
+		if ( self::is_active() && method_exists( 'Sailingloc_Page_Accueil', 'print_font_preloads' ) ) {
+			Sailingloc_Page_Accueil::print_font_preloads();
 		}
 	}
 
@@ -180,4 +180,4 @@ final class Icademie_Habillage {
 	}
 }
 
-add_action( 'plugins_loaded', array( 'Icademie_Habillage', 'init' ) );
+add_action( 'plugins_loaded', array( 'Sailingloc_Habillage', 'init' ) );

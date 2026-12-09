@@ -2,7 +2,7 @@
 /**
  * Bandeau d'assistance pendant la location (charte : fond balise-soft, bouée et titre balise).
  *
- * @package Icademie_Habillage
+ * @package Sailingloc_Habillage
  *
  * @var array $data « number », « href », « contact », « short ».
  */
@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 $uid = wp_unique_id( 'icademie-habillage-assistance-' );
 ?>
 <section class="icademie-habillage__assistance<?php echo $data['short'] ? ' is-short' : ''; ?>" aria-labelledby="<?php echo esc_attr( $uid ); ?>">
-	<span class="icademie-habillage__assistance-icone"><?php echo Icademie_Habillage::icon( 'lifebuoy', 32 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?></span>
+	<span class="icademie-habillage__assistance-icone"><?php echo Sailingloc_Habillage::icon( 'lifebuoy', 32 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?></span>
 	<div class="icademie-habillage__assistance-texte">
 		<h2 class="icademie-habillage__assistance-titre" id="<?php echo esc_attr( $uid ); ?>"><?php esc_html_e( 'Assistance pendant la location', 'sailingloc-habillage' ); ?></h2>
 		<p>
@@ -28,7 +28,7 @@ $uid = wp_unique_id( 'icademie-habillage-assistance-' );
 	</div>
 	<?php if ( '' !== $data['number'] && ! $data['short'] ) : ?>
 		<a class="icademie-habillage__bouton icademie-habillage__bouton--assistance" href="<?php echo esc_url( $data['href'], array( 'tel' ) ); ?>">
-			<?php echo Icademie_Habillage::icon( 'phone', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?>
+			<?php echo Sailingloc_Habillage::icon( 'phone', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?>
 			<?php esc_html_e( 'Appeler l\'assistance', 'sailingloc-habillage' ); ?>
 		</a>
 	<?php endif; ?>

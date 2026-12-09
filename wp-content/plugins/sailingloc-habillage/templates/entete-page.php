@@ -3,9 +3,9 @@
  * En-tête de page : fil d'Ariane, surtitre, titre, introduction, informations, image ; étapes de
  * la réservation dans le tunnel de commande.
  *
- * @package Icademie_Habillage
+ * @package Sailingloc_Habillage
  *
- * @var array $data Données préparées par Icademie_Habillage_Blocks::render_entete_page().
+ * @var array $data Données préparées par Sailingloc_Habillage_Blocks::render_entete_page().
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -37,7 +37,7 @@ for ( $i = count( $crumbs ) - 2; $i >= 0; $i-- ) {
 				</ol>
 				<?php if ( $parent ) : ?>
 					<a class="icademie-habillage__retour" href="<?php echo esc_url( $parent['url'] ); ?>">
-						<?php echo Icademie_Habillage::icon( 'back', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?>
+						<?php echo Sailingloc_Habillage::icon( 'back', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?>
 						<span class="icademie-habillage__sr"><?php esc_html_e( 'Retour à', 'sailingloc-habillage' ); ?> </span><?php echo esc_html( $parent['label'] ); ?>
 					</a>
 				<?php endif; ?>
@@ -53,7 +53,7 @@ for ( $i = count( $crumbs ) - 2; $i >= 0; $i-- ) {
 								<a href="<?php echo esc_url( $step['url'] ); ?>">
 							<?php endif; ?>
 							<span class="icademie-habillage__etape-numero" aria-hidden="true">
-								<?php echo 'done' === $step['state'] ? Icademie_Habillage::icon( 'check', 16 ) : (int) $step['number']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne ou nombre. ?>
+								<?php echo 'done' === $step['state'] ? Sailingloc_Habillage::icon( 'check', 16 ) : (int) $step['number']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne ou nombre. ?>
 							</span>
 							<span class="icademie-habillage__etape-libelle">
 								<?php
@@ -95,7 +95,7 @@ for ( $i = count( $crumbs ) - 2; $i >= 0; $i-- ) {
 			<ul class="icademie-habillage__meta">
 				<?php foreach ( $data['meta'] as $meta ) : ?>
 					<li>
-						<?php echo '' !== $meta['icon'] ? Icademie_Habillage::icon( $meta['icon'], 18 ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?>
+						<?php echo '' !== $meta['icon'] ? Sailingloc_Habillage::icon( $meta['icon'], 18 ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?>
 						<?php if ( ! empty( $meta['datetime'] ) ) : ?>
 							<time datetime="<?php echo esc_attr( $meta['datetime'] ); ?>"><?php echo esc_html( $meta['text'] ); ?></time>
 						<?php else : ?>

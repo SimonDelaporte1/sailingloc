@@ -8,20 +8,20 @@
  * Requires Plugins:  woocommerce, wc-vendors
  * Text Domain:       sailingloc-donnees-demo
  *
- * @package Icademie_Donnees_Demo
+ * @package Sailingloc_Donnees_Demo
  */
 
 defined( 'ABSPATH' ) || exit;
 
-require_once __DIR__ . '/includes/class-icademie-demo-catalogue.php';
-require_once __DIR__ . '/includes/class-icademie-demo-photos.php';
-require_once __DIR__ . '/includes/class-icademie-demo-generateur.php';
-require_once __DIR__ . '/includes/class-icademie-demo-admin.php';
+require_once __DIR__ . '/includes/class-sailingloc-demo-catalogue.php';
+require_once __DIR__ . '/includes/class-sailingloc-demo-photos.php';
+require_once __DIR__ . '/includes/class-sailingloc-demo-generateur.php';
+require_once __DIR__ . '/includes/class-sailingloc-demo-admin.php';
 
 /**
  * Extension « Données de démonstration ».
  */
-final class Icademie_Donnees_Demo {
+final class Sailingloc_Donnees_Demo {
 
 	/** Version (feuilles et scripts). */
 	const VERSION = '1.0.0';
@@ -41,11 +41,11 @@ final class Icademie_Donnees_Demo {
 		add_filter( 'pre_wp_mail', array( __CLASS__, 'block_demo_mail' ), 5, 2 );
 		add_filter( 'wp_mail', array( __CLASS__, 'strip_demo_recipients' ), 5 );
 
-		Icademie_Demo_Admin::init();
+		Sailingloc_Demo_Admin::init();
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
-			require_once __DIR__ . '/includes/class-icademie-demo-cli.php';
-			WP_CLI::add_command( 'icademie-demo', 'Icademie_Demo_CLI' );
+			require_once __DIR__ . '/includes/class-sailingloc-demo-cli.php';
+			WP_CLI::add_command( 'icademie-demo', 'Sailingloc_Demo_CLI' );
 		}
 	}
 
@@ -124,4 +124,4 @@ final class Icademie_Donnees_Demo {
 	}
 }
 
-add_action( 'plugins_loaded', array( 'Icademie_Donnees_Demo', 'init' ) );
+add_action( 'plugins_loaded', array( 'Sailingloc_Donnees_Demo', 'init' ) );

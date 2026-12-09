@@ -2,14 +2,14 @@
 /**
  * Contenu de la page d'accueil : zones 2 à 10 des zonings.
  *
- * @package Icademie_Page_Accueil
+ * @package Sailingloc_Page_Accueil
  *
- * @var array $data Données préparées par Icademie_Page_Accueil::render_block().
+ * @var array $data Données préparées par Sailingloc_Page_Accueil::render_block().
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$icon = array( 'Icademie_Page_Accueil', 'icon' );
+$icon = array( 'Sailingloc_Page_Accueil', 'icon' );
 
 $hero         = $data['hero'];
 $search       = $data['search'];
@@ -46,7 +46,7 @@ $rating_format = __( '%s sur 5', 'sailingloc-page-accueil' );
 	<div class="icademie-accueil__hero-media">
 		<?php
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Image produite par WordPress, ou SVG fixe.
-		echo '' !== $hero['image'] ? $hero['image'] : Icademie_Page_Accueil::hero_illustration();
+		echo '' !== $hero['image'] ? $hero['image'] : Sailingloc_Page_Accueil::hero_illustration();
 		?>
 	</div>
 
@@ -99,7 +99,7 @@ $rating_format = __( '%s sur 5', 'sailingloc-page-accueil' );
 				<?php if ( $search['has_passengers'] ) : ?>
 					<div class="icademie-accueil__field icademie-accueil__field--passagers">
 						<label class="icademie-accueil__label" for="icademie-accueil-passagers"><?php esc_html_e( 'Passagers', 'sailingloc-page-accueil' ); ?></label>
-						<input class="icademie-accueil__control" type="number" id="icademie-accueil-passagers" name="passagers" min="1" max="<?php echo esc_attr( (string) ( $search['passengers_max'] ? $search['passengers_max'] : Icademie_Page_Accueil_Search::PASSENGERS_LIMIT ) ); ?>" step="1" inputmode="numeric" placeholder="2">
+						<input class="icademie-accueil__control" type="number" id="icademie-accueil-passagers" name="passagers" min="1" max="<?php echo esc_attr( (string) ( $search['passengers_max'] ? $search['passengers_max'] : Sailingloc_Page_Accueil_Search::PASSENGERS_LIMIT ) ); ?>" step="1" inputmode="numeric" placeholder="2">
 					</div>
 				<?php endif; ?>
 
@@ -315,7 +315,7 @@ $rating_format = __( '%s sur 5', 'sailingloc-page-accueil' );
 			<div class="icademie-accueil__owner-media">
 				<?php
 				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Image produite par WordPress, ou SVG fixe.
-				echo '' !== $owner['image'] ? $owner['image'] : Icademie_Page_Accueil::owner_illustration();
+				echo '' !== $owner['image'] ? $owner['image'] : Sailingloc_Page_Accueil::owner_illustration();
 				?>
 			</div>
 			<div class="icademie-accueil__owner-body">
@@ -330,12 +330,12 @@ $rating_format = __( '%s sur 5', 'sailingloc-page-accueil' );
 						<?php if ( '' !== $owner['propose'] ) : ?>
 							<?php
 							// Opquast 143 : lien vers l'espace réservé aux propriétaires (« connexion requise »).
-							$propose_note = method_exists( 'Icademie_Entete_Pied_View', 'access_note' ) ? Icademie_Entete_Pied_View::access_note( $owner['propose'] ) : '';
+							$propose_note = method_exists( 'Sailingloc_Entete_Pied_View', 'access_note' ) ? Sailingloc_Entete_Pied_View::access_note( $owner['propose'] ) : '';
 							?>
 							<a class="icademie-accueil__button" href="<?php echo esc_url( $owner['propose'] ); ?>">
 								<?php esc_html_e( 'Proposer mon bateau', 'sailingloc-page-accueil' ); ?>
 								<?php if ( '' !== $propose_note ) : ?>
-									<?php echo Icademie_Page_Accueil::icon( 'lock', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG fixe. ?>
+									<?php echo Sailingloc_Page_Accueil::icon( 'lock', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG fixe. ?>
 									<span class="icademie-accueil__acces"><?php echo esc_html( '(' . $propose_note . ')' ); ?></span>
 								<?php endif; ?>
 							</a>
@@ -428,7 +428,7 @@ $rating_format = __( '%s sur 5', 'sailingloc-page-accueil' );
 
 			<div class="icademie-accueil__newsletter-form">
 				<?php if ( $newsletter['form'] ) : ?>
-					<?php echo Icademie_Page_Accueil_Newsletter::markup( $newsletter['form'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Conteneur HubSpot aux attributs échappés. ?>
+					<?php echo Sailingloc_Page_Accueil_Newsletter::markup( $newsletter['form'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Conteneur HubSpot aux attributs échappés. ?>
 					<noscript>
 						<a class="icademie-accueil__button" href="<?php echo esc_url( $newsletter['url'] ); ?>"><?php esc_html_e( 'S\'inscrire sur la page Newsletter', 'sailingloc-page-accueil' ); ?></a>
 					</noscript>

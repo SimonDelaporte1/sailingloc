@@ -3,15 +3,15 @@
  * Liste des propriétaires (WC Vendors) : carte d'un propriétaire.
  *
  * Remplace templates/front/vendor-list-loop.php de WC Vendors (version 2.4.2), voir
- * Icademie_Habillage_Vendeurs. Même code, sauf le lien de l'avatar (Opquast 117) : l'image a pour
+ * Sailingloc_Habillage_Vendeurs. Même code, sauf le lien de l'avatar (Opquast 117) : l'image a pour
  * texte alternatif le nom de la boutique, et ce lien, doublon du lien du nom juste en dessous
  * (même adresse), est retiré de la navigation au clavier et des lecteurs d'écran
  * (tabindex="-1", aria-hidden), comme les photos des cartes des bateaux.
  *
  * WC Vendors passe la sortie dans wp_kses() avec sa propre liste d'attributs (aria-hidden et
- * tabindex sur les liens : ajoutés par Icademie_Habillage_Vendeurs).
+ * tabindex sur les liens : ajoutés par Sailingloc_Habillage_Vendeurs).
  *
- * @package Icademie_Habillage
+ * @package Sailingloc_Habillage
  *
  * @var string $shop_name        Nom de la boutique.
  * @var string $shop_description Description de la boutique.
@@ -24,7 +24,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$icademie_avatar = Icademie_Habillage_Vendeurs::avatar_with_alt( (string) $avatar, (string) $shop_name );
+$icademie_avatar = Sailingloc_Habillage_Vendeurs::avatar_with_alt( (string) $avatar, (string) $shop_name );
 ?>
 <div class="vendor_list">
 	<div class="vendor_list_avatar">

@@ -9,7 +9,7 @@
  *
  * La classe « has-js », la loupe, le panier et le menu rangé dans le panneau (fit()) sont déjà posés
  * par le petit script de démarrage écrit dans l'en-tête HTML de la page
- * (Icademie_Entete_Pied::boot_script(), mêmes règles) : l'en-tête a sa présentation finale dès son
+ * (Sailingloc_Entete_Pied::boot_script(), mêmes règles) : l'en-tête a sa présentation finale dès son
  * affichage, sans décalage de la page.
  */
 ( function () {

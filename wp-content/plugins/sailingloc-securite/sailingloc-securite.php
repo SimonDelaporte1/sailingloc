@@ -7,7 +7,7 @@
  * Requires PHP:      7.4
  * Text Domain:       sailingloc-securite
  *
- * @package Icademie_Securite
+ * @package Sailingloc_Securite
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Extension « Sécurité et performances ».
  */
-final class Icademie_Securite {
+final class Sailingloc_Securite {
 
 	/** Version. */
 	const VERSION = '1.0.0';
@@ -406,4 +406,4 @@ final class Icademie_Securite {
 	}
 }
 
-add_action( 'plugins_loaded', array( 'Icademie_Securite', 'init' ) );
+add_action( 'plugins_loaded', array( 'Sailingloc_Securite', 'init' ) );

@@ -8,17 +8,17 @@
  * Requires Plugins:  woocommerce
  * Text Domain:       sailingloc-page-accueil
  *
- * @package Icademie_Page_Accueil
+ * @package Sailingloc_Page_Accueil
  */
 
 defined( 'ABSPATH' ) || exit;
 
-require_once __DIR__ . '/includes/class-icademie-page-accueil-settings.php';
-require_once __DIR__ . '/includes/class-icademie-page-accueil-search.php';
-require_once __DIR__ . '/includes/class-icademie-page-accueil-terms.php';
-require_once __DIR__ . '/includes/class-icademie-page-accueil-newsletter.php';
-require_once __DIR__ . '/includes/class-icademie-page-accueil-desinscription.php';
-require_once __DIR__ . '/includes/class-icademie-page-accueil-zones.php';
+require_once __DIR__ . '/includes/class-sailingloc-page-accueil-settings.php';
+require_once __DIR__ . '/includes/class-sailingloc-page-accueil-search.php';
+require_once __DIR__ . '/includes/class-sailingloc-page-accueil-terms.php';
+require_once __DIR__ . '/includes/class-sailingloc-page-accueil-newsletter.php';
+require_once __DIR__ . '/includes/class-sailingloc-page-accueil-desinscription.php';
+require_once __DIR__ . '/includes/class-sailingloc-page-accueil-zones.php';
 
 /**
  * Page d'accueil : bloc, modèle et affichage.
@@ -32,7 +32,7 @@ require_once __DIR__ . '/includes/class-icademie-page-accueil-zones.php';
  * (en-tête du thème, ce bloc, pied de page du thème), que l'accueil affiche les derniers articles
  * ou une page statique. Désactiver l'extension rend l'accueil précédent.
  */
-final class Icademie_Page_Accueil {
+final class Sailingloc_Page_Accueil {
 
 	const VERSION = '1.1.0';
 
@@ -98,9 +98,9 @@ final class Icademie_Page_Accueil {
 		add_action( 'admin_notices', array( __CLASS__, 'activation_notice' ) );
 
 		// Cache de la page d'accueil (WP Super Cache) vidé quand son contenu change.
-		add_action( 'add_option_' . Icademie_Page_Accueil_Settings::OPTION, array( __CLASS__, 'clear_page_cache' ) );
-		add_action( 'update_option_' . Icademie_Page_Accueil_Settings::OPTION, array( __CLASS__, 'clear_page_cache' ) );
-		foreach ( array( 'product_cat', 'pa_' . Icademie_Page_Accueil_Zones::TYPE_ATTRIBUTE ) as $taxonomy ) {
+		add_action( 'add_option_' . Sailingloc_Page_Accueil_Settings::OPTION, array( __CLASS__, 'clear_page_cache' ) );
+		add_action( 'update_option_' . Sailingloc_Page_Accueil_Settings::OPTION, array( __CLASS__, 'clear_page_cache' ) );
+		foreach ( array( 'product_cat', 'pa_' . Sailingloc_Page_Accueil_Zones::TYPE_ATTRIBUTE ) as $taxonomy ) {
 			add_action( 'created_' . $taxonomy, array( __CLASS__, 'clear_page_cache' ) );
 			add_action( 'edited_' . $taxonomy, array( __CLASS__, 'clear_page_cache' ) );
 			add_action( 'delete_' . $taxonomy, array( __CLASS__, 'clear_page_cache' ) );
@@ -110,10 +110,10 @@ final class Icademie_Page_Accueil {
 		}
 		add_action( 'wp_update_comment_count', array( __CLASS__, 'clear_cache_on_review' ) );
 
-		Icademie_Page_Accueil_Settings::init();
-		Icademie_Page_Accueil_Desinscription::init();
-		Icademie_Page_Accueil_Search::init();
-		Icademie_Page_Accueil_Terms::init();
+		Sailingloc_Page_Accueil_Settings::init();
+		Sailingloc_Page_Accueil_Desinscription::init();
+		Sailingloc_Page_Accueil_Search::init();
+		Sailingloc_Page_Accueil_Terms::init();
 	}
 
 	/**
@@ -263,8 +263,8 @@ final class Icademie_Page_Accueil {
 	 * @return string
 	 */
 	public static function render_block() {
-		$data          = Icademie_Page_Accueil_Zones::all();
-		$data['setup'] = current_user_can( 'manage_options' ) ? Icademie_Page_Accueil_Zones::missing( $data ) : array();
+		$data          = Sailingloc_Page_Accueil_Zones::all();
+		$data['setup'] = current_user_can( 'manage_options' ) ? Sailingloc_Page_Accueil_Zones::missing( $data ) : array();
 
 		ob_start();
 		include __DIR__ . '/templates/page-accueil.php';
@@ -299,7 +299,7 @@ final class Icademie_Page_Accueil {
 	 * @param string    $meta_key  Clé de la métadonnée.
 	 */
 	public static function clear_cache_on_term_meta( $meta_ids, $object_id, $meta_key ) {
-		if ( in_array( $meta_key, array( Icademie_Page_Accueil_Terms::FEATURED_META, Icademie_Page_Accueil_Terms::IMAGE_META, 'thumbnail_id' ), true ) ) {
+		if ( in_array( $meta_key, array( Sailingloc_Page_Accueil_Terms::FEATURED_META, Sailingloc_Page_Accueil_Terms::IMAGE_META, 'thumbnail_id' ), true ) ) {
 			self::clear_page_cache();
 		}
 	}
@@ -364,7 +364,7 @@ final class Icademie_Page_Accueil {
 				sprintf(
 					/* translators: 1: adresse des réglages, 2: adresse des catégories de produits, 3: adresse des produits. */
 					__( 'À faire : choisir la photo du bandeau et remplir les adresses des liens dans <a href="%1$s">Réglages › Page d\'accueil</a>, cocher les destinations populaires dans <a href="%2$s">Produits › Catégories</a> et mettre des bateaux à la une (étoile) dans <a href="%3$s">Produits</a>.', 'sailingloc-page-accueil' ),
-					esc_url( Icademie_Page_Accueil_Settings::url() ),
+					esc_url( Sailingloc_Page_Accueil_Settings::url() ),
 					esc_url( admin_url( 'edit-tags.php?taxonomy=product_cat&post_type=product' ) ),
 					esc_url( admin_url( 'edit.php?post_type=product' ) )
 				),
@@ -412,7 +412,7 @@ final class Icademie_Page_Accueil {
 			'type-electrique' => '<path d="M2.5 16h19l-3 4H6.5z"/><path d="M13.5 3 9 10h4l-1.5 4"/>',
 			'type-hybride'    => '<path d="M2.5 16h19l-3 4H6.5z"/><path d="M7.5 13C7.5 7.5 11 4 18 4c0 6.5-3.5 9.5-9 9.5"/><path d="m8 13 5.5-5"/>',
 			'type-rame'       => '<path d="M4 20 16 8M16.5 7.5l1.5-4.5 3 3-4.5 1.5M20 20 8 8M7.5 7.5 6 3 3 6l4.5 1.5"/>',
-		) + Icademie_Page_Accueil_Zones::badge_icons();
+		) + Sailingloc_Page_Accueil_Zones::badge_icons();
 
 		if ( ! isset( $paths[ $name ] ) ) {
 			return '';
@@ -466,7 +466,7 @@ final class Icademie_Page_Accueil {
 	}
 }
 
-Icademie_Page_Accueil::init();
+Sailingloc_Page_Accueil::init();
 
-register_activation_hook( __FILE__, array( 'Icademie_Page_Accueil', 'activate' ) );
-register_deactivation_hook( __FILE__, array( 'Icademie_Page_Accueil', 'deactivate' ) );
+register_activation_hook( __FILE__, array( 'Sailingloc_Page_Accueil', 'activate' ) );
+register_deactivation_hook( __FILE__, array( 'Sailingloc_Page_Accueil', 'deactivate' ) );

@@ -6,9 +6,9 @@
  * formulaire, coordonnées, plan d'accès et bandeau d'assistance. L'en-tête du site (zone 1) et le
  * pied de page (zone 9) sont ceux du thème.
  *
- * @package Icademie_Page_Contact
+ * @package Sailingloc_Page_Contact
  *
- * @var array $data Données préparées par Icademie_Page_Contact::render_block().
+ * @var array $data Données préparées par Sailingloc_Page_Contact::render_block().
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -73,7 +73,7 @@ $field_error = static function ( $key ) use ( $errors ) {
 		'<p class="icademie-contact__error" id="%1$s"%2$s>%3$s<span>%4$s</span></p>',
 		esc_attr( 'icademie-contact-' . $key . '-erreur' ),
 		'' === $message ? ' hidden' : '',
-		Icademie_Page_Contact::icon( 'alert', 16 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne.
+		Sailingloc_Page_Contact::icon( 'alert', 16 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne.
 		esc_html( $message )
 	);
 };
@@ -89,7 +89,7 @@ $required = '<span class="icademie-contact__required" aria-hidden="true">*</span
 				/* translators: 1: liste des réglages manquants, 2: lien vers les réglages. */
 				esc_html__( 'Visible uniquement par les administrateurs : à compléter dans %2$s : %1$s.', 'sailingloc-page-contact' ),
 				esc_html( implode( ', ', $data['missing'] ) ),
-				'<a href="' . esc_url( admin_url( 'options-general.php?page=' . Icademie_Page_Contact_Settings::PAGE ) ) . '">' . esc_html__( 'Réglages › Page contact', 'sailingloc-page-contact' ) . '</a>'
+				'<a href="' . esc_url( admin_url( 'options-general.php?page=' . Sailingloc_Page_Contact_Settings::PAGE ) ) . '">' . esc_html__( 'Réglages › Page contact', 'sailingloc-page-contact' ) . '</a>'
 			);
 			?>
 		</p>
@@ -122,7 +122,7 @@ $required = '<span class="icademie-contact__required" aria-hidden="true">*</span
 		<div class="icademie-contact__header-visual">
 			<?php
 			// Image mise en avant de la page, sinon illustration.
-			echo $data['visual'] ? $data['visual'] : Icademie_Page_Contact::illustration(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Balise <img> de WordPress ou SVG interne.
+			echo $data['visual'] ? $data['visual'] : Sailingloc_Page_Contact::illustration(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Balise <img> de WordPress ou SVG interne.
 			?>
 		</div>
 	</header>
@@ -139,7 +139,7 @@ $required = '<span class="icademie-contact__required" aria-hidden="true">*</span
 				<label class="icademie-contact__sr" for="icademie-contact-recherche"><?php esc_html_e( 'Rechercher dans le centre d\'aide', 'sailingloc-page-contact' ); ?></label>
 				<input class="icademie-contact__input" type="search" id="icademie-contact-recherche" name="s" placeholder="<?php esc_attr_e( 'Rechercher une réponse : caution, annulation, assurance…', 'sailingloc-page-contact' ); ?>">
 				<button class="icademie-contact__search-button" type="submit">
-					<?php echo Icademie_Page_Contact::icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?>
+					<?php echo Sailingloc_Page_Contact::icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?>
 					<span class="icademie-contact__sr"><?php esc_html_e( 'Rechercher', 'sailingloc-page-contact' ); ?></span>
 				</button>
 			</form>
@@ -152,7 +152,7 @@ $required = '<span class="icademie-contact__required" aria-hidden="true">*</span
 			<?php foreach ( $data['topics'] as $topic ) : ?>
 				<li>
 					<a class="icademie-contact__topic" href="<?php echo esc_url( $topic['url'] ); ?>">
-						<span class="icademie-contact__topic-icon"><?php echo Icademie_Page_Contact::icon( $topic['icon'], 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?></span>
+						<span class="icademie-contact__topic-icon"><?php echo Sailingloc_Page_Contact::icon( $topic['icon'], 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?></span>
 						<span class="icademie-contact__topic-title"><?php echo esc_html( $topic['label'] ); ?></span>
 						<span class="icademie-contact__topic-meta"><?php esc_html_e( 'Questions fréquentes', 'sailingloc-page-contact' ); ?></span>
 					</a>
@@ -164,7 +164,7 @@ $required = '<span class="icademie-contact__required" aria-hidden="true">*</span
 	<div class="icademie-contact__columns">
 
 		<?php /* Zone 5 : formulaire de contact. */ ?>
-		<div class="icademie-contact__panel icademie-contact__panel--form" id="<?php echo esc_attr( Icademie_Page_Contact_Form::ANCHOR ); ?>">
+		<div class="icademie-contact__panel icademie-contact__panel--form" id="<?php echo esc_attr( Sailingloc_Page_Contact_Form::ANCHOR ); ?>">
 			<div class="icademie-contact__panel-head">
 				<h2 class="icademie-contact__panel-title" id="icademie-contact-formulaire-titre"><?php esc_html_e( 'Formulaire de contact', 'sailingloc-page-contact' ); ?></h2>
 				<p class="icademie-contact__panel-desc"><?php esc_html_e( 'Un accusé de réception vous est envoyé par e-mail dès l\'envoi.', 'sailingloc-page-contact' ); ?></p>
@@ -173,7 +173,7 @@ $required = '<span class="icademie-contact__required" aria-hidden="true">*</span
 			<?php if ( $form['sent'] ) : ?>
 
 				<div class="icademie-contact__notice icademie-contact__notice--success" role="status" tabindex="-1" data-focus>
-					<?php echo Icademie_Page_Contact::icon( 'check', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?>
+					<?php echo Sailingloc_Page_Contact::icon( 'check', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?>
 					<div class="icademie-contact__notice-body">
 						<p class="icademie-contact__notice-title"><?php esc_html_e( 'Merci, votre message a bien été envoyé.', 'sailingloc-page-contact' ); ?></p>
 						<p>
@@ -182,7 +182,7 @@ $required = '<span class="icademie-contact__required" aria-hidden="true">*</span
 								<?php echo esc_html( rtrim( $contact['delay'], '. ' ) . '.' ); ?>
 							<?php endif; ?>
 						</p>
-						<p><a href="<?php echo esc_url( $form['page_url'] . '#' . Icademie_Page_Contact_Form::ANCHOR ); ?>"><?php esc_html_e( 'Envoyer un autre message', 'sailingloc-page-contact' ); ?></a></p>
+						<p><a href="<?php echo esc_url( $form['page_url'] . '#' . Sailingloc_Page_Contact_Form::ANCHOR ); ?>"><?php esc_html_e( 'Envoyer un autre message', 'sailingloc-page-contact' ); ?></a></p>
 					</div>
 				</div>
 
@@ -190,7 +190,7 @@ $required = '<span class="icademie-contact__required" aria-hidden="true">*</span
 
 				<?php if ( isset( $errors['_form'] ) ) : ?>
 					<div class="icademie-contact__notice icademie-contact__notice--error" role="alert" tabindex="-1" data-focus>
-						<?php echo Icademie_Page_Contact::icon( 'alert', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?>
+						<?php echo Sailingloc_Page_Contact::icon( 'alert', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?>
 						<div class="icademie-contact__notice-body">
 							<p><?php echo esc_html( $errors['_form'] ); ?></p>
 						</div>
@@ -198,7 +198,7 @@ $required = '<span class="icademie-contact__required" aria-hidden="true">*</span
 				<?php endif; ?>
 
 				<div class="icademie-contact__notice icademie-contact__notice--error" role="alert" tabindex="-1" data-summary<?php echo $field_errors ? ' data-focus' : ' hidden'; ?>>
-					<?php echo Icademie_Page_Contact::icon( 'alert', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?>
+					<?php echo Sailingloc_Page_Contact::icon( 'alert', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?>
 					<div class="icademie-contact__notice-body">
 						<p class="icademie-contact__notice-title" data-summary-title>
 							<?php
@@ -233,13 +233,13 @@ $required = '<span class="icademie-contact__required" aria-hidden="true">*</span
 					<div class="icademie-contact__grid">
 						<div class="icademie-contact__field" data-field="nom">
 							<label class="icademie-contact__label" for="icademie-contact-nom"><?php esc_html_e( 'Nom', 'sailingloc-page-contact' ); ?> <?php echo $required; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Balise fixe. ?></label>
-							<input class="icademie-contact__input" type="text" id="icademie-contact-nom" name="icademie_contact[nom]" value="<?php echo esc_attr( $values['nom'] ); ?>" autocomplete="family-name" maxlength="<?php echo esc_attr( Icademie_Page_Contact_Form::NAME_MAX ); ?>" required<?php echo $field_aria( 'nom' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attributs échappés. ?>>
+							<input class="icademie-contact__input" type="text" id="icademie-contact-nom" name="icademie_contact[nom]" value="<?php echo esc_attr( $values['nom'] ); ?>" autocomplete="family-name" maxlength="<?php echo esc_attr( Sailingloc_Page_Contact_Form::NAME_MAX ); ?>" required<?php echo $field_aria( 'nom' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attributs échappés. ?>>
 							<?php $field_error( 'nom' ); ?>
 						</div>
 
 						<div class="icademie-contact__field" data-field="prenom">
 							<label class="icademie-contact__label" for="icademie-contact-prenom"><?php esc_html_e( 'Prénom', 'sailingloc-page-contact' ); ?> <?php echo $required; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Balise fixe. ?></label>
-							<input class="icademie-contact__input" type="text" id="icademie-contact-prenom" name="icademie_contact[prenom]" value="<?php echo esc_attr( $values['prenom'] ); ?>" autocomplete="given-name" maxlength="<?php echo esc_attr( Icademie_Page_Contact_Form::NAME_MAX ); ?>" required<?php echo $field_aria( 'prenom' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attributs échappés. ?>>
+							<input class="icademie-contact__input" type="text" id="icademie-contact-prenom" name="icademie_contact[prenom]" value="<?php echo esc_attr( $values['prenom'] ); ?>" autocomplete="given-name" maxlength="<?php echo esc_attr( Sailingloc_Page_Contact_Form::NAME_MAX ); ?>" required<?php echo $field_aria( 'prenom' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attributs échappés. ?>>
 							<?php $field_error( 'prenom' ); ?>
 						</div>
 
@@ -275,20 +275,20 @@ $required = '<span class="icademie-contact__required" aria-hidden="true">*</span
 
 						<div class="icademie-contact__field" data-field="reservation"<?php echo $is_other ? ' hidden' : ''; ?>>
 							<label class="icademie-contact__label" for="icademie-contact-reservation"><?php echo esc_html( $form['reservation_labels'][ $is_other || ! isset( $form['reservation_labels'][ $profile ] ) ? 'locataire' : $profile ] ); ?></label>
-							<input class="icademie-contact__input" type="text" id="icademie-contact-reservation" name="icademie_contact[reservation]" value="<?php echo esc_attr( $values['reservation'] ); ?>" autocomplete="off" maxlength="<?php echo esc_attr( Icademie_Page_Contact_Form::RESERVATION_MAX ); ?>"<?php echo $is_other ? ' disabled' : ''; ?><?php echo $field_aria( 'reservation' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attributs échappés. ?>>
+							<input class="icademie-contact__input" type="text" id="icademie-contact-reservation" name="icademie_contact[reservation]" value="<?php echo esc_attr( $values['reservation'] ); ?>" autocomplete="off" maxlength="<?php echo esc_attr( Sailingloc_Page_Contact_Form::RESERVATION_MAX ); ?>"<?php echo $is_other ? ' disabled' : ''; ?><?php echo $field_aria( 'reservation' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attributs échappés. ?>>
 							<?php $field_error( 'reservation' ); ?>
 						</div>
 					</div>
 
 					<div class="icademie-contact__field" data-field="message">
-						<?php $message_max = number_format_i18n( Icademie_Page_Contact_Form::MESSAGE_MAX ); ?>
+						<?php $message_max = number_format_i18n( Sailingloc_Page_Contact_Form::MESSAGE_MAX ); ?>
 						<label class="icademie-contact__label" for="icademie-contact-message">
 							<?php esc_html_e( 'Message', 'sailingloc-page-contact' ); ?>
 							<?php /* Opquast 74 : la limite dans l'étiquette du champ. translators: %s: nombre maximal de caractères (« 5 000 »). */ ?>
 							<span class="icademie-contact__label-hint"><?php echo esc_html( sprintf( __( '(%s caractères maximum)', 'sailingloc-page-contact' ), $message_max ) ); ?></span>
 							<?php echo $required; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Balise fixe. ?>
 						</label>
-						<textarea class="icademie-contact__input icademie-contact__textarea" id="icademie-contact-message" name="icademie_contact[message]" rows="6" maxlength="<?php echo esc_attr( Icademie_Page_Contact_Form::MESSAGE_MAX ); ?>" placeholder="<?php esc_attr_e( 'Décrivez votre demande', 'sailingloc-page-contact' ); ?>" required<?php echo $field_aria( 'message' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attributs échappés. ?>><?php echo esc_textarea( $values['message'] ); ?></textarea>
+						<textarea class="icademie-contact__input icademie-contact__textarea" id="icademie-contact-message" name="icademie_contact[message]" rows="6" maxlength="<?php echo esc_attr( Sailingloc_Page_Contact_Form::MESSAGE_MAX ); ?>" placeholder="<?php esc_attr_e( 'Décrivez votre demande', 'sailingloc-page-contact' ); ?>" required<?php echo $field_aria( 'message' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attributs échappés. ?>><?php echo esc_textarea( $values['message'] ); ?></textarea>
 						<?php /* Compteur affiché par le script ; les lecteurs d'écran entendent le nombre de caractères restants près de la limite. */ ?>
 						<p class="icademie-contact__hint icademie-contact__counter" data-counter hidden>
 							<?php /* translators: 1: nombre de caractères saisis, 2: nombre maximal (« 5 000 »). */ ?>
@@ -300,9 +300,9 @@ $required = '<span class="icademie-contact__required" aria-hidden="true">*</span
 
 					<div class="icademie-contact__field" data-field="fichier">
 						<div class="icademie-contact__file">
-							<input class="icademie-contact__file-input" type="file" id="icademie-contact-fichier" name="<?php echo esc_attr( Icademie_Page_Contact_Form::FILE_FIELD ); ?>" accept="<?php echo esc_attr( $form['accept'] ); ?>"<?php echo $field_aria( 'fichier', 'icademie-contact-fichier-aide' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attributs échappés. ?>>
+							<input class="icademie-contact__file-input" type="file" id="icademie-contact-fichier" name="<?php echo esc_attr( Sailingloc_Page_Contact_Form::FILE_FIELD ); ?>" accept="<?php echo esc_attr( $form['accept'] ); ?>"<?php echo $field_aria( 'fichier', 'icademie-contact-fichier-aide' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attributs échappés. ?>>
 							<label class="icademie-contact__button icademie-contact__button--secondary icademie-contact__file-button" for="icademie-contact-fichier">
-								<?php echo Icademie_Page_Contact::icon( 'paperclip', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?>
+								<?php echo Sailingloc_Page_Contact::icon( 'paperclip', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?>
 								<span data-file-label><?php esc_html_e( 'Ajouter une pièce jointe', 'sailingloc-page-contact' ); ?></span>
 							</label>
 							<span class="icademie-contact__hint" id="icademie-contact-fichier-aide">
@@ -314,7 +314,7 @@ $required = '<span class="icademie-contact__required" aria-hidden="true">*</span
 							<span class="icademie-contact__file-chosen" data-file-chosen hidden>
 								<span data-file-name></span>
 								<button type="button" class="icademie-contact__file-remove" data-file-remove>
-									<?php echo Icademie_Page_Contact::icon( 'close', 14 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?>
+									<?php echo Sailingloc_Page_Contact::icon( 'close', 14 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?>
 									<span class="icademie-contact__sr"><?php esc_html_e( 'Retirer la pièce jointe', 'sailingloc-page-contact' ); ?></span>
 								</button>
 							</span>
@@ -350,7 +350,7 @@ $required = '<span class="icademie-contact__required" aria-hidden="true">*</span
 						<p class="icademie-contact__hint"><?php esc_html_e( '* Champs obligatoires', 'sailingloc-page-contact' ); ?></p>
 					</div>
 
-					<input type="hidden" name="<?php echo esc_attr( Icademie_Page_Contact_Form::NONCE_FIELD ); ?>" value="<?php echo esc_attr( $form['nonce'] ); ?>">
+					<input type="hidden" name="<?php echo esc_attr( Sailingloc_Page_Contact_Form::NONCE_FIELD ); ?>" value="<?php echo esc_attr( $form['nonce'] ); ?>">
 					<input type="hidden" name="icademie_contact[jeton]" value="<?php echo esc_attr( $form['token'] ); ?>">
 
 					<?php // Champ piège : invisible pour les visiteurs, rempli par les robots. ?>
@@ -378,7 +378,7 @@ $required = '<span class="icademie-contact__required" aria-hidden="true">*</span
 							<ul class="icademie-contact__channels">
 								<?php if ( '' !== $contact['phone'] ) : ?>
 									<li class="icademie-contact__channel">
-										<span class="icademie-contact__channel-icon"><?php echo Icademie_Page_Contact::icon( 'phone', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?></span>
+										<span class="icademie-contact__channel-icon"><?php echo Sailingloc_Page_Contact::icon( 'phone', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?></span>
 										<span class="icademie-contact__channel-text">
 											<a class="icademie-contact__channel-title" href="<?php echo esc_url( $contact['phone_href'], array( 'tel' ) ); ?>"><span class="icademie-contact__sr"><?php esc_html_e( 'Téléphone du service client :', 'sailingloc-page-contact' ); ?> </span><?php echo esc_html( $contact['phone'] ); ?></a>
 											<?php if ( '' !== $contact['hours'] ) : ?>
@@ -389,7 +389,7 @@ $required = '<span class="icademie-contact__required" aria-hidden="true">*</span
 								<?php endif; ?>
 								<?php if ( '' !== $contact['email'] ) : ?>
 									<li class="icademie-contact__channel">
-										<span class="icademie-contact__channel-icon"><?php echo Icademie_Page_Contact::icon( 'mail', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?></span>
+										<span class="icademie-contact__channel-icon"><?php echo Sailingloc_Page_Contact::icon( 'mail', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?></span>
 										<span class="icademie-contact__channel-text">
 											<a class="icademie-contact__channel-title" href="<?php echo esc_url( 'mailto:' . antispambot( $contact['email'] ), array( 'mailto' ) ); ?>"><span class="icademie-contact__sr"><?php esc_html_e( 'E-mail :', 'sailingloc-page-contact' ); ?> </span><?php echo esc_html( antispambot( $contact['email'] ) ); ?></a>
 											<?php if ( '' !== $contact['delay'] ) : ?>
@@ -403,14 +403,14 @@ $required = '<span class="icademie-contact__required" aria-hidden="true">*</span
 
 						<?php if ( '' !== $contact['chat'] ) : ?>
 							<a class="icademie-contact__button icademie-contact__chat" href="<?php echo esc_url( $contact['chat'] ); ?>">
-								<?php echo Icademie_Page_Contact::icon( 'chat', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?>
+								<?php echo Sailingloc_Page_Contact::icon( 'chat', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?>
 								<?php esc_html_e( 'Ouvrir le chat en direct', 'sailingloc-page-contact' ); ?>
 							</a>
 						<?php endif; ?>
 
 						<?php if ( '' !== $contact['address'] ) : ?>
 							<div class="icademie-contact__channel">
-								<span class="icademie-contact__channel-icon"><?php echo Icademie_Page_Contact::icon( 'pin', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?></span>
+								<span class="icademie-contact__channel-icon"><?php echo Sailingloc_Page_Contact::icon( 'pin', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?></span>
 								<span class="icademie-contact__channel-text">
 									<span class="icademie-contact__channel-title">
 										<?php
@@ -465,7 +465,7 @@ $required = '<span class="icademie-contact__required" aria-hidden="true">*</span
 						?>
 						<div class="icademie-contact__map"<?php echo $map_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Valeurs échappées ci-dessus. ?>>
 							<div class="icademie-contact__map-placeholder">
-								<span class="icademie-contact__map-pin"><?php echo Icademie_Page_Contact::icon( 'pin', 30 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?></span>
+								<span class="icademie-contact__map-pin"><?php echo Sailingloc_Page_Contact::icon( 'pin', 30 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?></span>
 								<span class="icademie-contact__chip"><?php esc_html_e( 'Carte interactive', 'sailingloc-page-contact' ); ?></span>
 								<?php if ( '' !== $contact['map']['embed'] ) : ?>
 									<button type="button" class="icademie-contact__button icademie-contact__button--secondary icademie-contact__map-button" data-map-load hidden><?php esc_html_e( 'Afficher la carte', 'sailingloc-page-contact' ); ?></button>
@@ -475,7 +475,7 @@ $required = '<span class="icademie-contact__required" aria-hidden="true">*</span
 						</div>
 						<a class="icademie-contact__map-link" href="<?php echo esc_url( $contact['map']['link'] ); ?>">
 							<?php esc_html_e( 'Voir le plan sur OpenStreetMap', 'sailingloc-page-contact' ); ?>
-							<?php echo Icademie_Page_Contact::icon( 'external', 14 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?>
+							<?php echo Sailingloc_Page_Contact::icon( 'external', 14 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?>
 						</a>
 					</section>
 				<?php endif; ?>
@@ -485,7 +485,7 @@ $required = '<span class="icademie-contact__required" aria-hidden="true">*</span
 
 	<?php /* Zone 8 : assistance pendant la location, toujours visible en bas de l'écran. */ ?>
 	<section class="icademie-contact__assistance" aria-labelledby="icademie-contact-assistance-titre">
-		<span class="icademie-contact__assistance-icon"><?php echo Icademie_Page_Contact::icon( 'lifebuoy', 32 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?></span>
+		<span class="icademie-contact__assistance-icon"><?php echo Sailingloc_Page_Contact::icon( 'lifebuoy', 32 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?></span>
 		<div class="icademie-contact__assistance-text">
 			<h2 class="icademie-contact__assistance-title" id="icademie-contact-assistance-titre"><?php esc_html_e( 'Assistance pendant la location', 'sailingloc-page-contact' ); ?></h2>
 			<p>
@@ -502,7 +502,7 @@ $required = '<span class="icademie-contact__required" aria-hidden="true">*</span
 		</div>
 		<?php if ( '' !== $contact['assistance'] ) : ?>
 			<a class="icademie-contact__button icademie-contact__button--alert" href="<?php echo esc_url( $contact['assistance_href'], array( 'tel' ) ); ?>">
-				<?php echo Icademie_Page_Contact::icon( 'phone', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?>
+				<?php echo Sailingloc_Page_Contact::icon( 'phone', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG interne. ?>
 				<?php esc_html_e( 'Appeler l\'assistance', 'sailingloc-page-contact' ); ?>
 			</a>
 		<?php endif; ?>

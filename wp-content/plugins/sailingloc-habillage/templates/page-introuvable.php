@@ -2,7 +2,7 @@
 /**
  * Page introuvable (404) ou accès refusé (403) : message, recherche et liens utiles.
  *
- * @package Icademie_Habillage
+ * @package Sailingloc_Habillage
  *
  * @var array $data « code » (404 ou 403), « shop », « home », « contact ».
  */

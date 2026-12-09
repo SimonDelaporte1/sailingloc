@@ -7,13 +7,13 @@
  * Requires PHP:      7.4
  * Text Domain:       sailingloc-page-contact
  *
- * @package Icademie_Page_Contact
+ * @package Sailingloc_Page_Contact
  */
 
 defined( 'ABSPATH' ) || exit;
 
-require_once __DIR__ . '/includes/class-icademie-page-contact-settings.php';
-require_once __DIR__ . '/includes/class-icademie-page-contact-form.php';
+require_once __DIR__ . '/includes/class-sailingloc-page-contact-settings.php';
+require_once __DIR__ . '/includes/class-sailingloc-page-contact-form.php';
 
 /**
  * Page Contact : bloc, modèle de page et affichage.
@@ -27,7 +27,7 @@ require_once __DIR__ . '/includes/class-icademie-page-contact-form.php';
  * largeur et sans titre de page, puisque le bloc affiche son propre titre. Un autre modèle choisi
  * pour la page dans l'éditeur reste prioritaire.
  */
-final class Icademie_Page_Contact {
+final class Sailingloc_Page_Contact {
 
 	const VERSION = '1.1.0';
 
@@ -54,19 +54,19 @@ final class Icademie_Page_Contact {
 		add_action( 'admin_init', array( __CLASS__, 'add_privacy_policy_content' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'activation_notice' ) );
 
-		Icademie_Page_Contact_Settings::init();
-		Icademie_Page_Contact_Form::init();
+		Sailingloc_Page_Contact_Settings::init();
+		Sailingloc_Page_Contact_Form::init();
 	}
 
 	/**
 	 * Enregistre les styles, le script, le bloc et le modèle de page.
 	 */
 	public static function register() {
-		$shared = defined( 'Icademie_Page_Accueil::FONTS_HANDLE' );
+		$shared = defined( 'Sailingloc_Page_Accueil::FONTS_HANDLE' );
 
 		// Polices de la charte : feuille commune de l'extension de la page d'accueil (déclarées une
 		// seule fois avec l'en-tête du site), sinon les fichiers de cette extension.
-		wp_register_style( self::HANDLE, plugins_url( 'assets/page-contact.css', __FILE__ ), $shared ? array( Icademie_Page_Accueil::FONTS_HANDLE ) : array(), self::VERSION );
+		wp_register_style( self::HANDLE, plugins_url( 'assets/page-contact.css', __FILE__ ), $shared ? array( Sailingloc_Page_Accueil::FONTS_HANDLE ) : array(), self::VERSION );
 
 		if ( ! $shared ) {
 			wp_add_inline_style( self::HANDLE, self::font_face_css() );
@@ -182,8 +182,8 @@ final class Icademie_Page_Contact {
 			return;
 		}
 
-		if ( method_exists( 'Icademie_Page_Accueil', 'print_font_preloads' ) ) {
-			Icademie_Page_Accueil::print_font_preloads();
+		if ( method_exists( 'Sailingloc_Page_Accueil', 'print_font_preloads' ) ) {
+			Sailingloc_Page_Accueil::print_font_preloads();
 			return;
 		}
 
@@ -229,7 +229,7 @@ final class Icademie_Page_Contact {
 			'visual'     => get_the_post_thumbnail( $post, 'medium_large', array( 'sizes' => '240px' ) ),
 			'help_url'   => self::help_url( $post ),
 			'topics'     => self::topic_links(),
-			'form'       => Icademie_Page_Contact_Form::view_data( $post ),
+			'form'       => Sailingloc_Page_Contact_Form::view_data( $post ),
 			'contact'    => self::contact_details(),
 			'missing'    => current_user_can( 'manage_options' ) ? self::missing_settings() : array(),
 		);
@@ -281,7 +281,7 @@ final class Icademie_Page_Contact {
 	 * @return string Adresse réglée, sinon celle de la page parente, sinon vide (bouton masqué).
 	 */
 	private static function help_url( $post ) {
-		$url = Icademie_Page_Contact_Settings::get( 'aide_url' );
+		$url = Sailingloc_Page_Contact_Settings::get( 'aide_url' );
 
 		if ( '' === $url && $post->post_parent ) {
 			$url = (string) get_permalink( $post->post_parent );
@@ -334,7 +334,7 @@ final class Icademie_Page_Contact {
 		$links = array();
 
 		foreach ( self::topics() as $key => $topic ) {
-			$url = Icademie_Page_Contact_Settings::get( 'theme_' . $key );
+			$url = Sailingloc_Page_Contact_Settings::get( 'theme_' . $key );
 
 			if ( '' === $url ) {
 				$url = add_query_arg( 's', rawurlencode( $topic['search'] ), home_url( '/' ) );
@@ -370,11 +370,11 @@ final class Icademie_Page_Contact {
 	 * @return array
 	 */
 	private static function contact_details() {
-		$phone      = Icademie_Page_Contact_Settings::get( 'telephone' );
-		$assistance = Icademie_Page_Contact_Settings::get( 'assistance' );
-		$address    = Icademie_Page_Contact_Settings::get( 'adresse' );
-		$latitude   = Icademie_Page_Contact_Settings::get( 'latitude' );
-		$longitude  = Icademie_Page_Contact_Settings::get( 'longitude' );
+		$phone      = Sailingloc_Page_Contact_Settings::get( 'telephone' );
+		$assistance = Sailingloc_Page_Contact_Settings::get( 'assistance' );
+		$address    = Sailingloc_Page_Contact_Settings::get( 'adresse' );
+		$latitude   = Sailingloc_Page_Contact_Settings::get( 'latitude' );
+		$longitude  = Sailingloc_Page_Contact_Settings::get( 'longitude' );
 
 		$map = null;
 
@@ -390,7 +390,7 @@ final class Icademie_Page_Contact {
 		$social = array();
 
 		foreach ( self::social_networks() as $service => $label ) {
-			$url = Icademie_Page_Contact_Settings::get( $service );
+			$url = Sailingloc_Page_Contact_Settings::get( $service );
 
 			if ( '' !== $url ) {
 				$social[] = array(
@@ -404,10 +404,10 @@ final class Icademie_Page_Contact {
 		return array(
 			'phone'           => $phone,
 			'phone_href'      => self::tel_href( $phone ),
-			'hours'           => Icademie_Page_Contact_Settings::get( 'horaires' ),
-			'email'           => Icademie_Page_Contact_Settings::get( 'email' ),
-			'delay'           => Icademie_Page_Contact_Settings::get( 'delai' ),
-			'chat'            => Icademie_Page_Contact_Settings::get( 'chat' ),
+			'hours'           => Sailingloc_Page_Contact_Settings::get( 'horaires' ),
+			'email'           => Sailingloc_Page_Contact_Settings::get( 'email' ),
+			'delay'           => Sailingloc_Page_Contact_Settings::get( 'delai' ),
+			'chat'            => Sailingloc_Page_Contact_Settings::get( 'chat' ),
 			'address'         => $address,
 			'map'             => $map,
 			'social'          => $social,
@@ -467,7 +467,7 @@ final class Icademie_Page_Contact {
 		$missing = array();
 
 		foreach ( $labels as $key => $label ) {
-			if ( '' === Icademie_Page_Contact_Settings::get( $key ) ) {
+			if ( '' === Sailingloc_Page_Contact_Settings::get( $key ) ) {
 				$missing[] = $label;
 			}
 		}
@@ -554,7 +554,7 @@ final class Icademie_Page_Contact {
 		delete_transient( self::NOTICE_TRANSIENT );
 
 		$edit_link     = get_edit_post_link( $notice['page'] );
-		$settings_link = admin_url( 'options-general.php?page=' . Icademie_Page_Contact_Settings::PAGE );
+		$settings_link = admin_url( 'options-general.php?page=' . Sailingloc_Page_Contact_Settings::PAGE );
 
 		if ( 'created' === $notice['state'] ) {
 			$message = __( 'La page « Contact » a été créée en brouillon avec le bloc « Page contact ». Renseignez les coordonnées dans Réglages › Page contact, puis publiez la page.', 'sailingloc-page-contact' );
@@ -649,6 +649,6 @@ final class Icademie_Page_Contact {
 	}
 }
 
-Icademie_Page_Contact::init();
+Sailingloc_Page_Contact::init();
 
-register_activation_hook( __FILE__, array( 'Icademie_Page_Contact', 'activate' ) );
+register_activation_hook( __FILE__, array( 'Sailingloc_Page_Contact', 'activate' ) );

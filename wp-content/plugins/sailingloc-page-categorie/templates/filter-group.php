@@ -2,9 +2,9 @@
 /**
  * Un groupe de filtres (zone 5).
  *
- * @package Icademie_Page_Categorie
+ * @package Sailingloc_Page_Categorie
  *
- * @var array $group Groupe préparé par Icademie_Page_Categorie_View::filter_group().
+ * @var array $group Groupe préparé par Sailingloc_Page_Categorie_View::filter_group().
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 $group_id  = $group['id'];
 $name      = $group['key'];
 $classes   = 'icademie-categorie__group icademie-categorie__group--' . $group['control'] . ( '' !== $group['tone'] ? ' icademie-categorie__group--' . $group['tone'] : '' );
-$pictogram = '' !== $group['icon'] ? Icademie_Page_Categorie::icon( $group['icon'], 16 ) : '';
+$pictogram = '' !== $group['icon'] ? Sailingloc_Page_Categorie::icon( $group['icon'], 16 ) : '';
 ?>
 <fieldset class="<?php echo esc_attr( $classes ); ?>"<?php echo 'price' === $group['control'] ? ' data-price' : ''; ?><?php echo 'range' === $group['control'] ? ' data-range data-steps="' . esc_attr( (string) wp_json_encode( $group['steps'] ) ) . '"' : ''; ?><?php echo 'stepper' === $group['control'] ? ' data-stepper' : ''; ?>>
 	<legend class="icademie-categorie__legend<?php echo '' !== $pictogram ? ' has-icon' : ''; ?>"><?php echo $pictogram; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG fixe. ?><?php echo esc_html( $group['label'] ); ?></legend>
