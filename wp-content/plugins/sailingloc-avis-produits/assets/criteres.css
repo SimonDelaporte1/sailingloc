@@ -1,0 +1,336 @@
+/* SailingLoc – Avis sur les produits : notes détaillées (formulaire, avis, moyennes).
+ *
+ * Couleurs du texte reprises du thème ; accent bleu des pages de l'extension Page catégorie.
+ */
+
+.sailingloc-avis-sr {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Formulaire : une ligne par critère, choix de 0 à 5. */
+.sailingloc-avis-criteres {
+	margin: 1.25em 0;
+}
+
+.sailingloc-avis-criteres__titre {
+	margin: 0 0 0.2em;
+	font-weight: 700;
+}
+
+.sailingloc-avis-criteres__aide {
+	margin: 0 0 0.5em;
+	font-size: 0.875em;
+	opacity: 0.85;
+}
+
+.sailingloc-avis-critere {
+	min-width: 0;
+	margin: 0;
+	padding: 0.65em 0;
+	border: 0;
+	border-top: 1px solid rgba(15, 34, 51, 0.12);
+}
+
+.sailingloc-avis-critere__nom {
+	float: left;
+	width: 100%;
+	margin: 0 0 0.45em;
+	padding: 0;
+	font-weight: 500;
+}
+
+.sailingloc-avis-critere__choix {
+	clear: left;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.sailingloc-avis-critere__note {
+	position: relative;
+	display: block;
+	margin: 0;
+}
+
+.sailingloc-avis-critere__note input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.sailingloc-avis-critere__note span[aria-hidden] {
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border: 1.5px solid #76818c;
+	border-radius: 8px;
+	background: #fff;
+	color: #0f2233;
+	font-weight: 700;
+	line-height: 1;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.sailingloc-avis-critere__note:hover span[aria-hidden] {
+	border-color: #1d5a80;
+}
+
+.sailingloc-avis-critere__note input:checked + span[aria-hidden] {
+	border-color: #1d5a80;
+	background: #1d5a80;
+	color: #fff;
+}
+
+.sailingloc-avis-critere__note input:focus-visible + span[aria-hidden] {
+	outline: 2px solid #1d5a80;
+	outline-offset: 2px;
+}
+
+.sailingloc-avis-critere.is-invalid .sailingloc-avis-critere__note span[aria-hidden] {
+	border-color: #b83a24;
+	background: #fbebe6;
+}
+
+.sailingloc-avis-critere__erreur {
+	display: block;
+	clear: both;
+	margin-top: 0.4em;
+	color: #b83a24;
+	font-size: 0.875em;
+	font-weight: 700;
+}
+
+/* Erreur (charte) : jamais la couleur seule, icône et texte. Icône décorative, non lue. */
+.sailingloc-avis-critere__erreur::before {
+	content: "⚠ ";
+	content: "⚠ " / "";
+}
+
+.sailingloc-avis-critere__erreur[hidden] {
+	display: none;
+}
+
+/* Écran assez large : critère à gauche, notes à droite. */
+@media (min-width: 640px) {
+	.sailingloc-avis-critere__nom {
+		width: 40%;
+		margin: 0;
+		line-height: 44px;
+	}
+
+	.sailingloc-avis-critere__choix {
+		clear: none;
+	}
+}
+
+/* Notes d'un avis, sous son texte. */
+.sailingloc-avis-notes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.3em 1.25em;
+	margin: 0.6em 0 0;
+	padding: 0;
+	font-size: 0.875em;
+}
+
+.sailingloc-avis-notes__item {
+	display: flex;
+	gap: 0.35em;
+}
+
+.sailingloc-avis-notes dt {
+	margin: 0;
+	opacity: 0.85;
+}
+
+.sailingloc-avis-notes dd {
+	margin: 0;
+	font-weight: 700;
+}
+
+/* Moyennes, sous le titre de la section des avis. */
+.sailingloc-avis-moyennes {
+	margin: 0.75em 0 1.5em;
+}
+
+.sailingloc-avis-moyennes__titre {
+	margin: 0 0 0.5em;
+	font-weight: 700;
+}
+
+.sailingloc-avis-moyennes__liste {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 0.6em 2.5em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sailingloc-avis-moyennes__item {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 90px 2.2em;
+	align-items: center;
+	gap: 0.75em;
+	margin: 0;
+	font-size: 0.9375em;
+}
+
+.sailingloc-avis-moyennes__barre {
+	display: block;
+	height: 6px;
+	overflow: hidden;
+	border-radius: 3px;
+	background: rgba(15, 34, 51, 0.14);
+}
+
+.sailingloc-avis-moyennes__barre > span {
+	display: block;
+	height: 100%;
+	border-radius: 3px;
+	background: currentColor;
+}
+
+.sailingloc-avis-moyennes__valeur {
+	font-weight: 700;
+	text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sailingloc-avis-critere__note span[aria-hidden] {
+		transition: none;
+	}
+}
+
+/* Aperçu de l'avis avant publication (Opquast 10). */
+.sailingloc-avis-apercu {
+	margin: 1.25em 0;
+	padding: 1em 1.25em;
+	border: 1.5px solid #1d5a80;
+	border-radius: 12px;
+	background: #fff;
+}
+
+.sailingloc-avis-apercu__titre {
+	margin: 0 0 0.35em;
+	font-size: 1.125em;
+	font-weight: 700;
+}
+
+.sailingloc-avis-apercu__titre:focus {
+	outline: none;
+}
+
+.sailingloc-avis-apercu__titre:focus-visible {
+	outline: 2px solid #1d5a80;
+	outline-offset: 2px;
+}
+
+.sailingloc-avis-apercu__intro {
+	margin: 0 0 0.75em;
+	font-size: 0.9375em;
+	opacity: 0.85;
+}
+
+.sailingloc-avis-apercu__liste {
+	margin: 0 0 0.75em;
+}
+
+.sailingloc-avis-apercu__ligne {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 0.5em;
+	padding: 0.3em 0;
+	border-top: 1px solid rgba(15, 34, 51, 0.12);
+}
+
+.sailingloc-avis-apercu__ligne dt {
+	font-weight: 700;
+}
+
+.sailingloc-avis-apercu__ligne dt::after {
+	content: " :";
+}
+
+.sailingloc-avis-apercu__ligne dd {
+	margin: 0;
+}
+
+.sailingloc-avis-apercu__texte-titre {
+	margin: 0 0 0.25em;
+	font-weight: 700;
+}
+
+.sailingloc-avis-apercu__texte {
+	margin: 0 0 1em;
+	padding: 0.75em 1em;
+	border: 0;
+	border-left: 4px solid #1d5a80;
+	border-radius: 0 8px 8px 0;
+	background: #f7f5f0;
+	font-style: normal;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.sailingloc-avis-apercu__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 0;
+}
+
+.sailingloc-avis-apercu__actions button {
+	min-height: 44px;
+	padding: 0 18px;
+	border-radius: 8px;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.sailingloc-avis-apercu .sailingloc-avis-apercu__modifier {
+	border: 1.5px solid #1d5a80;
+	background: #fff;
+	color: #1d5a80;
+}
+
+.sailingloc-avis-apercu .sailingloc-avis-apercu__publier {
+	border: 1.5px solid #1d5a80;
+	background: #1d5a80;
+	color: #fff;
+}
+
+.sailingloc-avis-apercu .sailingloc-avis-apercu__modifier:hover {
+	background: #e4eef3;
+}
+
+.sailingloc-avis-apercu .sailingloc-avis-apercu__publier:hover {
+	border-color: #164766;
+	background: #164766;
+}
+
+.sailingloc-avis-apercu__actions button:focus-visible {
+	outline: 2px solid #1d5a80;
+	outline-offset: 2px;
+}
+
+.sailingloc-avis-apercu__publier:disabled {
+	opacity: 0.6;
+	cursor: wait;
+}

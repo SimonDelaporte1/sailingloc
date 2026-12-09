@@ -1,0 +1,2184 @@
+/* SailingLoc – Page catégorie
+ *
+ * Mise en page d'après les zonings « Catégorie » : ordinateur (1440 px), tablette (768 px) et
+ * smartphone (390 px). Habillage d'après la charte graphique et les maquettes SailingLoc, comme la
+ * page d'accueil : fond craie, encre marine, bleu Manche pour l'action, vert varech pour
+ * l'écologie ; titres en Fraunces, texte en Atkinson Hyperlegible.
+ *
+ * La mise en page suit la largeur du bloc (requêtes de conteneur) : « ordinateur » à partir de
+ * 1024 px, « tablette » de 600 à 1023 px, « smartphone » en dessous. La classe « has-js » (posée par
+ * le script) active les panneaux de la recherche et des filtres ; sans script, les formulaires
+ * restent affichés dans la page.
+ */
+
+.sailingloc-categorie {
+	/* Couleurs de la charte (nom du jeton en commentaire). */
+	--ic-primary: #1d5a80; /* manche : action */
+	--ic-primary-dark: #164766; /* manche-strong : survol */
+	--ic-primary-light: #e4eef3; /* ecume */
+	--ic-primary-hover: #d3e3eb;
+	--ic-primary-border: #b7cddb;
+	--ic-text: #0f2233; /* encre */
+	--ic-text-2: #0f2233;
+	--ic-muted: #4a5866; /* encre-muted */
+	--ic-placeholder: #4a5866;
+	--ic-field-border: #76818c; /* controle : 3,6:1 sur craie */
+	--ic-border: #ddd8ce; /* trait */
+	--ic-divider: #ddd8ce;
+	--ic-surface: #fff; /* blanc */
+	--ic-page: #f7f5f0; /* craie */
+	--ic-panel: #f7f5f0;
+	--ic-box: #ece8e0;
+	--ic-track: #ddd8ce;
+	--ic-star: #8a5a00; /* ambre */
+	--ic-eco: #2e6b4f; /* varech */
+	--ic-eco-light: #e3efe7; /* varech-soft */
+	--ic-shadow-card: 0 1px 2px rgba(15, 34, 51, 0.08), 0 4px 12px rgba(15, 34, 51, 0.06);
+	--ic-shadow-card-hover: 0 2px 4px rgba(15, 34, 51, 0.1), 0 8px 20px rgba(15, 34, 51, 0.1);
+	--ic-font: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+	--ic-font-heading: Fraunces, Georgia, "Times New Roman", serif;
+	--ic-gutter: 24px;
+
+	container: sailingloc-categorie / inline-size;
+	background: var(--ic-page);
+	color: var(--ic-text);
+	font-family: var(--ic-font);
+	font-size: 15px;
+	font-weight: 400;
+	line-height: 1.45;
+	-webkit-font-smoothing: antialiased;
+}
+
+.sailingloc-categorie,
+.sailingloc-categorie *,
+.sailingloc-categorie *::before,
+.sailingloc-categorie *::after {
+	box-sizing: border-box;
+}
+
+/* Remise à zéro des styles du thème sur les éléments utilisés. */
+.sailingloc-categorie :where(h1, h2, h3, p, ul, ol, li, fieldset, legend, details, summary, figure, dialog) {
+	margin: 0;
+	padding: 0;
+}
+
+.sailingloc-categorie :where(ul, ol) {
+	list-style: none;
+}
+
+.sailingloc-categorie :where(a) {
+	color: var(--ic-primary);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.sailingloc-categorie :where(a):hover {
+	color: var(--ic-primary-dark);
+}
+
+/* Liens déjà visités du contenu éditorial et des questions fréquentes (Opquast 141). */
+.sailingloc-categorie :where(.sailingloc-categorie__editorial) a:visited {
+	color: #5b3f8c;
+}
+
+.sailingloc-categorie :where(a, button, input, select, summary, [tabindex]):focus-visible {
+	outline: 2px solid var(--ic-primary);
+	outline-offset: 2px;
+}
+
+.sailingloc-categorie [hidden] {
+	display: none !important;
+}
+
+.sailingloc-categorie__icon {
+	flex: none;
+	display: block;
+}
+
+/* Masqué à l'écran, lu par les lecteurs d'écran. */
+.sailingloc-categorie__sr {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Défilement bloqué derrière un panneau ouvert. */
+html.sailingloc-categorie-panneau {
+	overflow: hidden;
+}
+
+.sailingloc-categorie__inner {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	max-width: calc(1200px + 2 * var(--ic-gutter));
+	margin-inline: auto;
+	padding: 24px var(--ic-gutter) 64px;
+}
+
+/* Rappel aux gestionnaires : contenu à compléter. */
+.sailingloc-categorie__setup {
+	padding: 10px 14px;
+	border: 1px dashed #8a5a00;
+	border-radius: 8px;
+	background: #fdf1d8;
+	color: #8a5a00;
+	font-size: 14px;
+}
+
+.sailingloc-categorie__setup ul {
+	margin-top: 4px;
+	padding-left: 18px;
+	list-style: disc;
+}
+
+.sailingloc-categorie .sailingloc-categorie__setup a {
+	color: inherit;
+	font-weight: 700;
+}
+
+/* Boutons. */
+.sailingloc-categorie .sailingloc-categorie__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 44px;
+	margin: 0;
+	padding: 0 20px;
+	border: 1.5px solid var(--ic-primary);
+	border-radius: 8px;
+	background: var(--ic-primary);
+	color: #fff;
+	font-family: var(--ic-font);
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.2;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.sailingloc-categorie .sailingloc-categorie__button:hover {
+	border-color: var(--ic-primary-dark);
+	background: var(--ic-primary-dark);
+	color: #fff;
+}
+
+.sailingloc-categorie .sailingloc-categorie__button--secondary {
+	padding: 0 18px;
+	background: var(--ic-surface);
+	color: var(--ic-primary);
+}
+
+.sailingloc-categorie .sailingloc-categorie__button--secondary:hover {
+	border-color: var(--ic-primary);
+	background: var(--ic-primary-light);
+	color: var(--ic-primary-dark);
+}
+
+/* Champs. */
+.sailingloc-categorie .sailingloc-categorie__label {
+	color: var(--ic-text);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 1px;
+	line-height: 16px;
+	text-transform: uppercase;
+}
+
+.sailingloc-categorie .sailingloc-categorie__control {
+	display: block;
+	width: 100%;
+	height: 44px;
+	min-height: 44px;
+	margin: 0;
+	padding: 0 14px;
+	border: 1.5px solid var(--ic-field-border);
+	border-radius: 8px;
+	background-color: var(--ic-surface);
+	box-shadow: none;
+	color: var(--ic-text);
+	font-family: var(--ic-font);
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 1.2;
+}
+
+.sailingloc-categorie .sailingloc-categorie__control::placeholder {
+	color: var(--ic-placeholder);
+	opacity: 1;
+}
+
+.sailingloc-categorie .sailingloc-categorie__control:focus-visible {
+	border-color: var(--ic-primary);
+	outline: 2px solid var(--ic-primary);
+	outline-offset: 2px;
+}
+
+.sailingloc-categorie select.sailingloc-categorie__control {
+	padding-right: 36px;
+	appearance: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f2233' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+	background-position: right 12px center;
+	background-repeat: no-repeat;
+	background-size: 16px;
+	text-overflow: ellipsis;
+	cursor: pointer;
+}
+
+/* Safari (iOS) : date alignée à gauche, comme les autres champs. */
+.sailingloc-categorie input[type="date"].sailingloc-categorie__control::-webkit-date-and-time-value {
+	text-align: left;
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Zone 2 : fil d'Ariane.
+ * --------------------------------------------------------------------------------------------- */
+
+.sailingloc-categorie__crumbs {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	color: var(--ic-muted);
+	font-size: 14px;
+	line-height: 20px;
+}
+
+.sailingloc-categorie__crumb + .sailingloc-categorie__crumb::before {
+	/* Séparateur décoratif : texte de remplacement vide, non lu par les lecteurs d'écran (Opquast 189). */
+	content: "›";
+	content: "›" / "";
+	margin: 0 8px;
+	color: var(--ic-muted);
+}
+
+.sailingloc-categorie .sailingloc-categorie__crumb a:hover {
+	color: var(--ic-primary-dark);
+}
+
+.sailingloc-categorie__crumb [aria-current] {
+	color: var(--ic-text);
+	font-weight: 700;
+}
+
+.sailingloc-categorie .sailingloc-categorie__back {
+	display: none;
+	align-items: center;
+	gap: 4px;
+	min-height: 44px;
+	font-size: 15px;
+	font-weight: 700;
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Zone 3 : en-tête de la catégorie.
+ * --------------------------------------------------------------------------------------------- */
+
+.sailingloc-categorie__head {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 24px;
+}
+
+.sailingloc-categorie__head.has-image {
+	grid-template-columns: minmax(0, 1fr) 240px;
+}
+
+.sailingloc-categorie__head-text {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	align-content: center;
+	gap: 10px 14px;
+}
+
+/* Hauteur du visuel seulement quand il y en a un (boutique, recherche : pas de blanc). */
+.sailingloc-categorie__head.has-image .sailingloc-categorie__head-text {
+	min-height: 150px;
+}
+
+.sailingloc-categorie .sailingloc-categorie__title {
+	color: var(--ic-text);
+	font-family: var(--ic-font-heading);
+	font-size: 40px;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 48px;
+	text-transform: none;
+}
+
+/* Badge « écume » : nombre de bateaux. */
+.sailingloc-categorie__count {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	height: 28px;
+	padding: 0 12px;
+	border-radius: 999px;
+	background: var(--ic-primary-light);
+	color: var(--ic-primary);
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1;
+	white-space: nowrap;
+}
+
+.sailingloc-categorie__intro {
+	flex-basis: 100%;
+	max-width: 720px;
+	color: var(--ic-text);
+	font-size: 17px;
+	line-height: 26px;
+}
+
+.sailingloc-categorie__intro > * + * {
+	margin-top: 6px;
+}
+
+.sailingloc-categorie__head-media {
+	position: relative;
+	min-height: 150px;
+	overflow: hidden;
+	border-radius: 16px;
+	background: var(--ic-box);
+}
+
+.sailingloc-categorie .sailingloc-categorie__head-media img {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Résultats d'une recherche de produits : champ des mots cherchés.
+ * --------------------------------------------------------------------------------------------- */
+
+.sailingloc-categorie__text-search {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	max-width: 640px;
+}
+
+.sailingloc-categorie__text-search-row {
+	display: flex;
+	gap: 8px;
+}
+
+.sailingloc-categorie .sailingloc-categorie__text-search-row .sailingloc-categorie__control {
+	flex: 1;
+	min-width: 0;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.sailingloc-categorie .sailingloc-categorie__text-search-row .sailingloc-categorie__button {
+	flex: none;
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Zone 4 : moteur de recherche (celui de la page d'accueil).
+ * --------------------------------------------------------------------------------------------- */
+
+.sailingloc-categorie__summary {
+	display: none;
+}
+
+.sailingloc-categorie__search-form {
+	display: flex;
+	align-items: flex-end;
+	gap: 12px;
+	padding: 16px 20px 20px;
+	border-radius: 16px;
+	background: var(--ic-primary-light);
+}
+
+.sailingloc-categorie__field {
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+.sailingloc-categorie__field--destination {
+	flex-grow: 2;
+}
+
+.sailingloc-categorie__field--passagers {
+	flex-grow: 0.8;
+}
+
+.sailingloc-categorie .sailingloc-categorie__search-submit {
+	flex: none;
+}
+
+/* Panneaux (recherche, filtres) : tablette et smartphone. */
+.sailingloc-categorie__dialog[open] {
+	position: fixed;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	background: var(--ic-surface);
+	box-shadow: 0 10px 40px rgba(15, 34, 51, 0.25);
+	color: var(--ic-text);
+}
+
+.sailingloc-categorie__dialog::backdrop {
+	background: rgba(15, 34, 51, 0.55);
+}
+
+.sailingloc-categorie__dialog-head {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 10px 12px 10px 16px;
+	border-bottom: 1px solid var(--ic-divider);
+}
+
+.sailingloc-categorie .sailingloc-categorie__dialog-title {
+	color: var(--ic-text);
+	font-family: var(--ic-font-heading);
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 26px;
+	text-transform: none;
+}
+
+.sailingloc-categorie .sailingloc-categorie__close {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: var(--ic-text);
+	cursor: pointer;
+}
+
+.sailingloc-categorie .sailingloc-categorie__close:hover {
+	background: var(--ic-box);
+}
+
+.sailingloc-categorie__dialog-body {
+	flex: 1;
+	min-height: 0;
+	overflow: auto;
+	overscroll-behavior: contain;
+}
+
+.sailingloc-categorie__dialog .sailingloc-categorie__search-form {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px 12px;
+	padding: 16px;
+	border: 0;
+	border-radius: 0;
+	background: none;
+}
+
+.sailingloc-categorie__dialog .sailingloc-categorie__field--destination,
+.sailingloc-categorie__dialog .sailingloc-categorie__field--passagers,
+.sailingloc-categorie__dialog .sailingloc-categorie__search-submit {
+	grid-column: 1 / -1;
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Zones 5 à 8 : filtres, tri, résultats, pagination.
+ * --------------------------------------------------------------------------------------------- */
+
+.sailingloc-categorie__listing {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: start;
+	gap: 24px;
+	scroll-margin-top: 16px;
+}
+
+.sailingloc-categorie__listing.has-filters {
+	grid-template-columns: 280px minmax(0, 1fr);
+}
+
+/* Zone 5 : filtres. */
+.sailingloc-categorie__sidebar {
+	min-width: 0;
+	padding: 8px 20px 20px;
+	border: 1px solid var(--ic-border);
+	border-radius: 8px;
+	background: var(--ic-surface);
+}
+
+.sailingloc-categorie .sailingloc-categorie__filters-title {
+	padding: 12px 0 2px;
+	color: var(--ic-text);
+	font-family: var(--ic-font-heading);
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 26px;
+	text-transform: none;
+}
+
+.sailingloc-categorie__group {
+	min-width: 0;
+	padding: 14px 0;
+	border: 0;
+	border-bottom: 1px solid var(--ic-divider);
+}
+
+.sailingloc-categorie .sailingloc-categorie__legend {
+	float: left;
+	width: 100%;
+	margin: 0 0 8px;
+	padding: 0;
+	color: var(--ic-text);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 1px;
+	line-height: 16px;
+	text-transform: uppercase;
+}
+
+/* Titre précédé d'une icône (feuille de l'éco-navigation). */
+.sailingloc-categorie .sailingloc-categorie__legend.has-icon {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+/* Éco-navigation : titre et feuille en vert « varech », comme les badges écologiques. */
+.sailingloc-categorie .sailingloc-categorie__group--eco .sailingloc-categorie__legend {
+	color: var(--ic-eco);
+}
+
+/* Tout le contenu du groupe sous le titre (le titre est flottant pour garder sa marge). */
+.sailingloc-categorie__group > :not(.sailingloc-categorie__legend) {
+	clear: left;
+}
+
+.sailingloc-categorie__options > li + li {
+	margin-top: 2px;
+}
+
+.sailingloc-categorie__check {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 28px;
+	color: var(--ic-text);
+	font-size: 15px;
+	line-height: 20px;
+	cursor: pointer;
+}
+
+.sailingloc-categorie__check input {
+	flex: none;
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	accent-color: var(--ic-primary);
+	cursor: pointer;
+}
+
+.sailingloc-categorie__more-options > summary {
+	display: inline-block;
+	margin-top: 6px;
+	color: var(--ic-primary);
+	font-size: 15px;
+	font-weight: 700;
+	list-style: none;
+	cursor: pointer;
+}
+
+.sailingloc-categorie__more-options > summary::-webkit-details-marker {
+	display: none;
+}
+
+.sailingloc-categorie__more-options > summary:hover {
+	text-decoration: underline;
+}
+
+.sailingloc-categorie__more-options[open] > summary {
+	margin-bottom: 4px;
+}
+
+/* Curseurs. */
+.sailingloc-categorie .sailingloc-categorie__range {
+	display: block;
+	width: 100%;
+	margin: 6px 0 10px;
+	accent-color: var(--ic-primary);
+	cursor: pointer;
+}
+
+.sailingloc-categorie__price {
+	display: flex;
+	gap: 8px;
+}
+
+.sailingloc-categorie__price-field {
+	position: relative;
+	flex: 1;
+	min-width: 0;
+}
+
+.sailingloc-categorie .sailingloc-categorie__price-field .sailingloc-categorie__control {
+	padding-right: 26px;
+	-moz-appearance: textfield;
+}
+
+.sailingloc-categorie__price-field .sailingloc-categorie__control::-webkit-inner-spin-button,
+.sailingloc-categorie__price-field .sailingloc-categorie__control::-webkit-outer-spin-button {
+	margin: 0;
+	-webkit-appearance: none;
+}
+
+.sailingloc-categorie__price-unit {
+	position: absolute;
+	top: 50%;
+	right: 12px;
+	color: var(--ic-muted);
+	font-size: 15px;
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+
+.sailingloc-categorie__range-output {
+	margin-bottom: 4px;
+	color: var(--ic-muted);
+	font-size: 14px;
+	font-weight: 400;
+}
+
+/* Curseur double : deux curseurs superposés, seules les poignées reçoivent le pointeur. */
+.sailingloc-categorie__dual {
+	--sailingloc-de: 0%;
+	--sailingloc-a: 100%;
+
+	position: relative;
+	height: 28px;
+}
+
+.sailingloc-categorie__dual::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	right: 12px;
+	left: 12px;
+	height: 4px;
+	margin-top: -2px;
+	border-radius: 2px;
+	background: linear-gradient(to right, var(--ic-track) var(--sailingloc-de), var(--ic-primary) var(--sailingloc-de), var(--ic-primary) var(--sailingloc-a), var(--ic-track) var(--sailingloc-a));
+}
+
+.sailingloc-categorie .sailingloc-categorie__dual .sailingloc-categorie__range {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	background: none;
+	pointer-events: none;
+	appearance: none;
+	-webkit-appearance: none;
+}
+
+.sailingloc-categorie__dual .sailingloc-categorie__range::-webkit-slider-runnable-track {
+	height: 4px;
+	background: transparent;
+}
+
+.sailingloc-categorie__dual .sailingloc-categorie__range::-moz-range-track {
+	height: 4px;
+	background: transparent;
+}
+
+.sailingloc-categorie__dual .sailingloc-categorie__range::-webkit-slider-thumb {
+	width: 24px;
+	height: 24px;
+	margin-top: -10px;
+	border: 2px solid var(--ic-primary);
+	border-radius: 50%;
+	background: var(--ic-surface);
+	box-shadow: 0 1px 3px rgba(15, 34, 51, 0.25);
+	cursor: pointer;
+	pointer-events: auto;
+	-webkit-appearance: none;
+}
+
+.sailingloc-categorie__dual .sailingloc-categorie__range::-moz-range-thumb {
+	width: 20px;
+	height: 20px;
+	border: 2px solid var(--ic-primary);
+	border-radius: 50%;
+	background: var(--ic-surface);
+	box-shadow: 0 1px 3px rgba(15, 34, 51, 0.25);
+	cursor: pointer;
+	pointer-events: auto;
+}
+
+.sailingloc-categorie__dual .sailingloc-categorie__range:focus-visible {
+	outline: none;
+}
+
+.sailingloc-categorie__dual .sailingloc-categorie__range:focus-visible::-webkit-slider-thumb {
+	outline: 2px solid var(--ic-primary);
+	outline-offset: 2px;
+}
+
+.sailingloc-categorie__dual .sailingloc-categorie__range:focus-visible::-moz-range-thumb {
+	outline: 2px solid var(--ic-primary);
+	outline-offset: 2px;
+}
+
+/* Compteur (passagers). */
+.sailingloc-categorie__stepper {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.sailingloc-categorie .sailingloc-categorie__step {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	margin: 0;
+	padding: 0;
+	border: 1.5px solid var(--ic-field-border);
+	border-radius: 8px;
+	background: var(--ic-surface);
+	color: var(--ic-text);
+	font-family: var(--ic-font);
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.sailingloc-categorie .sailingloc-categorie__step:hover {
+	border-color: var(--ic-primary);
+	color: var(--ic-primary);
+}
+
+.sailingloc-categorie .sailingloc-categorie__step:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+.sailingloc-categorie .sailingloc-categorie__stepper-input {
+	width: 64px;
+	padding: 0 4px;
+	font-size: 16px;
+	font-weight: 700;
+	text-align: center;
+	-moz-appearance: textfield;
+}
+
+.sailingloc-categorie__stepper-input::-webkit-inner-spin-button,
+.sailingloc-categorie__stepper-input::-webkit-outer-spin-button {
+	margin: 0;
+	-webkit-appearance: none;
+}
+
+/* Pastilles (cabines, note). */
+.sailingloc-categorie__pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.sailingloc-categorie__pill {
+	position: relative;
+	display: block;
+}
+
+.sailingloc-categorie__pill input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.sailingloc-categorie__pill > span {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 36px;
+	height: 36px;
+	padding: 0 12px;
+	border: 1.5px solid var(--ic-field-border);
+	border-radius: 999px;
+	background: var(--ic-surface);
+	color: var(--ic-text);
+	font-size: 14px;
+	font-weight: 400;
+	white-space: nowrap;
+}
+
+.sailingloc-categorie__pill:hover > span {
+	border-color: var(--ic-primary);
+}
+
+.sailingloc-categorie__pill input:checked + span {
+	border-color: var(--ic-primary);
+	background: var(--ic-primary-light);
+	color: var(--ic-primary);
+	font-weight: 700;
+}
+
+.sailingloc-categorie__pill input:focus-visible + span {
+	outline: 2px solid var(--ic-primary);
+	outline-offset: 2px;
+}
+
+.sailingloc-categorie__filters-actions {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 12px;
+	padding-top: 14px;
+}
+
+.sailingloc-categorie .sailingloc-categorie__reset {
+	font-size: 15px;
+	font-weight: 700;
+}
+
+.sailingloc-categorie .sailingloc-categorie__filters-submit {
+	width: 100%;
+}
+
+/* Ordinateur avec le script : les filtres s'appliquent dès qu'on les change. */
+.sailingloc-categorie.has-js .sailingloc-categorie__sidebar .sailingloc-categorie__filters-submit {
+	display: none;
+}
+
+/* Pendant le chargement de la nouvelle liste. */
+.sailingloc-categorie__listing.is-loading .sailingloc-categorie__results,
+.sailingloc-categorie__listing.is-loading .sailingloc-categorie__sidebar {
+	opacity: 0.55;
+	transition: opacity 0.2s ease;
+}
+
+/* Zone 6 : nombre de résultats, filtres actifs, tri. */
+.sailingloc-categorie__results {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	min-width: 0;
+}
+
+.sailingloc-categorie__toolbar {
+	display: grid;
+	grid-template-areas: "total active sort";
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 10px 12px;
+	min-height: 72px;
+}
+
+.sailingloc-categorie .sailingloc-categorie__filters-open {
+	display: none;
+	grid-area: button;
+}
+
+.sailingloc-categorie__total {
+	grid-area: total;
+	color: var(--ic-text);
+	font-size: 17px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.sailingloc-categorie__active {
+	display: flex;
+	flex-wrap: wrap;
+	grid-area: active;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+
+.sailingloc-categorie__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.sailingloc-categorie .sailingloc-categorie__chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 32px;
+	padding: 0 10px 0 12px;
+	border: 1px solid var(--ic-primary);
+	border-radius: 999px;
+	background: var(--ic-primary-light);
+	color: var(--ic-primary);
+	font-size: 13px;
+	font-weight: 700;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.sailingloc-categorie .sailingloc-categorie__chip:hover {
+	background: var(--ic-primary-hover);
+	color: var(--ic-primary-dark);
+}
+
+.sailingloc-categorie .sailingloc-categorie__clear {
+	display: none;
+	font-size: 15px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.sailingloc-categorie__sort {
+	position: relative;
+	display: flex;
+	grid-area: sort;
+	align-items: center;
+	gap: 8px;
+}
+
+.sailingloc-categorie__sort-label {
+	color: var(--ic-text);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.sailingloc-categorie__sort-face {
+	display: none;
+}
+
+.sailingloc-categorie .sailingloc-categorie__sort-select {
+	width: auto;
+	min-width: 180px;
+}
+
+.sailingloc-categorie.has-js .sailingloc-categorie__sort-submit {
+	display: none;
+}
+
+/* Zone 7 : résultats. */
+.sailingloc-categorie__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 20px;
+}
+
+.sailingloc-categorie__listing:not(.has-filters) .sailingloc-categorie__grid {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.sailingloc-categorie__item {
+	display: flex;
+	min-width: 0;
+}
+
+.sailingloc-categorie__card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	overflow: hidden;
+	border-radius: 8px;
+	background: var(--ic-surface);
+	box-shadow: var(--ic-shadow-card);
+	transition: box-shadow 0.15s ease;
+}
+
+.sailingloc-categorie__card:hover {
+	box-shadow: var(--ic-shadow-card-hover);
+}
+
+.sailingloc-categorie__card-media {
+	position: relative;
+	aspect-ratio: 5 / 4;
+	overflow: hidden;
+	background: var(--ic-box);
+}
+
+/* Photos : défilement horizontal (glisser au doigt), une photo à la fois. */
+.sailingloc-categorie__photos {
+	display: flex;
+	height: 100%;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.sailingloc-categorie__photos::-webkit-scrollbar {
+	display: none;
+}
+
+.sailingloc-categorie__photo {
+	flex: 0 0 100%;
+	height: 100%;
+	scroll-snap-align: start;
+}
+
+/* Plus précis que les règles « img { height: auto } » de WooCommerce. */
+.sailingloc-categorie .sailingloc-categorie__photo a,
+.sailingloc-categorie .sailingloc-categorie__photo img {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.sailingloc-categorie .sailingloc-categorie__photo img {
+	object-fit: cover;
+}
+
+.sailingloc-categorie .sailingloc-categorie__photo-nav {
+	position: absolute;
+	top: 50%;
+	z-index: 2;
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.94);
+	box-shadow: 0 1px 4px rgba(15, 34, 51, 0.3);
+	color: var(--ic-text);
+	opacity: 0;
+	transform: translateY(-50%);
+	transition: opacity 0.15s ease;
+	cursor: pointer;
+}
+
+.sailingloc-categorie__photo-nav--prev {
+	left: 8px;
+}
+
+.sailingloc-categorie__photo-nav--next {
+	right: 8px;
+}
+
+.sailingloc-categorie__card:hover .sailingloc-categorie__photo-nav,
+.sailingloc-categorie .sailingloc-categorie__photo-nav:focus-visible {
+	opacity: 1;
+}
+
+.sailingloc-categorie .sailingloc-categorie__photo-nav:disabled {
+	opacity: 0 !important;
+	pointer-events: none;
+}
+
+/* Écrans tactiles : on fait glisser les photos, sans boutons. */
+@media (hover: none) {
+	.sailingloc-categorie .sailingloc-categorie__photo-nav {
+		display: none;
+	}
+}
+
+.sailingloc-categorie__photo-dots {
+	position: absolute;
+	bottom: 8px;
+	left: 50%;
+	z-index: 2;
+	display: flex;
+	gap: 4px;
+	transform: translateX(-50%);
+	pointer-events: none;
+}
+
+.sailingloc-categorie__photo-dots > span {
+	width: 6px;
+	height: 6px;
+	border-radius: 3px;
+	background: rgba(255, 255, 255, 0.65);
+	box-shadow: 0 0 2px rgba(15, 34, 51, 0.45);
+	transition: width 0.2s ease;
+}
+
+.sailingloc-categorie__photo-dots > span.is-active {
+	width: 14px;
+	background: #fff;
+}
+
+.sailingloc-categorie__photo-empty {
+	display: grid;
+	place-items: center;
+	width: 100%;
+	height: 100%;
+	color: var(--ic-muted);
+}
+
+.sailingloc-categorie__card-body {
+	position: relative;
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 5px;
+	padding: 12px 16px 16px;
+}
+
+/* Le titre vient avant dans le code (lecteurs d'écran), le type et le port s'affichent au-dessus. */
+.sailingloc-categorie__card-kicker {
+	order: -1;
+	overflow: hidden;
+	color: var(--ic-muted);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.8px;
+	line-height: 16px;
+	text-overflow: ellipsis;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.sailingloc-categorie .sailingloc-categorie__card-title {
+	font-family: var(--ic-font-heading);
+	font-size: 19px;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 24px;
+	text-transform: none;
+}
+
+.sailingloc-categorie .sailingloc-categorie__card-title a {
+	color: var(--ic-text);
+	text-decoration: none;
+}
+
+/* Lien du titre étendu au texte de la carte. */
+.sailingloc-categorie .sailingloc-categorie__card-title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.sailingloc-categorie .sailingloc-categorie__card-title a:focus-visible {
+	outline: none;
+}
+
+.sailingloc-categorie .sailingloc-categorie__card-title a:focus-visible::after {
+	border-radius: 0 0 8px 8px;
+	outline: 2px solid var(--ic-primary);
+	outline-offset: -2px;
+}
+
+.sailingloc-categorie .sailingloc-categorie__card:hover .sailingloc-categorie__card-title a {
+	color: var(--ic-primary-dark);
+	text-decoration: underline;
+}
+
+.sailingloc-categorie__card-specs {
+	color: var(--ic-muted);
+	font-size: 14px;
+	line-height: 20px;
+}
+
+.sailingloc-categorie__card-foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 4px 8px;
+	margin-top: auto;
+	padding-top: 3px;
+}
+
+.sailingloc-categorie__rating {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	color: var(--ic-text);
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.sailingloc-categorie__rating-count {
+	color: var(--ic-muted);
+	font-weight: 400;
+}
+
+/* Badge (écologie, service ou caractéristique), posé en haut à gauche de la photo. Sélecteurs
+   précis : la fiche annonce, qui reprend ces cartes, remet à zéro les marges de ses listes. */
+.sailingloc-categorie .sailingloc-categorie__badges {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	left: 10px;
+	z-index: 2;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	pointer-events: none;
+}
+
+.sailingloc-categorie .sailingloc-categorie__badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 28px;
+	padding: 0 12px;
+	border-radius: 999px;
+	background: var(--ic-primary-light);
+	color: var(--ic-primary);
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1;
+	white-space: nowrap;
+}
+
+.sailingloc-categorie .sailingloc-categorie__badge--eco {
+	background: var(--ic-eco-light);
+	color: var(--ic-eco);
+}
+
+.sailingloc-categorie .sailingloc-categorie__badge--neutral {
+	background: var(--ic-surface);
+	box-shadow: inset 0 0 0 1px var(--ic-border);
+	color: var(--ic-text);
+}
+
+.sailingloc-categorie__rating .sailingloc-categorie__icon {
+	color: var(--ic-star);
+}
+
+.sailingloc-categorie__rating--none {
+	color: var(--ic-muted);
+	font-weight: 400;
+}
+
+.sailingloc-categorie__price-tag {
+	color: var(--ic-text);
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 24px;
+	white-space: nowrap;
+}
+
+.sailingloc-categorie__price-tag del {
+	color: var(--ic-muted);
+	font-size: 14px;
+	font-weight: 400;
+}
+
+.sailingloc-categorie__price-tag ins {
+	text-decoration: none;
+}
+
+.sailingloc-categorie__price-day {
+	color: var(--ic-muted);
+	font-size: 14px;
+	font-weight: 400;
+}
+
+.sailingloc-categorie__empty {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 24px;
+	border: 1px solid var(--ic-border);
+	border-radius: 8px;
+	background: var(--ic-surface);
+	color: var(--ic-text);
+	font-size: 17px;
+}
+
+/* Zone 8 : pagination (ordinateur, tablette) et « Afficher plus » (smartphone). */
+.sailingloc-categorie__pagination ul {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+}
+
+.sailingloc-categorie .sailingloc-categorie__pagination .page-numbers {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px;
+	height: 44px;
+	padding: 0 10px;
+	border: 1.5px solid var(--ic-field-border);
+	border-radius: 8px;
+	background: var(--ic-surface);
+	color: var(--ic-text);
+	font-size: 15px;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.sailingloc-categorie .sailingloc-categorie__pagination a.page-numbers:hover {
+	border-color: var(--ic-primary);
+	color: var(--ic-primary);
+}
+
+.sailingloc-categorie .sailingloc-categorie__pagination .page-numbers.current {
+	border-color: var(--ic-primary);
+	background: var(--ic-primary);
+	color: #fff;
+}
+
+.sailingloc-categorie .sailingloc-categorie__pagination .page-numbers.dots {
+	min-width: 0;
+	border: 0;
+	background: transparent;
+}
+
+.sailingloc-categorie__pagination .page-numbers > span[aria-hidden] {
+	font-size: 18px;
+	line-height: 1;
+}
+
+.sailingloc-categorie__more {
+	display: none;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 10px;
+	text-align: center;
+}
+
+.sailingloc-categorie__more-status {
+	color: var(--ic-muted);
+	font-size: 15px;
+}
+
+/* Barre de progression : bateaux vus sur le total. */
+.sailingloc-categorie__more-bar {
+	display: block;
+	height: 8px;
+	overflow: hidden;
+	border-radius: 4px;
+	background: var(--ic-box);
+}
+
+.sailingloc-categorie__more-bar > span {
+	display: block;
+	height: 100%;
+	border-radius: 4px;
+	background: var(--ic-primary);
+	transition: width 0.2s ease;
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Zone 9 : contenu éditorial et questions fréquentes.
+ * --------------------------------------------------------------------------------------------- */
+
+.sailingloc-categorie__editorial {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 24px;
+	padding-top: 16px;
+}
+
+.sailingloc-categorie__editorial.has-faq {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 32px;
+}
+
+.sailingloc-categorie .sailingloc-categorie__section-title,
+.sailingloc-categorie .sailingloc-categorie__faq-title,
+.sailingloc-categorie .sailingloc-categorie__links-title {
+	margin-bottom: 12px;
+	color: var(--ic-text);
+	font-family: var(--ic-font-heading);
+	font-size: 30px;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 38px;
+	text-transform: none;
+}
+
+.sailingloc-categorie__prose {
+	color: var(--ic-text);
+	font-size: 17px;
+	line-height: 26px;
+}
+
+.sailingloc-categorie__prose > * + * {
+	margin-top: 0.8em;
+}
+
+.sailingloc-categorie .sailingloc-categorie__prose :where(h2, h3, h4) {
+	color: var(--ic-text);
+	font-family: var(--ic-font-heading);
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 26px;
+	text-transform: none;
+}
+
+.sailingloc-categorie__prose ul {
+	padding-left: 1.4em;
+	list-style: disc;
+}
+
+.sailingloc-categorie__prose ol {
+	padding-left: 1.4em;
+	list-style: decimal;
+}
+
+.sailingloc-categorie__prose img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 8px;
+}
+
+.sailingloc-categorie .sailingloc-categorie__readmore {
+	align-self: flex-start;
+	margin: 6px 0 0;
+	padding: 6px 0;
+	border: 0;
+	background: none;
+	color: var(--ic-primary);
+	font-family: var(--ic-font);
+	font-size: 15px;
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	cursor: pointer;
+}
+
+.sailingloc-categorie .sailingloc-categorie__readmore:hover {
+	color: var(--ic-primary-dark);
+}
+
+.sailingloc-categorie__editorial-text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.sailingloc-categorie__faq {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+}
+
+.sailingloc-categorie .sailingloc-categorie__faq-title {
+	margin-bottom: 4px;
+	font-size: 20px;
+	line-height: 26px;
+}
+
+.sailingloc-categorie__faq-item {
+	border: 1px solid var(--ic-border);
+	border-radius: 8px;
+	background: var(--ic-surface);
+}
+
+.sailingloc-categorie__faq-item:hover {
+	border-color: var(--ic-primary);
+}
+
+.sailingloc-categorie__faq-question {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	min-height: 52px;
+	padding: 12px 16px;
+	border-radius: 8px;
+	color: var(--ic-text);
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 20px;
+	list-style: none;
+	cursor: pointer;
+}
+
+.sailingloc-categorie__faq-question::-webkit-details-marker {
+	display: none;
+}
+
+.sailingloc-categorie__faq-question .sailingloc-categorie__icon {
+	color: var(--ic-primary);
+	transition: transform 0.2s ease;
+}
+
+.sailingloc-categorie__faq-item[open] .sailingloc-categorie__faq-question .sailingloc-categorie__icon {
+	transform: rotate(180deg);
+}
+
+.sailingloc-categorie .sailingloc-categorie__faq-answer {
+	padding: 0 16px 16px;
+	font-size: 15px;
+	line-height: 22px;
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Zone 10 : maillage interne.
+ * --------------------------------------------------------------------------------------------- */
+
+.sailingloc-categorie .sailingloc-categorie__links-title {
+	font-size: 20px;
+	line-height: 26px;
+}
+
+.sailingloc-categorie__links-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.sailingloc-categorie .sailingloc-categorie__tag {
+	display: inline-flex;
+	align-items: center;
+	height: 32px;
+	padding: 0 12px;
+	border: 1px solid var(--ic-border);
+	border-radius: 999px;
+	background: var(--ic-surface);
+	color: var(--ic-text);
+	font-size: 13px;
+	font-weight: 400;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.sailingloc-categorie .sailingloc-categorie__tag:hover {
+	border-color: var(--ic-primary);
+	color: var(--ic-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sailingloc-categorie *,
+	.sailingloc-categorie *::before,
+	.sailingloc-categorie *::after {
+		transition: none !important;
+	}
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Tablette : zoning 768 px (bloc de 600 à 1023 px de large).
+ * --------------------------------------------------------------------------------------------- */
+
+@container sailingloc-categorie (max-width: 1023px) {
+
+	.sailingloc-categorie__inner {
+		gap: 20px;
+		padding: 20px 32px 48px;
+	}
+
+	.sailingloc-categorie__head.has-image {
+		grid-template-columns: minmax(0, 1fr) 180px;
+		gap: 24px;
+	}
+
+	.sailingloc-categorie__head-text {
+		flex-direction: column;
+		flex-wrap: nowrap;
+		align-items: flex-start;
+		justify-content: center;
+	}
+
+	.sailingloc-categorie__head.has-image .sailingloc-categorie__head-text {
+		min-height: 130px;
+	}
+
+	.sailingloc-categorie .sailingloc-categorie__title {
+		font-size: 34px;
+		line-height: 40px;
+	}
+
+	.sailingloc-categorie__intro {
+		order: 1;
+		font-size: 16px;
+		line-height: 24px;
+	}
+
+	.sailingloc-categorie__count {
+		order: 2;
+	}
+
+	/* Recherche : résumé et bouton « Modifier », le formulaire s'ouvre dans un panneau. */
+	/* Encart « écume » : la recherche résumée dans un champ blanc, et « Modifier ». */
+	.sailingloc-categorie.has-js .sailingloc-categorie__summary {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		width: 100%;
+		margin: 0;
+		padding: 20px;
+		border: 0;
+		border-radius: 16px;
+		background: var(--ic-primary-light);
+		color: var(--ic-text);
+		font-family: var(--ic-font);
+		font-size: 16px;
+		line-height: 1.3;
+		text-align: left;
+		cursor: pointer;
+	}
+
+	.sailingloc-categorie.has-js .sailingloc-categorie__summary:hover .sailingloc-categorie__summary-text {
+		border-color: var(--ic-primary);
+	}
+
+	.sailingloc-categorie__summary-label {
+		display: none;
+	}
+
+	.sailingloc-categorie__summary-icon {
+		position: absolute;
+		top: 50%;
+		left: 34px;
+		color: var(--ic-text);
+		transform: translateY(-50%);
+	}
+
+	.sailingloc-categorie__summary-text {
+		flex: 1;
+		min-width: 0;
+		height: 44px;
+		padding: 0 14px 0 40px;
+		overflow: hidden;
+		border: 1.5px solid var(--ic-field-border);
+		border-radius: 8px;
+		background: var(--ic-surface);
+		line-height: 41px;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.sailingloc-categorie__summary-part.is-empty {
+		color: var(--ic-placeholder);
+	}
+
+	.sailingloc-categorie__summary-sep {
+		margin: 0 6px;
+		color: var(--ic-muted);
+	}
+
+	.sailingloc-categorie__summary-action {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 20px;
+		border-radius: 8px;
+		background: var(--ic-primary);
+		color: #fff;
+		font-size: 15px;
+		font-weight: 700;
+	}
+
+	.sailingloc-categorie.has-js .sailingloc-categorie__search-slot {
+		display: none;
+	}
+
+	/* Sans script : le formulaire reste dans la page, sur trois colonnes. */
+	.sailingloc-categorie__search-slot .sailingloc-categorie__search-form {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.sailingloc-categorie__search-slot .sailingloc-categorie__field--destination,
+	.sailingloc-categorie__search-slot .sailingloc-categorie__search-submit {
+		grid-column: 1 / -1;
+	}
+
+	/* Panneau de recherche : en haut de l'écran. */
+	.sailingloc-categorie__dialog--search[open] {
+		inset: 0 0 auto;
+		height: auto;
+		max-height: 100%;
+	}
+
+	.sailingloc-categorie__dialog--search .sailingloc-categorie__search-form {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		padding: 16px 24px 24px;
+	}
+
+	.sailingloc-categorie__dialog--search .sailingloc-categorie__field--passagers {
+		grid-column: auto;
+	}
+
+	/* Filtres : panneau latéral, par-dessus la liste. */
+	.sailingloc-categorie__listing.has-filters {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.sailingloc-categorie.has-js .sailingloc-categorie__sidebar {
+		display: none;
+	}
+
+	/* Sans script : les filtres restent dans la page, sur deux colonnes. */
+	.sailingloc-categorie__sidebar .sailingloc-categorie__filters {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: 24px;
+	}
+
+	.sailingloc-categorie__sidebar .sailingloc-categorie__filters-title,
+	.sailingloc-categorie__sidebar .sailingloc-categorie__filters-actions {
+		grid-column: 1 / -1;
+	}
+
+	.sailingloc-categorie__dialog--filters[open] {
+		inset: 0 auto 0 0;
+		width: min(400px, 100%);
+	}
+
+	.sailingloc-categorie__dialog .sailingloc-categorie__filters {
+		padding: 0 16px;
+	}
+
+	.sailingloc-categorie__dialog .sailingloc-categorie__filters-title {
+		position: absolute !important;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	.sailingloc-categorie__dialog .sailingloc-categorie__filters-actions {
+		position: sticky;
+		bottom: 0;
+		z-index: 1;
+		flex-direction: row-reverse;
+		align-items: center;
+		justify-content: space-between;
+		margin: 0 -16px;
+		padding: 12px 16px;
+		border-top: 1px solid var(--ic-divider);
+		background: var(--ic-surface);
+	}
+
+	.sailingloc-categorie__dialog .sailingloc-categorie__filters-submit {
+		width: auto;
+		flex: 1;
+		max-width: 240px;
+	}
+
+	.sailingloc-categorie__dialog .sailingloc-categorie__group:last-of-type {
+		border-bottom: 0;
+	}
+
+	.sailingloc-categorie__dialog--search .sailingloc-categorie__search-form {
+		background: none;
+	}
+
+	/* Barre : « Filtres (n) », nombre de résultats et tri ; filtres actifs en dessous. */
+	.sailingloc-categorie__toolbar {
+		grid-template-areas:
+			"button total sort"
+			"active active active";
+		grid-template-columns: auto minmax(0, 1fr) auto;
+	}
+
+	.sailingloc-categorie__toolbar:not(.has-chips) {
+		grid-template-areas: "button total sort";
+	}
+
+	.sailingloc-categorie.has-js .sailingloc-categorie__filters-open {
+		display: inline-flex;
+		padding: 0 18px;
+	}
+
+	.sailingloc-categorie .sailingloc-categorie__clear {
+		display: inline;
+	}
+
+	.sailingloc-categorie__grid,
+	.sailingloc-categorie__listing:not(.has-filters) .sailingloc-categorie__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.sailingloc-categorie__editorial.has-faq {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 24px;
+	}
+
+	.sailingloc-categorie .sailingloc-categorie__section-title {
+		font-size: 26px;
+		line-height: 32px;
+	}
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Smartphone : zoning 390 px (bloc de moins de 600 px de large).
+ * --------------------------------------------------------------------------------------------- */
+
+@container sailingloc-categorie (max-width: 599px) {
+
+	.sailingloc-categorie__inner {
+		gap: 16px;
+		padding: 16px 16px 40px;
+	}
+
+	/* Fil d'Ariane : retour au niveau au-dessus. */
+	.sailingloc-categorie__crumbs {
+		display: none;
+	}
+
+	.sailingloc-categorie .sailingloc-categorie__back {
+		display: inline-flex;
+	}
+
+	.sailingloc-categorie__head,
+	.sailingloc-categorie__head.has-image {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.sailingloc-categorie__head-media {
+		display: none;
+	}
+
+	.sailingloc-categorie__head-text,
+	.sailingloc-categorie__head.has-image .sailingloc-categorie__head-text {
+		gap: 6px;
+		min-height: 0;
+	}
+
+	.sailingloc-categorie .sailingloc-categorie__title {
+		font-size: 30px;
+		line-height: 36px;
+	}
+
+	.sailingloc-categorie__intro {
+		font-size: 16px;
+		line-height: 24px;
+	}
+
+	/* Recherche : « Votre recherche », résumé en pastille ; la recherche s'ouvre en plein écran. */
+	.sailingloc-categorie.has-js .sailingloc-categorie__summary {
+		flex-wrap: wrap;
+		gap: 10px;
+		padding: 16px;
+	}
+
+	.sailingloc-categorie__summary-label {
+		display: block;
+		flex-basis: 100%;
+		color: var(--ic-text);
+		font-size: 12px;
+		font-weight: 700;
+		letter-spacing: 1px;
+		line-height: 16px;
+		text-transform: uppercase;
+	}
+
+	.sailingloc-categorie__summary-icon {
+		top: auto;
+		bottom: 30px;
+		left: 30px;
+		transform: none;
+	}
+
+	.sailingloc-categorie__summary-text {
+		border-radius: 999px;
+	}
+
+	.sailingloc-categorie__summary-action {
+		display: none;
+	}
+
+	.sailingloc-categorie__search-slot .sailingloc-categorie__search-form {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		padding: 12px;
+	}
+
+	.sailingloc-categorie__search-slot .sailingloc-categorie__field--passagers {
+		grid-column: 1 / -1;
+	}
+
+	.sailingloc-categorie__dialog--search[open] {
+		inset: 0;
+		height: 100%;
+	}
+
+	.sailingloc-categorie__dialog--search .sailingloc-categorie__search-form {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		padding: 16px;
+	}
+
+	.sailingloc-categorie__dialog--search .sailingloc-categorie__field--passagers {
+		grid-column: 1 / -1;
+	}
+
+	.sailingloc-categorie__dialog--filters[open] {
+		width: 100%;
+	}
+
+	.sailingloc-categorie__sidebar .sailingloc-categorie__filters {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	/* 16 px : pas de zoom automatique de Safari (iOS) quand on touche un champ. */
+	.sailingloc-categorie .sailingloc-categorie__control {
+		font-size: 16px;
+	}
+
+	.sailingloc-categorie .sailingloc-categorie__step {
+		width: 44px;
+		height: 44px;
+	}
+
+	.sailingloc-categorie .sailingloc-categorie__stepper-input {
+		height: 44px;
+		min-height: 44px;
+	}
+
+	.sailingloc-categorie__pill > span {
+		min-width: 44px;
+		height: 44px;
+	}
+
+	.sailingloc-categorie__check {
+		min-height: 40px;
+	}
+
+	/*
+	 * Barre collante en bas de l'écran : « Filtres (n) » et « Trier », filtres actifs dessous.
+	 * Affichée après les résultats (et « Afficher plus »), sur toute la largeur de l'écran : elle
+	 * reste au bas de l'écran pendant qu'on parcourt les bateaux, puis se pose à la fin de la liste,
+	 * sans couvrir le pied de page. Dans le code, elle reste avant les bateaux : ordre de lecture et
+	 * de tabulation inchangé (filtres, puis résultats).
+	 */
+	.sailingloc-categorie__toolbar,
+	.sailingloc-categorie__toolbar:not(.has-chips) {
+		position: sticky;
+		bottom: 0;
+		z-index: 5;
+		order: 1;
+		grid-template-areas:
+			"button sort"
+			"active active";
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 8px;
+		min-height: 0;
+		margin: 0 -16px;
+		padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+		border-top: 1px solid var(--ic-border);
+		background: var(--ic-surface);
+		box-shadow: 0 -4px 16px rgba(15, 34, 51, 0.14);
+	}
+
+	.sailingloc-categorie__toolbar {
+		grid-template-areas:
+			"button sort"
+			"active active"
+			"total total";
+	}
+
+	.sailingloc-categorie__toolbar:not(.has-chips) {
+		grid-template-areas:
+			"button sort"
+			"total total";
+	}
+
+	.sailingloc-categorie.has-js .sailingloc-categorie__filters-open {
+		justify-content: center;
+		width: 100%;
+		padding: 0 12px;
+	}
+
+	.sailingloc-categorie__total {
+		font-size: 15px;
+	}
+
+	.sailingloc-categorie__active {
+		flex-wrap: nowrap;
+		margin: 0 -16px;
+		padding: 2px 16px;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.sailingloc-categorie__active::-webkit-scrollbar {
+		display: none;
+	}
+
+	.sailingloc-categorie__chips {
+		flex-wrap: nowrap;
+	}
+
+	.sailingloc-categorie .sailingloc-categorie__clear {
+		display: none;
+	}
+
+	/* « Trier » : la liste du navigateur, sous un bouton. */
+	.sailingloc-categorie__sort-label {
+		position: absolute !important;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	.sailingloc-categorie.has-js .sailingloc-categorie__sort-face {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 6px;
+		width: 100%;
+		min-height: 44px;
+		padding: 0 12px;
+		border: 1.5px solid var(--ic-primary);
+		border-radius: 8px;
+		background: var(--ic-surface);
+		color: var(--ic-primary);
+		font-size: 15px;
+		font-weight: 700;
+	}
+
+	.sailingloc-categorie.has-js .sailingloc-categorie__sort-select {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		min-width: 0;
+		height: 100%;
+		opacity: 0;
+	}
+
+	.sailingloc-categorie.has-js .sailingloc-categorie__sort-select:focus-visible + .sailingloc-categorie__sort-submit,
+	.sailingloc-categorie.has-js .sailingloc-categorie__sort:focus-within .sailingloc-categorie__sort-face {
+		outline: 2px solid var(--ic-primary);
+		outline-offset: 2px;
+	}
+
+	.sailingloc-categorie .sailingloc-categorie__sort-select {
+		min-width: 0;
+	}
+
+	.sailingloc-categorie__grid,
+	.sailingloc-categorie__listing:not(.has-filters) .sailingloc-categorie__grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+	}
+
+	.sailingloc-categorie__pagination {
+		display: none;
+	}
+
+	.sailingloc-categorie__more {
+		display: flex;
+	}
+
+	.sailingloc-categorie .sailingloc-categorie__more-link {
+		width: 100%;
+	}
+
+	.sailingloc-categorie__editorial {
+		gap: 20px;
+		padding-top: 20px;
+	}
+
+	.sailingloc-categorie .sailingloc-categorie__section-title {
+		font-size: 24px;
+		line-height: 30px;
+	}
+
+	.sailingloc-categorie .sailingloc-categorie__faq-title,
+	.sailingloc-categorie .sailingloc-categorie__links-title {
+		font-size: 20px;
+		line-height: 26px;
+	}
+
+	/* Texte replié après quelques lignes : « Lire la suite ». */
+	.sailingloc-categorie.has-js .sailingloc-categorie__prose.is-collapsible:not(.is-expanded) {
+		max-height: 9.6em;
+		overflow: hidden;
+		-webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+		mask-image: linear-gradient(to bottom, #000 55%, transparent);
+	}
+
+	.sailingloc-categorie__prose {
+		font-size: 16px;
+		line-height: 24px;
+	}
+
+	/* Maillage : ruban horizontal. */
+	.sailingloc-categorie__links-list {
+		flex-wrap: nowrap;
+		margin: 0 -16px;
+		padding: 2px 16px 6px;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.sailingloc-categorie__links-list::-webkit-scrollbar {
+		display: none;
+	}
+
+	.sailingloc-categorie__links-list > li {
+		flex: none;
+	}
+}
+
+/* « Lire la suite » : seulement quand le texte est replié (smartphone). */
+@container sailingloc-categorie (min-width: 600px) {
+
+	.sailingloc-categorie .sailingloc-categorie__readmore {
+		display: none !important;
+	}
+}
+
+/*
+ * Impression (Opquast 196) : l'en-tête de la page, les bateaux, le contenu éditorial et les
+ * questions fréquentes, sans les blocs de navigation (fil d'Ariane, pagination, « Afficher plus »,
+ * « Voir aussi ») ni les commandes de la liste (recherche, filtres, tri, photos suivantes).
+ */
+@media print {
+
+	.sailingloc-categorie :is(.sailingloc-categorie__breadcrumb, .sailingloc-categorie__text-search, .sailingloc-categorie__search, .sailingloc-categorie__sidebar, .sailingloc-categorie__dialog, .sailingloc-categorie__filters-open, .sailingloc-categorie__clear, .sailingloc-categorie__sort, .sailingloc-categorie__pagination, .sailingloc-categorie__more-bar, .sailingloc-categorie__more-link, .sailingloc-categorie__readmore, .sailingloc-categorie__links, .sailingloc-categorie__photo-nav, .sailingloc-categorie__photo-dots) {
+		display: none !important;
+	}
+
+	/* Sans la colonne des filtres, les bateaux prennent toute la largeur. */
+	.sailingloc-categorie__listing.has-filters {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	/* Texte replié sur smartphone et réponses des questions fermées : imprimés en entier. */
+	.sailingloc-categorie.has-js .sailingloc-categorie__prose.is-collapsible:not(.is-expanded) {
+		max-height: none !important;
+		overflow: visible !important;
+		-webkit-mask-image: none !important;
+		mask-image: none !important;
+	}
+
+	.sailingloc-categorie__faq-item::details-content {
+		content-visibility: visible;
+	}
+}

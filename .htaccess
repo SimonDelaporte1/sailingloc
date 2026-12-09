@@ -70,7 +70,7 @@ ErrorDocument 403 /index.php
 # - Images : 30 jours (les médias envoyés ont une nouvelle adresse à chaque envoi).
 <IfModule mod_headers.c>
 	<FilesMatch "\.(css|js)$">
-		<If "%{QUERY_STRING} =~ /(^|&)empreinte=[0-9a-f]+/ || ( %{REQUEST_URI} !~ m#/(plugins/icademie-[^/]+|themes/purple)/# && %{QUERY_STRING} =~ /(^|&)ver=[^&]+/ )">
+		<If "%{QUERY_STRING} =~ /(^|&)empreinte=[0-9a-f]+/ || ( %{REQUEST_URI} !~ m#/(plugins/sailingloc-[^/]+|themes/purple)/# && %{QUERY_STRING} =~ /(^|&)ver=[^&]+/ )">
 			Header set Cache-Control "public, max-age=31536000, immutable"
 		</If>
 		<Else>
