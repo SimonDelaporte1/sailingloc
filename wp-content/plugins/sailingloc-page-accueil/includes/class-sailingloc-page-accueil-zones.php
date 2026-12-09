@@ -756,7 +756,7 @@ final class Sailingloc_Page_Accueil_Zones {
 		global $wpdb;
 
 		$key     = 'notes:' . wp_cache_get_last_changed( 'comment' ) . ':' . wp_cache_get_last_changed( 'posts' );
-		$summary = wp_cache_get( $key, 'icademie_page_accueil' );
+		$summary = wp_cache_get( $key, 'sailingloc_page_accueil' );
 
 		if ( false === $summary ) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Agrégat sans fonction WordPress équivalente, mis en cache.
@@ -773,7 +773,7 @@ final class Sailingloc_Page_Accueil_Zones {
 				'count'   => $row ? (int) $row->total : 0,
 			);
 
-			wp_cache_set( $key, $summary, 'icademie_page_accueil', DAY_IN_SECONDS );
+			wp_cache_set( $key, $summary, 'sailingloc_page_accueil', DAY_IN_SECONDS );
 		}
 
 		return $summary;

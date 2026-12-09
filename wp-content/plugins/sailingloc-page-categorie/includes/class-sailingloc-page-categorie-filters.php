@@ -423,7 +423,7 @@ final class Sailingloc_Page_Categorie_Filters {
 		$meta_query = $query->get( 'meta_query' );
 		$meta_query = is_array( $meta_query ) ? $meta_query : array();
 
-		$meta_query['icademie_note_min'] = array(
+		$meta_query['sailingloc_note_min'] = array(
 			'key'     => '_wc_average_rating',
 			'value'   => $rating,
 			'compare' => '>=',

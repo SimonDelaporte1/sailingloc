@@ -34,7 +34,7 @@ final class Sailingloc_Page_Categorie_Content {
 	const FIELD = 'sailingloc_categorie';
 
 	/** Identifiant de l'éditeur du contenu (lettres minuscules et soulignés seulement). */
-	const EDITOR_ID = 'icademie_categorie_contenu';
+	const EDITOR_ID = 'sailingloc_categorie_contenu';
 
 	/** Erreurs d'enregistrement affichées après la redirection (suivi de l'ID de l'utilisateur). */
 	const NOTICE_TRANSIENT = 'sailingloc_page_categorie_erreurs_';

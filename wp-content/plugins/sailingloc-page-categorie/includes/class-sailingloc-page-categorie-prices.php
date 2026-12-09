@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
 final class Sailingloc_Page_Categorie_Prices {
 
 	/** Option : version du dernier recalcul de tous les prix. */
-	const OPTION = 'icademie_page_categorie_prix_recalcules';
+	const OPTION = 'sailingloc_page_categorie_prix_recalcules';
 
 	/** Version du recalcul (à changer pour le relancer une fois). */
 	const REPAIR_VERSION = '1';

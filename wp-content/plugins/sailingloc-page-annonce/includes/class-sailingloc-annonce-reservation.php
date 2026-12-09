@@ -33,7 +33,7 @@ final class Sailingloc_Annonce_Reservation {
 	const FEE_RATE = 0.10;
 
 	/** Option : version des réservations (change à chaque commande modifiée, vide les caches). */
-	const VERSION_OPTION = 'icademie_annonce_reservations_version';
+	const VERSION_OPTION = 'sailingloc_annonce_reservations_version';
 
 	/**
 	 * Branche la réservation sur WooCommerce.

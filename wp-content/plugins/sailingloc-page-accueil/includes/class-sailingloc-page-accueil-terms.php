@@ -24,7 +24,7 @@ final class Sailingloc_Page_Accueil_Terms {
 	const IMAGE_META = 'icademie_image';
 
 	/** Action de la colonne « Accueil » (cocher ou décocher une destination). */
-	const TOGGLE_ACTION = 'icademie_destination_populaire';
+	const TOGGLE_ACTION = 'sailingloc_destination_populaire';
 
 	/** Colonne ajoutée aux listes. */
 	const COLUMN = 'sailingloc_accueil';

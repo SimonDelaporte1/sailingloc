@@ -158,8 +158,8 @@ final class Sailingloc_Annonce_Ports {
 		<div class="form-field term-sailingloc-port-wrap">
 			<input type="hidden" name="<?php echo esc_attr( self::MARKER ); ?>" value="1">
 			<label for="sailingloc-port-latitude"><?php esc_html_e( 'Port : latitude et longitude', 'sailingloc-page-annonce' ); ?></label>
-			<input type="text" id="sailingloc-port-latitude" name="icademie_port_latitude" inputmode="decimal" placeholder="41.9192" style="width:48%" aria-label="<?php esc_attr_e( 'Latitude du port', 'sailingloc-page-annonce' ); ?>">
-			<input type="text" name="icademie_port_longitude" inputmode="decimal" placeholder="8.7386" style="width:48%" aria-label="<?php esc_attr_e( 'Longitude du port', 'sailingloc-page-annonce' ); ?>">
+			<input type="text" id="sailingloc-port-latitude" name="sailingloc_port_latitude" inputmode="decimal" placeholder="41.9192" style="width:48%" aria-label="<?php esc_attr_e( 'Latitude du port', 'sailingloc-page-annonce' ); ?>">
+			<input type="text" name="sailingloc_port_longitude" inputmode="decimal" placeholder="8.7386" style="width:48%" aria-label="<?php esc_attr_e( 'Longitude du port', 'sailingloc-page-annonce' ); ?>">
 			<p><?php echo esc_html( self::help() ); ?></p>
 		</div>
 		<?php
@@ -176,8 +176,8 @@ final class Sailingloc_Annonce_Ports {
 			<th scope="row"><label for="sailingloc-port-latitude"><?php esc_html_e( 'Port : position sur la carte', 'sailingloc-page-annonce' ); ?></label></th>
 			<td>
 				<input type="hidden" name="<?php echo esc_attr( self::MARKER ); ?>" value="1">
-				<input type="text" id="sailingloc-port-latitude" name="icademie_port_latitude" value="<?php echo esc_attr( (string) get_term_meta( $term->term_id, self::META_LATITUDE, true ) ); ?>" inputmode="decimal" placeholder="<?php esc_attr_e( 'Latitude, ex. 41.9192', 'sailingloc-page-annonce' ); ?>" style="width:12em" aria-label="<?php esc_attr_e( 'Latitude du port', 'sailingloc-page-annonce' ); ?>">
-				<input type="text" name="icademie_port_longitude" value="<?php echo esc_attr( (string) get_term_meta( $term->term_id, self::META_LONGITUDE, true ) ); ?>" inputmode="decimal" placeholder="<?php esc_attr_e( 'Longitude, ex. 8.7386', 'sailingloc-page-annonce' ); ?>" style="width:12em" aria-label="<?php esc_attr_e( 'Longitude du port', 'sailingloc-page-annonce' ); ?>">
+				<input type="text" id="sailingloc-port-latitude" name="sailingloc_port_latitude" value="<?php echo esc_attr( (string) get_term_meta( $term->term_id, self::META_LATITUDE, true ) ); ?>" inputmode="decimal" placeholder="<?php esc_attr_e( 'Latitude, ex. 41.9192', 'sailingloc-page-annonce' ); ?>" style="width:12em" aria-label="<?php esc_attr_e( 'Latitude du port', 'sailingloc-page-annonce' ); ?>">
+				<input type="text" name="sailingloc_port_longitude" value="<?php echo esc_attr( (string) get_term_meta( $term->term_id, self::META_LONGITUDE, true ) ); ?>" inputmode="decimal" placeholder="<?php esc_attr_e( 'Longitude, ex. 8.7386', 'sailingloc-page-annonce' ); ?>" style="width:12em" aria-label="<?php esc_attr_e( 'Longitude du port', 'sailingloc-page-annonce' ); ?>">
 				<p class="description"><?php echo esc_html( self::help() ); ?></p>
 			</td>
 		</tr>
@@ -213,8 +213,8 @@ final class Sailingloc_Annonce_Ports {
 			return;
 		}
 
-		$latitude  = self::coordinate( isset( $_POST['icademie_port_latitude'] ) ? wp_unslash( $_POST['icademie_port_latitude'] ) : '', 90 ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nombre vérifié.
-		$longitude = self::coordinate( isset( $_POST['icademie_port_longitude'] ) ? wp_unslash( $_POST['icademie_port_longitude'] ) : '', 180 ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nombre vérifié.
+		$latitude  = self::coordinate( isset( $_POST['sailingloc_port_latitude'] ) ? wp_unslash( $_POST['sailingloc_port_latitude'] ) : '', 90 ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nombre vérifié.
+		$longitude = self::coordinate( isset( $_POST['sailingloc_port_longitude'] ) ? wp_unslash( $_POST['sailingloc_port_longitude'] ) : '', 180 ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nombre vérifié.
 		// phpcs:enable
 
 		if ( '' !== $latitude && '' !== $longitude ) {

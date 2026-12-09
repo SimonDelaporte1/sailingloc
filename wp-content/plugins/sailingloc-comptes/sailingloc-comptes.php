@@ -27,7 +27,7 @@ final class Sailingloc_Comptes {
 	const VERSION = '1.0.0';
 
 	/** Option : règles de réécriture à régénérer (nouveau point d'accès du compte). */
-	const FLUSH_OPTION = 'icademie_comptes_flush';
+	const FLUSH_OPTION = 'sailingloc_comptes_flush';
 
 	/**
 	 * Branche l'extension.
