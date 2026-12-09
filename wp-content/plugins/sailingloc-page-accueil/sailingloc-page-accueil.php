@@ -26,7 +26,7 @@ require_once __DIR__ . '/includes/class-sailingloc-page-accueil-zones.php';
  * Le bloc « Page d'accueil » (icademie/page-accueil) affiche tout le contenu de la page, du
  * bandeau de recherche à la newsletter : zones 2 à 10 des zonings. L'en-tête et le pied de page
  * (zones 1 et 11, communs à tout le site) sont ceux du thème, ou ceux de
- * l'extension « Icademie – En-tête et pied de page » qui les remplace.
+ * l'extension « SailingLoc – En-tête et pied de page » qui les remplace.
  *
  * La page d'accueil du site utilise automatiquement le modèle « Page d'accueil SailingLoc »
  * (en-tête du thème, ce bloc, pied de page du thème), que l'accueil affiche les derniers articles
@@ -47,10 +47,10 @@ final class Sailingloc_Page_Accueil {
 	const TEMPLATE_SLUG = 'icademie-page-accueil';
 
 	/** Poignée commune de la feuille de styles et du script. */
-	const HANDLE = 'icademie-page-accueil';
+	const HANDLE = 'sailingloc-page-accueil';
 
 	/** Avis affiché une fois après l'activation. */
-	const NOTICE_TRANSIENT = 'icademie_page_accueil_activation';
+	const NOTICE_TRANSIENT = 'sailingloc_page_accueil_activation';
 
 	/**
 	 * Polices de la charte graphique, hébergées avec l'extension (pas d'appel à Google Fonts) :
@@ -82,7 +82,7 @@ final class Sailingloc_Page_Accueil {
 	 * Feuille des polices (règles @font-face seules), commune aux extensions des pages et de
 	 * l'en-tête : chaque police n'est déclarée qu'une fois par page.
 	 */
-	const FONTS_HANDLE = 'icademie-polices';
+	const FONTS_HANDLE = 'sailingloc-polices';
 
 	/** Caractères des fichiers de polices (sous-ensemble « latin » de Google Fonts). */
 	const FONT_RANGE = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
@@ -272,7 +272,7 @@ final class Sailingloc_Page_Accueil {
 
 		return sprintf(
 			'<div %1$s>%2$s</div>',
-			get_block_wrapper_attributes( array( 'class' => 'icademie-accueil' ) ),
+			get_block_wrapper_attributes( array( 'class' => 'sailingloc-accueil' ) ),
 			$html
 		);
 	}
@@ -281,14 +281,14 @@ final class Sailingloc_Page_Accueil {
 	 * Vide le cache de la page d'accueil, pour que les visiteurs voient tout de suite le changement.
 	 *
 	 * Avec WP Super Cache (extension du site), seule l'adresse de l'accueil est vidée. Une autre
-	 * extension de cache peut se brancher sur l'action « icademie_page_accueil_vider_cache ».
+	 * extension de cache peut se brancher sur l'action « sailingloc_page_accueil_vider_cache ».
 	 */
 	public static function clear_page_cache() {
 		if ( function_exists( 'wpsc_delete_url_cache' ) ) {
 			wpsc_delete_url_cache( trailingslashit( home_url() ) );
 		}
 
-		do_action( 'icademie_page_accueil_vider_cache' );
+		do_action( 'sailingloc_page_accueil_vider_cache' );
 	}
 
 	/**
@@ -419,7 +419,7 @@ final class Sailingloc_Page_Accueil {
 		}
 
 		return sprintf(
-			'<svg class="icademie-accueil__icon" width="%1$d" height="%1$d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%2$s</svg>',
+			'<svg class="sailingloc-accueil__icon" width="%1$d" height="%1$d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%2$s</svg>',
 			(int) $size,
 			$paths[ $name ]
 		);
@@ -435,7 +435,7 @@ final class Sailingloc_Page_Accueil {
 	 * @return string SVG décoratif.
 	 */
 	public static function hero_illustration() {
-		return '<svg class="icademie-accueil__illustration" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
+		return '<svg class="sailingloc-accueil__illustration" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
 			. '<rect width="1440" height="560" fill="#d4e1e8"/>'
 			. '<path d="M0 214 120 196 250 210 380 188 470 204V340H0z" fill="#f1eee6"/>'
 			. '<path d="M1010 200 1120 184 1250 198 1360 180 1440 190V340H1010z" fill="#f1eee6"/>'
@@ -454,7 +454,7 @@ final class Sailingloc_Page_Accueil {
 	 * @return string SVG décoratif.
 	 */
 	public static function owner_illustration() {
-		return '<svg class="icademie-accueil__illustration" viewBox="0 0 480 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
+		return '<svg class="sailingloc-accueil__illustration" viewBox="0 0 480 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
 			. '<rect width="480" height="260" fill="#dce5ea"/>'
 			. '<path d="M0 150h480v30H0z" fill="#b9a98c"/>'
 			. '<path d="M0 180h480v80H0z" fill="#3f6c87"/>'

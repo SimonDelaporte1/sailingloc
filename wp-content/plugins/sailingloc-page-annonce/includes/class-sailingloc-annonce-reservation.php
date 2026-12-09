@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Réservation depuis le module de la fiche annonce.
  *
- * Les dates sont celles de l'extension « Icademie – Dates de début et de fin » (mêmes champs,
+ * Les dates sont celles de l'extension « SailingLoc – Dates de début et de fin » (mêmes champs,
  * même calcul : prix par jour × nombre de jours, début et fin compris). Cette classe ajoute :
  * - les jours déjà réservés : dates des commandes du bateau en cours, terminées ou en attente de
  *   paiement par virement (en cours, terminée, en attente) ; une réservation qui chevauche ces jours,
@@ -24,10 +24,10 @@ defined( 'ABSPATH' ) || exit;
 final class Sailingloc_Annonce_Reservation {
 
 	/** Champ caché du module de réservation (passage direct à la commande). */
-	const MARKER = 'icademie_reserver';
+	const MARKER = 'sailingloc_reserver';
 
 	/** Clé du nombre de passagers dans un article du panier. */
-	const CART_PASSENGERS = 'icademie_passagers';
+	const CART_PASSENGERS = 'sailingloc_passagers';
 
 	/** Taux des frais de service. */
 	const FEE_RATE = 0.10;
@@ -74,7 +74,7 @@ final class Sailingloc_Annonce_Reservation {
 		 *
 		 * @param string[] $statuses États, sans « wc- ».
 		 */
-		return (array) apply_filters( 'icademie_annonce_etats_reserves', array( 'processing', 'completed', 'on-hold' ) );
+		return (array) apply_filters( 'sailingloc_annonce_etats_reserves', array( 'processing', 'completed', 'on-hold' ) );
 	}
 
 	/**
@@ -92,7 +92,7 @@ final class Sailingloc_Annonce_Reservation {
 	 */
 	public static function booked_periods( $product_id ) {
 		$product_id = (int) $product_id;
-		$key        = 'icademie_reserve_' . $product_id . '_' . md5( (string) get_option( self::VERSION_OPTION, '0' ) . implode( ',', self::blocking_statuses() ) );
+		$key        = 'sailingloc_reserve_' . $product_id . '_' . md5( (string) get_option( self::VERSION_OPTION, '0' ) . implode( ',', self::blocking_statuses() ) );
 		$periods    = get_transient( $key );
 
 		if ( is_array( $periods ) ) {
@@ -267,8 +267,8 @@ final class Sailingloc_Annonce_Reservation {
 			return $passed;
 		}
 
-		$start = self::clean_date( self::posted( 'icademie_date_debut' ) );
-		$end   = self::clean_date( self::posted( 'icademie_date_fin' ) );
+		$start = self::clean_date( self::posted( 'sailingloc_date_debut' ) );
+		$end   = self::clean_date( self::posted( 'sailingloc_date_fin' ) );
 
 		if ( '' !== $start && '' !== $end && ! self::is_available( $product_id, $start, $end ) ) {
 			wc_add_notice( __( 'Ce bateau est déjà réservé sur une partie de ces dates. Choisissez d\'autres dates dans le calendrier des disponibilités.', 'sailingloc-page-annonce' ), 'error' );
@@ -297,11 +297,11 @@ final class Sailingloc_Annonce_Reservation {
 		}
 
 		foreach ( WC()->cart->get_cart() as $item ) {
-			if ( (int) $item['product_id'] !== (int) $product_id || empty( $item['icademie_dates'] ) ) {
+			if ( (int) $item['product_id'] !== (int) $product_id || empty( $item['sailingloc_dates'] ) ) {
 				continue;
 			}
 
-			if ( $start <= $item['icademie_dates']['fin'] && $end >= $item['icademie_dates']['debut'] ) {
+			if ( $start <= $item['sailingloc_dates']['fin'] && $end >= $item['sailingloc_dates']['debut'] ) {
 				return true;
 			}
 		}
@@ -351,7 +351,7 @@ final class Sailingloc_Annonce_Reservation {
 		 *
 		 * @param float $rate Taux.
 		 */
-		return max( 0, (float) apply_filters( 'icademie_annonce_taux_frais_service', self::FEE_RATE ) );
+		return max( 0, (float) apply_filters( 'sailingloc_annonce_taux_frais_service', self::FEE_RATE ) );
 	}
 
 	/**
@@ -363,7 +363,7 @@ final class Sailingloc_Annonce_Reservation {
 		$base = 0.0;
 
 		foreach ( $cart->get_cart() as $item ) {
-			if ( ! empty( $item['icademie_dates'] ) && isset( $item['line_subtotal'] ) ) {
+			if ( ! empty( $item['sailingloc_dates'] ) && isset( $item['line_subtotal'] ) ) {
 				$base += (float) $item['line_subtotal'];
 			}
 		}
@@ -414,13 +414,13 @@ final class Sailingloc_Annonce_Reservation {
 		}
 
 		foreach ( WC()->cart->get_cart() as $item ) {
-			if ( empty( $item['icademie_dates'] ) ) {
+			if ( empty( $item['sailingloc_dates'] ) ) {
 				continue;
 			}
 
-			if ( ! self::is_available( (int) $item['product_id'], $item['icademie_dates']['debut'], $item['icademie_dates']['fin'] ) ) {
+			if ( ! self::is_available( (int) $item['product_id'], $item['sailingloc_dates']['debut'], $item['sailingloc_dates']['fin'] ) ) {
 				$errors->add(
-					'icademie_indisponible',
+					'sailingloc_indisponible',
 					sprintf(
 						/* translators: %s: nom du bateau. */
 						__( '« %s » vient d\'être réservé sur une partie de vos dates. Retirez-le du panier et choisissez d\'autres dates.', 'sailingloc-page-annonce' ),

@@ -24,11 +24,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$icademie_avatar = Sailingloc_Habillage_Vendeurs::avatar_with_alt( (string) $avatar, (string) $shop_name );
+$sailingloc_avatar = Sailingloc_Habillage_Vendeurs::avatar_with_alt( (string) $avatar, (string) $shop_name );
 ?>
 <div class="vendor_list">
 	<div class="vendor_list_avatar">
-		<a href="<?php echo esc_url( $shop_link ); ?>" tabindex="-1" aria-hidden="true"><?php echo wp_kses_post( $icademie_avatar ); ?></a>
+		<a href="<?php echo esc_url( $shop_link ); ?>" tabindex="-1" aria-hidden="true"><?php echo wp_kses_post( $sailingloc_avatar ); ?></a>
 	</div>
 	<div class="vendor_list_info">
 		<h3 class="vendor_list--shop-name">

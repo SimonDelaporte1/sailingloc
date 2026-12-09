@@ -1,16 +1,16 @@
 /**
- * Icademie – Page d'accueil : reprise des dates de la recherche sur la fiche du bateau.
+ * SailingLoc – Page d'accueil : reprise des dates de la recherche sur la fiche du bateau.
  *
  * - Résultats de recherche (boutique, catégories) : les dates de l'adresse (?depart=…&retour=…)
  *   sont gardées le temps de la visite (stockage de session du navigateur, sans cookie).
  * - Fiche d'un bateau : si les champs « Date de début » et « Date de fin » de l'extension
- *   « Icademie – Dates de début et de fin » sont vides, ils reçoivent ces dates. Le visiteur peut
+ *   « SailingLoc – Dates de début et de fin » sont vides, ils reçoivent ces dates. Le visiteur peut
  *   toujours les changer avant d'ajouter le bateau au panier.
  */
 ( function () {
 	'use strict';
 
-	var KEY = 'icademie-recherche-dates';
+	var KEY = 'sailingloc-recherche-dates';
 	var DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 	function read() {
@@ -38,8 +38,8 @@
 		write( { depart: depart, retour: DATE.test( retour ) ? retour : '' } );
 	}
 
-	var start = document.querySelector( 'input[name="icademie_date_debut"]' );
-	var end = document.querySelector( 'input[name="icademie_date_fin"]' );
+	var start = document.querySelector( 'input[name="sailingloc_date_debut"]' );
+	var end = document.querySelector( 'input[name="sailingloc_date_fin"]' );
 
 	// Pas de champs de dates, ou dates déjà saisies (par exemple après une erreur d'ajout au panier).
 	if ( ! start || ! end || start.value || end.value ) {

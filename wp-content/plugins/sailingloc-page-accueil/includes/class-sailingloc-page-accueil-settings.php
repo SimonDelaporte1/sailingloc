@@ -46,7 +46,7 @@ final class Sailingloc_Page_Accueil_Settings {
 	 * @return string
 	 */
 	public static function url( $section = '' ) {
-		return admin_url( 'options-general.php?page=' . self::PAGE ) . ( $section ? '#icademie-accueil-' . $section : '' );
+		return admin_url( 'options-general.php?page=' . self::PAGE ) . ( $section ? '#sailingloc-accueil-' . $section : '' );
 	}
 
 	/**
@@ -352,14 +352,14 @@ final class Sailingloc_Page_Accueil_Settings {
 
 		foreach ( self::sections() as $section_id => $section ) {
 			add_settings_section(
-				'icademie-accueil-' . $section_id,
+				'sailingloc-accueil-' . $section_id,
 				$section['title'],
 				array( __CLASS__, 'render_section' ),
 				self::PAGE,
 				array(
 					'description'    => $section['description'],
 					// Ancre visée par les liens « à compléter » affichés sur l'accueil aux administrateurs.
-					'before_section' => '<div id="icademie-accueil-' . $section_id . '" class="icademie-accueil-settings__section">',
+					'before_section' => '<div id="sailingloc-accueil-' . $section_id . '" class="sailingloc-accueil-settings__section">',
 					'after_section'  => '</div>',
 				)
 			);
@@ -372,7 +372,7 @@ final class Sailingloc_Page_Accueil_Settings {
 					esc_html( $row['label'] ),
 					array( __CLASS__, 'render_row' ),
 					self::PAGE,
-					'icademie-accueil-' . $section_id,
+					'sailingloc-accueil-' . $section_id,
 					array(
 						'key'       => $key,
 						'row'       => $row,
@@ -391,7 +391,7 @@ final class Sailingloc_Page_Accueil_Settings {
 	 * @return string
 	 */
 	private static function field_id( $key ) {
-		return 'icademie-accueil-' . str_replace( '_', '-', $key );
+		return 'sailingloc-accueil-' . str_replace( '_', '-', $key );
 	}
 
 	/**
@@ -400,7 +400,7 @@ final class Sailingloc_Page_Accueil_Settings {
 	 * @param array $args Arguments de la section.
 	 */
 	public static function render_section( $args ) {
-		if ( 'icademie-accueil-produits' === $args['id'] ) {
+		if ( 'sailingloc-accueil-produits' === $args['id'] ) {
 			self::render_products_help();
 			return;
 		}
@@ -460,10 +460,10 @@ final class Sailingloc_Page_Accueil_Settings {
 			return;
 		}
 
-		echo '<div class="icademie-accueil-settings__group">';
+		echo '<div class="sailingloc-accueil-settings__group">';
 
 		foreach ( $row['fields'] as $key => $field ) {
-			printf( '<div class="icademie-accueil-settings__subfield icademie-accueil-settings__subfield--%s">', esc_attr( $field['type'] ) );
+			printf( '<div class="sailingloc-accueil-settings__subfield sailingloc-accueil-settings__subfield--%s">', esc_attr( $field['type'] ) );
 			self::render_control( $key, $field, true );
 			echo '</div>';
 		}
@@ -532,12 +532,12 @@ final class Sailingloc_Page_Accueil_Settings {
 	public static function media_field( $name, $image_id, $label = '' ) {
 		$preview = $image_id ? wp_get_attachment_image( $image_id, 'medium', false, array( 'style' => 'max-width:200px;height:auto;display:block' ) ) : '';
 		?>
-		<div class="icademie-accueil-media" data-icademie-media>
+		<div class="sailingloc-accueil-media" data-sailingloc-media>
 			<?php if ( '' !== $label ) : ?>
-				<span class="icademie-accueil-media__label"><?php echo esc_html( $label ); ?></span><br>
+				<span class="sailingloc-accueil-media__label"><?php echo esc_html( $label ); ?></span><br>
 			<?php endif; ?>
 			<input type="hidden" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $image_id ? (string) $image_id : '' ); ?>" data-media-input>
-			<div class="icademie-accueil-media__preview" data-media-preview style="margin:4px 0 8px"><?php echo $preview; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Image produite par WordPress. ?></div>
+			<div class="sailingloc-accueil-media__preview" data-media-preview style="margin:4px 0 8px"><?php echo $preview; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Image produite par WordPress. ?></div>
 			<button type="button" class="button" data-media-choose data-title="<?php esc_attr_e( 'Choisir une image', 'sailingloc-page-accueil' ); ?>" data-button="<?php esc_attr_e( 'Utiliser cette image', 'sailingloc-page-accueil' ); ?>"><?php esc_html_e( 'Choisir une image', 'sailingloc-page-accueil' ); ?></button>
 			<button type="button" class="button-link button-link-delete" data-media-remove style="margin-left:8px"<?php echo $image_id ? '' : ' hidden'; ?>><?php esc_html_e( 'Retirer l\'image', 'sailingloc-page-accueil' ); ?></button>
 		</div>
@@ -718,12 +718,12 @@ final class Sailingloc_Page_Accueil_Settings {
 
 		wp_add_inline_style(
 			'common',
-			'.icademie-accueil-settings__group{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-start}'
-			. '.icademie-accueil-settings__subfield{flex:1 1 220px;min-width:0}'
+			'.sailingloc-accueil-settings__group{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-start}'
+			. '.sailingloc-accueil-settings__subfield{flex:1 1 220px;min-width:0}'
 			// L'adresse d'un lien sur sa propre ligne, en entier : elle doit pouvoir être relue.
-			. '.icademie-accueil-settings__subfield--url{flex-basis:100%}'
-			. '.icademie-accueil-settings__subfield input[type=text]{width:100%}'
-			. '.icademie-accueil-settings__section{margin-top:8px;padding-top:4px;border-top:1px solid #dcdcde}'
+			. '.sailingloc-accueil-settings__subfield--url{flex-basis:100%}'
+			. '.sailingloc-accueil-settings__subfield input[type=text]{width:100%}'
+			. '.sailingloc-accueil-settings__section{margin-top:8px;padding-top:4px;border-top:1px solid #dcdcde}'
 		);
 	}
 
@@ -733,7 +733,7 @@ final class Sailingloc_Page_Accueil_Settings {
 	public static function enqueue_media_script() {
 		wp_enqueue_media();
 		wp_enqueue_script(
-			'icademie-page-accueil-admin',
+			'sailingloc-page-accueil-admin',
 			plugins_url( 'assets/admin.js', Sailingloc_Page_Accueil::FILE ),
 			array( 'jquery' ),
 			Sailingloc_Page_Accueil::VERSION,

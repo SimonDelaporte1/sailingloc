@@ -1,5 +1,5 @@
 /**
- * Icademie – Avis sur les produits : notes détaillées et aperçu du formulaire d'avis.
+ * SailingLoc – Avis sur les produits : notes détaillées et aperçu du formulaire d'avis.
  *
  * Notes obligatoires : à l'envoi, chaque critère sans note est signalé par un message sous le
  * critère (à la place de la bulle du navigateur), et le premier reçoit le focus. Sans ce script,
@@ -14,7 +14,7 @@
 ( function () {
 	'use strict';
 
-	document.querySelectorAll( '[data-icademie-criteres]' ).forEach( function ( box ) {
+	document.querySelectorAll( '[data-sailingloc-criteres]' ).forEach( function ( box ) {
 		var form = box.closest( 'form' );
 		var groups = box.querySelectorAll( '[data-critere]' );
 
@@ -24,7 +24,7 @@
 
 		function check( group, show ) {
 			var ok = !! group.querySelector( 'input:checked' );
-			var error = group.querySelector( '.icademie-avis-critere__erreur' );
+			var error = group.querySelector( '.sailingloc-avis-critere__erreur' );
 
 			if ( ok || show ) {
 				error.textContent = ok ? '' : error.getAttribute( 'data-erreur' );
@@ -89,7 +89,7 @@
 
 	/* Aperçu de l'avis avant publication. */
 
-	var texts = window.icademieAvisApercu;
+	var texts = window.sailinglocAvisApercu;
 
 	if ( ! texts ) {
 		return;
@@ -128,7 +128,7 @@
 		}
 
 		function row( list, label, value ) {
-			var item = element( 'div', 'icademie-avis-apercu__ligne' );
+			var item = element( 'div', 'sailingloc-avis-apercu__ligne' );
 
 			item.appendChild( element( 'dt', '', label ) );
 			item.appendChild( element( 'dd', '', value ) );
@@ -155,21 +155,21 @@
 			var groups = form.querySelectorAll( '[data-critere]' );
 			var parent = form.querySelector( '[name="comment_parent"]' );
 			var isReply = parent && parent.value && '0' !== parent.value;
-			var list = element( 'dl', 'icademie-avis-apercu__liste' );
-			var heading = element( 'p', 'icademie-avis-apercu__titre', texts.title );
-			var actions = element( 'p', 'icademie-avis-apercu__actions' );
-			var edit = element( 'button', 'icademie-avis-apercu__modifier', texts.edit );
-			var publish = element( 'button', 'icademie-avis-apercu__publier wp-element-button', texts.publish );
+			var list = element( 'dl', 'sailingloc-avis-apercu__liste' );
+			var heading = element( 'p', 'sailingloc-avis-apercu__titre', texts.title );
+			var actions = element( 'p', 'sailingloc-avis-apercu__actions' );
+			var edit = element( 'button', 'sailingloc-avis-apercu__modifier', texts.edit );
+			var publish = element( 'button', 'sailingloc-avis-apercu__publier wp-element-button', texts.publish );
 
 			close( false );
 
-			panel = element( 'div', 'icademie-avis-apercu' );
+			panel = element( 'div', 'sailingloc-avis-apercu' );
 			panel.setAttribute( 'role', 'region' );
-			panel.setAttribute( 'aria-labelledby', form.id ? form.id + '-apercu-titre' : 'icademie-avis-apercu-titre' );
+			panel.setAttribute( 'aria-labelledby', form.id ? form.id + '-apercu-titre' : 'sailingloc-avis-apercu-titre' );
 			heading.id = panel.getAttribute( 'aria-labelledby' );
 			heading.tabIndex = -1;
 			panel.appendChild( heading );
-			panel.appendChild( element( 'p', 'icademie-avis-apercu__intro', texts.intro + ( texts.moderation ? ' ' + texts.moderation : '' ) ) );
+			panel.appendChild( element( 'p', 'sailingloc-avis-apercu__intro', texts.intro + ( texts.moderation ? ' ' + texts.moderation : '' ) ) );
 
 			if ( ! isReply && rating && rating.value ) {
 				var option = rating.options[ rating.selectedIndex ];
@@ -199,8 +199,8 @@
 			}
 
 			panel.appendChild( list );
-			panel.appendChild( element( 'p', 'icademie-avis-apercu__texte-titre', texts.text ) );
-			panel.appendChild( element( 'blockquote', 'icademie-avis-apercu__texte', comment.value.trim() ) );
+			panel.appendChild( element( 'p', 'sailingloc-avis-apercu__texte-titre', texts.text ) );
+			panel.appendChild( element( 'blockquote', 'sailingloc-avis-apercu__texte', comment.value.trim() ) );
 
 			edit.type = 'button';
 			publish.type = 'button';

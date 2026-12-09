@@ -2,15 +2,15 @@
 /**
  * The template for displaying the Product edit form
  *
- * Version Icademie : ce fichier remplace wc-vendors/templates/dashboard/product-edit.php
+ * Version SailingLoc : ce fichier remplace wc-vendors/templates/dashboard/product-edit.php
  * (chargé par sailingloc-formulaire-vendeur.php). Modifier le formulaire vendeur ici.
  * Changements par rapport au template de WC Vendors :
  *  - type de produit imposé (simple + virtuel), plus de choix pour le vendeur ;
  *  - prix de vente placé juste sous le nom du produit, sans les champs « De » / « À »
  *    (retirés par des filtres dans sailingloc-formulaire-vendeur.php) ;
  *  - encart « Général » supprimé ;
- *  - conditions de location sous le prix (action « icademie_formulaire_vendeur_conditions »,
- *    remplie par l'extension « Icademie – Page annonce »).
+ *  - conditions de location sous le prix (action « sailingloc_formulaire_vendeur_conditions »,
+ *    remplie par l'extension « SailingLoc – Page annonce »).
  *
  * Basé sur le template WC Vendors 2.7.3 :
  * @version 2.6.5 - Fix security issues.
@@ -62,8 +62,8 @@ $post_status               = ( isset( $product ) && null !== $product ) ? $post_
             <?php WCV_Product_Form::prices( $object_id ); ?>
             <?php do_action( 'wcv_after_product_prices', $object_id ); ?>
         </div>
-        <!-- Conditions de location (caution, annulation, embarquement, débarquement, permis, carburant) : extension « Icademie – Page annonce » -->
-        <?php do_action( 'icademie_formulaire_vendeur_conditions', $object_id ); ?>
+        <!-- Conditions de location (caution, annulation, embarquement, débarquement, permis, carburant) : extension « SailingLoc – Page annonce » -->
+        <?php do_action( 'sailingloc_formulaire_vendeur_conditions', $object_id ); ?>
         <!-- Product Description -->
         <?php WCV_Product_Form::description( $object_id, $product_description ); ?>
         <!-- Product Short Description -->

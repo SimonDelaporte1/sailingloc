@@ -1,5 +1,5 @@
 /**
- * Icademie – Page catégorie : recherche, filtres, tri, photos des cartes, « Afficher plus » et
+ * SailingLoc – Page catégorie : recherche, filtres, tri, photos des cartes, « Afficher plus » et
  * « Lire la suite ».
  *
  * Amélioration progressive : sans ce script, la recherche et les filtres restent affichés dans la
@@ -10,7 +10,7 @@
 ( function () {
 	'use strict';
 
-	var root = document.querySelector( '.icademie-categorie' );
+	var root = document.querySelector( '.sailingloc-categorie' );
 
 	// Panneaux : élément <dialog> du navigateur (fenêtre modale, touche Échap, focus gardé).
 	if ( ! root || 'function' !== typeof window.HTMLDialogElement ) {
@@ -76,7 +76,7 @@
 		}
 
 		var body = dialog.querySelector( '[data-dialog-body]' );
-		var marker = document.createComment( 'icademie-categorie' );
+		var marker = document.createComment( 'sailingloc-categorie' );
 
 		dialogs.push( dialog );
 
@@ -87,7 +87,7 @@
 
 			content.parentNode.insertBefore( marker, content );
 			body.appendChild( content );
-			document.documentElement.classList.add( 'icademie-categorie-panneau' );
+			document.documentElement.classList.add( 'sailingloc-categorie-panneau' );
 			dialog.showModal();
 		}
 
@@ -97,7 +97,7 @@
 				marker.parentNode.removeChild( marker );
 			}
 
-			document.documentElement.classList.remove( 'icademie-categorie-panneau' );
+			document.documentElement.classList.remove( 'sailingloc-categorie-panneau' );
 
 			if ( ! opener.hidden && opener.offsetParent ) {
 				opener.focus();
@@ -349,8 +349,8 @@
 			}
 
 			if ( track ) {
-				track.style.setProperty( '--icademie-de', ( 100 * a / last ) + '%' );
-				track.style.setProperty( '--icademie-a', ( 100 * b / last ) + '%' );
+				track.style.setProperty( '--sailingloc-de', ( 100 * a / last ) + '%' );
+				track.style.setProperty( '--sailingloc-a', ( 100 * b / last ) + '%' );
 			}
 
 			// Poignées au même endroit, dans la moitié droite : celle du minimum passe dessus.
@@ -544,7 +544,7 @@
 				} )
 				.then( function ( html ) {
 					var page = new window.DOMParser().parseFromString( html, 'text/html' );
-					var items = page.querySelectorAll( '.icademie-categorie [data-results-list] > li' );
+					var items = page.querySelectorAll( '.sailingloc-categorie [data-results-list] > li' );
 					var first = null;
 
 					if ( ! items.length ) {
@@ -560,7 +560,7 @@
 					} );
 
 					var to = ( Number( more.dataset.to ) || 0 ) + items.length;
-					var following = page.querySelector( '.icademie-categorie [data-more-link]' );
+					var following = page.querySelector( '.sailingloc-categorie [data-more-link]' );
 
 					more.dataset.to = String( to );
 					status.textContent = format( to );
@@ -580,7 +580,7 @@
 					}
 
 					// Le premier bateau ajouté reçoit le focus : la lecture continue là.
-					var title = first.querySelector( '.icademie-categorie__card-title a' );
+					var title = first.querySelector( '.sailingloc-categorie__card-title a' );
 
 					if ( title ) {
 						title.focus( { preventScroll: true } );

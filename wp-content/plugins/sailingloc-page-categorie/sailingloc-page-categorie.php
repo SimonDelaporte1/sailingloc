@@ -24,7 +24,7 @@ require_once __DIR__ . '/includes/class-sailingloc-page-categorie-view.php';
  * Le bloc « Page catégorie » (icademie/page-categorie) affiche tout le contenu de la page, du fil
  * d'Ariane au maillage interne : zones 2 à 10 des zonings. L'en-tête et le pied de page (zones 1
  * et 11, communs à tout le site) sont ceux du thème, ou ceux de
- * l'extension « Icademie – En-tête et pied de page » qui les remplace.
+ * l'extension « SailingLoc – En-tête et pied de page » qui les remplace.
  *
  * Les pages des catégories de produits, la boutique et les résultats de la recherche de produits
  * utilisent automatiquement le modèle « Liste de bateaux SailingLoc » (en-tête du thème, ce bloc,
@@ -46,13 +46,13 @@ final class Sailingloc_Page_Categorie {
 	const TEMPLATE_SLUG = 'icademie-page-categorie';
 
 	/** Poignée commune de la feuille de styles et du script. */
-	const HANDLE = 'icademie-page-categorie';
+	const HANDLE = 'sailingloc-page-categorie';
 
 	/** Bateaux par page : des lignes complètes sur 3 colonnes (ordinateur) et 1 colonne (smartphone). */
 	const PER_PAGE = 9;
 
 	/** Avis affiché une fois après l'activation. */
-	const NOTICE_TRANSIENT = 'icademie_page_categorie_activation';
+	const NOTICE_TRANSIENT = 'sailingloc_page_categorie_activation';
 
 	/** Anciennes adresses de la boutique (page renommée), redirigées vers l'adresse actuelle. */
 	const OLD_PATHS_OPTION = 'icademie_page_categorie_anciennes_adresses';
@@ -71,7 +71,7 @@ final class Sailingloc_Page_Categorie {
 	 */
 	public static function boot_component( $components ) {
 		$components[] = array(
-			'selector' => '.icademie-categorie',
+			'selector' => '.sailingloc-categorie',
 			'dialog'   => true,
 			'reveal'   => array( '[data-search-open]', '[data-filters-open]' ),
 		);
@@ -96,7 +96,7 @@ final class Sailingloc_Page_Categorie {
 		add_filter( 'woocommerce_get_breadcrumb', array( 'Sailingloc_Page_Categorie_View', 'filters_breadcrumb' ) );
 		add_filter( 'document_title_parts', array( 'Sailingloc_Page_Categorie_View', 'document_title_parts' ) );
 		// Présentation « avec script » dès l'affichage (script de démarrage de l'en-tête du site).
-		add_filter( 'icademie_entete_pied_premier_affichage', array( __CLASS__, 'boot_component' ) );
+		add_filter( 'sailingloc_entete_pied_premier_affichage', array( __CLASS__, 'boot_component' ) );
 		add_filter( 'wpseo_title', array( 'Sailingloc_Page_Categorie_View', 'seo_title' ) );
 		add_filter( 'wpseo_opengraph_title', array( 'Sailingloc_Page_Categorie_View', 'seo_title' ) );
 		// Boutique renommée (« /boutique/ » devenue « /location/ ») : les anciennes adresses redirigées,
@@ -284,7 +284,7 @@ final class Sailingloc_Page_Categorie {
 		 *
 		 * @param int $per_page 9 par défaut (3 lignes de 3 sur ordinateur, 9 de 1 sur smartphone).
 		 */
-		return max( 1, (int) apply_filters( 'icademie_page_categorie_par_page', self::PER_PAGE ) );
+		return max( 1, (int) apply_filters( 'sailingloc_page_categorie_par_page', self::PER_PAGE ) );
 	}
 
 	/**
@@ -323,7 +323,7 @@ final class Sailingloc_Page_Categorie {
 
 		return sprintf(
 			'<div %1$s>%2$s</div>',
-			get_block_wrapper_attributes( array( 'class' => 'icademie-categorie' ) ),
+			get_block_wrapper_attributes( array( 'class' => 'sailingloc-categorie' ) ),
 			$html
 		);
 	}
@@ -341,7 +341,7 @@ final class Sailingloc_Page_Categorie {
 	 * Vide le cache de la page d'une catégorie et de ses pages suivantes.
 	 *
 	 * Avec WP Super Cache (extension du site). Une autre extension de cache peut se brancher sur
-	 * l'action « icademie_page_categorie_vider_cache ».
+	 * l'action « sailingloc_page_categorie_vider_cache ».
 	 *
 	 * @param int $term_id Catégorie.
 	 */
@@ -358,7 +358,7 @@ final class Sailingloc_Page_Categorie {
 		 *
 		 * @param int $term_id Catégorie.
 		 */
-		do_action( 'icademie_page_categorie_vider_cache', (int) $term_id );
+		do_action( 'sailingloc_page_categorie_vider_cache', (int) $term_id );
 	}
 
 	/**
@@ -423,7 +423,7 @@ final class Sailingloc_Page_Categorie {
 			$url   = home_url( user_trailingslashit( $current . substr( $request, strlen( $old ) ) ) );
 			$query = isset( $_SERVER['QUERY_STRING'] ) ? (string) wp_unslash( $_SERVER['QUERY_STRING'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Repris tel quel dans l'adresse de redirection (même site).
 
-			wp_safe_redirect( '' !== $query ? $url . '?' . $query : $url, 301, 'Icademie - Page categorie' );
+			wp_safe_redirect( '' !== $query ? $url . '?' . $query : $url, 301, 'SailingLoc - Page categorie' );
 			exit;
 		}
 	}
@@ -555,7 +555,7 @@ final class Sailingloc_Page_Categorie {
 		}
 
 		return sprintf(
-			'<svg class="icademie-categorie__icon" width="%1$d" height="%1$d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%2$s</svg>',
+			'<svg class="sailingloc-categorie__icon" width="%1$d" height="%1$d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%2$s</svg>',
 			(int) $size,
 			$paths[ $name ]
 		);

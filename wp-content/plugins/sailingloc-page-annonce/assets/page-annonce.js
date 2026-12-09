@@ -1,5 +1,5 @@
 /**
- * Icademie – Page annonce : partage, photos, réservation, calendrier des disponibilités, listes
+ * SailingLoc – Page annonce : partage, photos, réservation, calendrier des disponibilités, listes
  * repliées, carte et bateaux similaires.
  *
  * Amélioration progressive : sans ce script, le module de réservation s'envoie normalement (champs de
@@ -10,7 +10,7 @@
 ( function () {
 	'use strict';
 
-	const root = document.querySelector( '.icademie-annonce' );
+	const root = document.querySelector( '.sailingloc-annonce' );
 
 	// Fenêtres : élément <dialog> du navigateur (fenêtre modale, touche Échap, focus gardé).
 	if ( ! root || 'function' !== typeof window.HTMLDialogElement ) {
@@ -106,7 +106,7 @@
 		} );
 
 		dialog.addEventListener( 'close', () => {
-			document.documentElement.classList.remove( 'icademie-annonce-panneau' );
+			document.documentElement.classList.remove( 'sailingloc-annonce-panneau' );
 
 			if ( options.onClose ) {
 				options.onClose();
@@ -129,7 +129,7 @@
 					options.onBeforeOpen();
 				}
 
-				document.documentElement.classList.add( 'icademie-annonce-panneau' );
+				document.documentElement.classList.add( 'sailingloc-annonce-panneau' );
 				dialog.showModal();
 
 				if ( options.onOpen ) {
@@ -153,7 +153,7 @@
 	initReadMore();
 	root.querySelectorAll( '[data-expand]' ).forEach( initExpand );
 	initReviewForm();
-	root.querySelectorAll( '.icademie-annonce__map[data-embed]' ).forEach( initMap );
+	root.querySelectorAll( '.sailingloc-annonce__map[data-embed]' ).forEach( initMap );
 	initSimilar();
 
 	// Changement de largeur (rotation, fenêtre agrandie) : nombre de mois, barre du bas, fenêtres.
@@ -175,7 +175,7 @@
 				bookingPanel.resize();
 			}
 
-			root.dispatchEvent( new CustomEvent( 'icademie-annonce-resize' ) );
+			root.dispatchEvent( new CustomEvent( 'sailingloc-annonce-resize' ) );
 		} ).observe( root );
 	}
 
@@ -603,7 +603,7 @@
 	function createCalendar( node, dates, options ) {
 		const status = options.status;
 		const labels = options.labels || node.dataset;
-		const prefix = options.prefix || 'icademie-annonce-mois-';
+		const prefix = options.prefix || 'sailingloc-annonce-mois-';
 		const booked = dates ? dates.booked : new Set( JSON.parse( labels.booked || '[]' ) );
 		const today = labels.today;
 		const first = today.slice( 0, 8 ) + '01';
@@ -640,9 +640,9 @@
 				const span = document.createElement( 'span' );
 				const sr = document.createElement( 'span' );
 
-				span.className = 'icademie-annonce__day ' + ( day < today ? 'is-past' : 'is-booked' );
+				span.className = 'sailingloc-annonce__day ' + ( day < today ? 'is-past' : 'is-booked' );
 				span.textContent = number;
-				sr.className = 'icademie-annonce__sr';
+				sr.className = 'sailingloc-annonce__sr';
 				sr.textContent = ', ' + ( day < today ? labels.labelPast : labels.labelBooked );
 				span.append( sr );
 				return span;
@@ -659,7 +659,7 @@
 			}
 
 			button.type = 'button';
-			button.className = 'icademie-annonce__day' + ( isSelected ? ' is-selected' : '' ) + ( day === today ? ' is-today' : '' );
+			button.className = 'sailingloc-annonce__day' + ( isSelected ? ' is-selected' : '' ) + ( day === today ? ' is-today' : '' );
 			button.dataset.day = day;
 			button.tabIndex = -1;
 			button.textContent = number;
@@ -677,10 +677,10 @@
 			const button = document.createElement( 'button' );
 
 			button.type = 'button';
-			button.className = 'icademie-annonce__round';
+			button.className = 'sailingloc-annonce__round';
 			button.disabled = disabled;
 			button.dataset.monthStep = String( delta );
-			button.innerHTML = '<svg class="icademie-annonce__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' + ( delta < 0 ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6' ) + '"/></svg>';
+			button.innerHTML = '<svg class="sailingloc-annonce__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' + ( delta < 0 ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6' ) + '"/></svg>';
 			button.setAttribute( 'aria-label', delta < 0 ? labels.labelPrev : labels.labelNext );
 			return button;
 		}
@@ -693,9 +693,9 @@
 			const id = prefix + start;
 			const date = parseDate( start );
 
-			wrapper.className = 'icademie-annonce__month';
-			head.className = 'icademie-annonce__month-head';
-			title.className = 'icademie-annonce__month-title';
+			wrapper.className = 'sailingloc-annonce__month';
+			head.className = 'sailingloc-annonce__month-head';
+			title.className = 'sailingloc-annonce__month-title';
 			title.id = id;
 			title.textContent = capitalize( monthTitle.format( date ) );
 
@@ -709,7 +709,7 @@
 				head.append( navButton( 1, monthAdd( start, count - 1 ) >= last ) );
 			}
 
-			table.className = 'icademie-annonce__days';
+			table.className = 'sailingloc-annonce__days';
 			table.setAttribute( 'aria-labelledby', id );
 
 			const headRow = table.createTHead().insertRow();
@@ -976,7 +976,7 @@
 	function initDatePicker( dates ) {
 		const source = root.querySelector( '[data-calendar]' );
 		const form = dates && dates.form;
-		const wrapper = form && form.querySelector( '.icademie-annonce__dates' );
+		const wrapper = form && form.querySelector( '.sailingloc-annonce__dates' );
 
 		if ( ! source || ! wrapper ) {
 			return;
@@ -990,23 +990,23 @@
 		const hint = document.createElement( 'p' );
 		const close = document.createElement( 'button' );
 		const months = document.createElement( 'div' );
-		const legend = root.querySelector( '.icademie-annonce__legend' );
+		const legend = root.querySelector( '.sailingloc-annonce__legend' );
 		let mode = 'start';
 		let opener = null;
 
-		picker.className = 'icademie-annonce__picker';
+		picker.className = 'sailingloc-annonce__picker';
 		picker.id = inputs.start.id + '-calendrier';
 		picker.hidden = true;
 		picker.setAttribute( 'role', 'dialog' );
 		picker.setAttribute( 'aria-label', form.dataset.pickerLabel );
-		head.className = 'icademie-annonce__picker-head';
-		hint.className = 'icademie-annonce__picker-hint';
+		head.className = 'sailingloc-annonce__picker-head';
+		hint.className = 'sailingloc-annonce__picker-hint';
 		hint.setAttribute( 'role', 'status' );
 		close.type = 'button';
-		close.className = 'icademie-annonce__close';
+		close.className = 'sailingloc-annonce__close';
 		close.setAttribute( 'aria-label', form.dataset.pickerClose );
-		close.innerHTML = '<svg class="icademie-annonce__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-		months.className = 'icademie-annonce__picker-months';
+		close.innerHTML = '<svg class="sailingloc-annonce__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+		months.className = 'sailingloc-annonce__picker-months';
 		head.append( hint, close );
 		picker.append( head, months );
 
@@ -1024,10 +1024,10 @@
 
 			// Nom du bouton : libellé du champ, puis date choisie (« Départ 5 déc. 2026 »).
 			label.id = label.id || input.id + '-libelle';
-			value.className = 'icademie-annonce__date-value';
+			value.className = 'sailingloc-annonce__date-value';
 			value.id = input.id + '-valeur';
 			button.type = 'button';
-			button.className = 'icademie-annonce__input icademie-annonce__date-button';
+			button.className = 'sailingloc-annonce__input sailingloc-annonce__date-button';
 			button.id = input.id;
 			button.dataset.dateButton = key;
 			button.setAttribute( 'aria-labelledby', label.id + ' ' + value.id );
@@ -1040,7 +1040,7 @@
 			}
 
 			button.append( value );
-			button.insertAdjacentHTML( 'beforeend', '<svg class="icademie-annonce__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>' );
+			button.insertAdjacentHTML( 'beforeend', '<svg class="sailingloc-annonce__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>' );
 			input.removeAttribute( 'id' );
 			input.hidden = true;
 			input.after( button );
@@ -1060,7 +1060,7 @@
 		const calendar = createCalendar( months, dates, {
 			status: hint,
 			labels: source.dataset,
-			prefix: 'icademie-annonce-choix-',
+			prefix: 'sailingloc-annonce-choix-',
 			count: () => 1,
 			active: () => ! picker.hidden,
 			mode: () => mode,
@@ -1077,7 +1077,7 @@
 			Object.keys( buttons ).forEach( ( key ) => {
 				const date = parseDate( inputs[ key ].value );
 
-				buttons[ key ].querySelector( '.icademie-annonce__date-value' ).textContent = date ? fieldDate.format( date ) : form.dataset.pickerEmpty;
+				buttons[ key ].querySelector( '.sailingloc-annonce__date-value' ).textContent = date ? fieldDate.format( date ) : form.dataset.pickerEmpty;
 				buttons[ key ].classList.toggle( 'is-empty', ! date );
 				buttons[ key ].setAttribute( 'aria-expanded', picker.hidden ? 'false' : 'true' );
 			} );
@@ -1158,7 +1158,7 @@
 			return null;
 		}
 
-		const marker = document.createComment( 'icademie-annonce-reservation' );
+		const marker = document.createComment( 'sailingloc-annonce-reservation' );
 		const panel = modal( dialog, {
 			onBeforeOpen() {
 				card.parentNode.insertBefore( marker, card );
@@ -1188,7 +1188,7 @@
 			const phone = isPhone();
 
 			bar.hidden = ! phone;
-			document.documentElement.classList.toggle( 'icademie-annonce-barre', phone );
+			document.documentElement.classList.toggle( 'sailingloc-annonce-barre', phone );
 
 			if ( ! phone ) {
 				panel.close();
@@ -1244,7 +1244,7 @@
 		} );
 
 		check();
-		root.addEventListener( 'icademie-annonce-resize', check );
+		root.addEventListener( 'sailingloc-annonce-resize', check );
 
 		// Police des titres ou images chargées plus tard : hauteur à revoir.
 		window.addEventListener( 'load', check );
@@ -1352,7 +1352,7 @@
 			iframe.title = map.dataset.title || '';
 			iframe.referrerPolicy = 'strict-origin-when-cross-origin';
 
-			map.querySelector( '.icademie-annonce__map-placeholder' ).hidden = true;
+			map.querySelector( '.sailingloc-annonce__map-placeholder' ).hidden = true;
 			map.append( iframe );
 			iframe.focus();
 		} );
@@ -1417,7 +1417,7 @@
 				frame = window.requestAnimationFrame( update );
 			}
 		}, { passive: true } );
-		root.addEventListener( 'icademie-annonce-resize', update );
+		root.addEventListener( 'sailingloc-annonce-resize', update );
 		update();
 
 		section.querySelectorAll( '[data-gallery]' ).forEach( initCardPhotos );

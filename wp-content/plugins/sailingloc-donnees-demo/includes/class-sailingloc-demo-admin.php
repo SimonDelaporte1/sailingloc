@@ -19,7 +19,7 @@ final class Sailingloc_Demo_Admin {
 	const CAPABILITY = 'manage_options';
 
 	/** Jeton des appels AJAX. */
-	const NONCE = 'icademie_demo';
+	const NONCE = 'sailingloc_demo';
 
 	/**
 	 * Branche la page et ses actions.
@@ -27,10 +27,10 @@ final class Sailingloc_Demo_Admin {
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
-		add_action( 'wp_ajax_icademie_demo', array( __CLASS__, 'ajax' ) );
+		add_action( 'wp_ajax_sailingloc_demo', array( __CLASS__, 'ajax' ) );
 		add_action( 'admin_post_icademie_demo_photos', array( __CLASS__, 'upload' ) );
-		add_action( 'admin_post_icademie_demo_retirer_photos', array( __CLASS__, 'remove_photos' ) );
-		add_action( 'admin_post_icademie_demo_photos_ftp', array( __CLASS__, 'install_ftp' ) );
+		add_action( 'admin_post_sailingloc_demo_retirer_photos', array( __CLASS__, 'remove_photos' ) );
+		add_action( 'admin_post_sailingloc_demo_photos_ftp', array( __CLASS__, 'install_ftp' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( dirname( __DIR__ ) . '/sailingloc-donnees-demo.php' ), array( __CLASS__, 'action_links' ) );
 	}
 
@@ -73,10 +73,10 @@ final class Sailingloc_Demo_Admin {
 			return;
 		}
 
-		wp_enqueue_script( 'icademie-donnees-demo', plugins_url( 'assets/admin.js', __DIR__ ), array(), Sailingloc_Donnees_Demo::VERSION, true );
+		wp_enqueue_script( 'sailingloc-donnees-demo', plugins_url( 'assets/admin.js', __DIR__ ), array(), Sailingloc_Donnees_Demo::VERSION, true );
 		wp_localize_script(
-			'icademie-donnees-demo',
-			'icademieDemo',
+			'sailingloc-donnees-demo',
+			'sailinglocDemo',
 			array(
 				'ajax'  => admin_url( 'admin-ajax.php' ),
 				'nonce' => wp_create_nonce( self::NONCE ),
@@ -130,7 +130,7 @@ final class Sailingloc_Demo_Admin {
 	 */
 	private static function notice( $type, $message ) {
 		set_transient(
-			'icademie_demo_notice_' . get_current_user_id(),
+			'sailingloc_demo_notice_' . get_current_user_id(),
 			array(
 				'type'    => $type,
 				'message' => $message,
@@ -183,7 +183,7 @@ final class Sailingloc_Demo_Admin {
 			wp_die( esc_html__( 'Action non autorisée.', 'sailingloc-donnees-demo' ), 403 );
 		}
 
-		check_admin_referer( 'icademie_demo_photos_ftp' );
+		check_admin_referer( 'sailingloc_demo_photos_ftp' );
 		$file  = Sailingloc_Demo_Photos::ftp_file();
 		$count = is_readable( $file ) ? Sailingloc_Demo_Photos::install( $file ) : new WP_Error( 'ftp', __( 'Fichier introuvable dans le dossier des médias.', 'sailingloc-donnees-demo' ) );
 
@@ -207,7 +207,7 @@ final class Sailingloc_Demo_Admin {
 			wp_die( esc_html__( 'Action non autorisée.', 'sailingloc-donnees-demo' ), 403 );
 		}
 
-		check_admin_referer( 'icademie_demo_retirer_photos' );
+		check_admin_referer( 'sailingloc_demo_retirer_photos' );
 		Sailingloc_Demo_Photos::remove();
 		self::notice( 'success', __( 'Lot de photos retiré.', 'sailingloc-donnees-demo' ) );
 		wp_safe_redirect( self::url() );
@@ -226,7 +226,7 @@ final class Sailingloc_Demo_Admin {
 		$photos   = Sailingloc_Demo_Photos::photos();
 		$ready    = Sailingloc_Demo_Photos::ready();
 		$package  = get_option( Sailingloc_Demo_Photos::OPTION );
-		$notice   = get_transient( 'icademie_demo_notice_' . get_current_user_id() );
+		$notice   = get_transient( 'sailingloc_demo_notice_' . get_current_user_id() );
 		$defaults = Sailingloc_Demo_Generateur::defaults();
 		$ports    = Sailingloc_Demo_Generateur::ports();
 		$labels   = array(
@@ -240,10 +240,10 @@ final class Sailingloc_Demo_Admin {
 		$empty    = 'vide' === $status['etat'];
 
 		if ( $notice ) {
-			delete_transient( 'icademie_demo_notice_' . get_current_user_id() );
+			delete_transient( 'sailingloc_demo_notice_' . get_current_user_id() );
 		}
 		?>
-		<div class="wrap icademie-demo" data-icademie-demo>
+		<div class="wrap sailingloc-demo" data-sailingloc-demo>
 			<h1><?php esc_html_e( 'Données de démonstration', 'sailingloc-donnees-demo' ); ?></h1>
 			<p><?php esc_html_e( 'Remplit le site de démonstration : propriétaires fictifs et leurs annonces complètes (avec leur méta description pour Yoast SEO), locataires fictifs, réservations datées et avis des locataires. Tout ce qui est créé est marqué et se supprime en un clic, sans toucher au reste du site.', 'sailingloc-donnees-demo' ); ?></p>
 
@@ -252,11 +252,11 @@ final class Sailingloc_Demo_Admin {
 			<?php endif; ?>
 
 			<style>
-				.icademie-demo .card { max-width: 820px; }
-				.icademie-demo progress { width: 100%; height: 18px; }
-				.icademie-demo .icademie-demo__counts td { padding: 4px 16px 4px 0; }
-				.icademie-demo .icademie-demo__counts td:last-child { font-weight: 600; text-align: right; }
-				.icademie-demo .icademie-demo__danger { margin-top: 16px; padding-top: 12px; border-top: 1px solid #dcdcde; }
+				.sailingloc-demo .card { max-width: 820px; }
+				.sailingloc-demo progress { width: 100%; height: 18px; }
+				.sailingloc-demo .sailingloc-demo__counts td { padding: 4px 16px 4px 0; }
+				.sailingloc-demo .sailingloc-demo__counts td:last-child { font-weight: 600; text-align: right; }
+				.sailingloc-demo .sailingloc-demo__danger { margin-top: 16px; padding-top: 12px; border-top: 1px solid #dcdcde; }
 			</style>
 
 			<div class="card">
@@ -277,7 +277,7 @@ final class Sailingloc_Demo_Admin {
 						}
 						?>
 					</p>
-					<table class="icademie-demo__counts">
+					<table class="sailingloc-demo__counts">
 						<?php foreach ( $labels as $key => $label ) : ?>
 							<tr><td><?php echo esc_html( $label ); ?></td><td><?php echo esc_html( number_format_i18n( $status['compte'][ $key ] ) ); ?></td></tr>
 						<?php endforeach; ?>
@@ -287,7 +287,7 @@ final class Sailingloc_Demo_Admin {
 					<?php endif; ?>
 				<?php endif; ?>
 
-				<div class="icademie-demo__danger"<?php echo $empty ? ' hidden' : ''; ?>>
+				<div class="sailingloc-demo__danger"<?php echo $empty ? ' hidden' : ''; ?>>
 					<p>
 						<label><input type="checkbox" data-demo-confirm> <?php esc_html_e( 'Je confirme la suppression de tous les comptes, annonces, photos, réservations et avis de démonstration.', 'sailingloc-donnees-demo' ); ?></label>
 					</p>
@@ -316,10 +316,10 @@ final class Sailingloc_Demo_Admin {
 					<input type="hidden" name="action" value="icademie_demo_photos">
 					<?php wp_nonce_field( 'icademie_demo_photos' ); ?>
 					<p>
-						<label for="icademie-demo-paquet"><?php echo esc_html( $ready ? __( 'Remplacer le lot', 'sailingloc-donnees-demo' ) : __( 'Fichier du lot (.zip)', 'sailingloc-donnees-demo' ) ); ?></label><br>
-						<input type="file" id="icademie-demo-paquet" name="paquet" accept=".zip,application/zip" required aria-describedby="icademie-demo-paquet-aide">
+						<label for="sailingloc-demo-paquet"><?php echo esc_html( $ready ? __( 'Remplacer le lot', 'sailingloc-donnees-demo' ) : __( 'Fichier du lot (.zip)', 'sailingloc-donnees-demo' ) ); ?></label><br>
+						<input type="file" id="sailingloc-demo-paquet" name="paquet" accept=".zip,application/zip" required aria-describedby="sailingloc-demo-paquet-aide">
 					</p>
-					<p class="description" id="icademie-demo-paquet-aide">
+					<p class="description" id="sailingloc-demo-paquet-aide">
 						<?php
 						/* translators: %s: taille maximale. */
 						echo esc_html( sprintf( __( 'Taille maximale des envois sur ce serveur : %s.', 'sailingloc-donnees-demo' ), size_format( wp_max_upload_size() ) ) );
@@ -329,8 +329,8 @@ final class Sailingloc_Demo_Admin {
 				</form>
 				<?php if ( is_readable( Sailingloc_Demo_Photos::ftp_file() ) ) : ?>
 					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-						<input type="hidden" name="action" value="icademie_demo_photos_ftp">
-						<?php wp_nonce_field( 'icademie_demo_photos_ftp' ); ?>
+						<input type="hidden" name="action" value="sailingloc_demo_photos_ftp">
+						<?php wp_nonce_field( 'sailingloc_demo_photos_ftp' ); ?>
 						<p><button type="submit" class="button"><?php esc_html_e( 'Utiliser photos-demo.zip, déposé par FTP', 'sailingloc-donnees-demo' ); ?></button></p>
 					</form>
 				<?php else : ?>
@@ -343,8 +343,8 @@ final class Sailingloc_Demo_Admin {
 				<?php endif; ?>
 				<?php if ( $photos ) : ?>
 					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-						<input type="hidden" name="action" value="icademie_demo_retirer_photos">
-						<?php wp_nonce_field( 'icademie_demo_retirer_photos' ); ?>
+						<input type="hidden" name="action" value="sailingloc_demo_retirer_photos">
+						<?php wp_nonce_field( 'sailingloc_demo_retirer_photos' ); ?>
 						<p><button type="submit" class="button-link"><?php esc_html_e( 'Retirer le lot déposé', 'sailingloc-donnees-demo' ); ?></button></p>
 					</form>
 				<?php endif; ?>
@@ -384,7 +384,7 @@ final class Sailingloc_Demo_Admin {
 						);
 
 						foreach ( $fields as $key => $field ) :
-							$id = 'icademie-demo-' . $key;
+							$id = 'sailingloc-demo-' . $key;
 							?>
 							<tr>
 								<th scope="row"><label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $field[0] ); ?></label></th>

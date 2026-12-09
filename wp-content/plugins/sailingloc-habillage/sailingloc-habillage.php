@@ -29,7 +29,7 @@ final class Sailingloc_Habillage {
 	const VERSION = '1.2.0';
 
 	/** Feuille de styles. */
-	const HANDLE = 'icademie-habillage';
+	const HANDLE = 'sailingloc-habillage';
 
 	/**
 	 * Branche l'extension.
@@ -61,7 +61,7 @@ final class Sailingloc_Habillage {
 			return;
 		}
 
-		echo '<svg class="icademie-habillage__filtres" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><filter id="icademie-habillage-manche" color-interpolation-filters="sRGB"><feFlood flood-color="#1d5a80"/><feComposite in2="SourceAlpha" operator="in"/></filter></svg>' . "\n";
+		echo '<svg class="sailingloc-habillage__filtres" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><filter id="sailingloc-habillage-manche" color-interpolation-filters="sRGB"><feFlood flood-color="#1d5a80"/><feComposite in2="SourceAlpha" operator="in"/></filter></svg>' . "\n";
 	}
 
 	/**
@@ -92,7 +92,7 @@ final class Sailingloc_Habillage {
 
 		$slug = substr( $_wp_current_template_id, strpos( $_wp_current_template_id, '//' ) + 2 );
 
-		return 0 === strpos( $slug, 'icademie-habillage-' );
+		return 0 === strpos( $slug, 'sailingloc-habillage-' );
 	}
 
 	/**
@@ -132,10 +132,10 @@ final class Sailingloc_Habillage {
 	 */
 	public static function body_class( $classes ) {
 		if ( self::is_active() ) {
-			$classes[] = 'icademie-habillage-page';
+			$classes[] = 'sailingloc-habillage-page';
 
 			if ( Sailingloc_Habillage_Templates::is_wide_page() ) {
-				$classes[] = 'icademie-habillage-large';
+				$classes[] = 'sailingloc-habillage-large';
 			}
 		}
 
@@ -176,7 +176,7 @@ final class Sailingloc_Habillage {
 			return '';
 		}
 
-		return '<svg class="icademie-habillage__icon" width="' . (int) $size . '" height="' . (int) $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $paths[ $name ] . '</svg>';
+		return '<svg class="sailingloc-habillage__icon" width="' . (int) $size . '" height="' . (int) $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $paths[ $name ] . '</svg>';
 	}
 }
 

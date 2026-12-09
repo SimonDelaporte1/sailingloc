@@ -1,4 +1,4 @@
-/* Icademie – Page catégorie
+/* SailingLoc – Page catégorie
  *
  * Mise en page d'après les zonings « Catégorie » : ordinateur (1440 px), tablette (768 px) et
  * smartphone (390 px). Habillage d'après la charte graphique et les maquettes SailingLoc, comme la
@@ -11,7 +11,7 @@
  * restent affichés dans la page.
  */
 
-.icademie-categorie {
+.sailingloc-categorie {
 	/* Couleurs de la charte (nom du jeton en commentaire). */
 	--ic-primary: #1d5a80; /* manche : action */
 	--ic-primary-dark: #164766; /* manche-strong : survol */
@@ -39,7 +39,7 @@
 	--ic-font-heading: Fraunces, Georgia, "Times New Roman", serif;
 	--ic-gutter: 24px;
 
-	container: icademie-categorie / inline-size;
+	container: sailingloc-categorie / inline-size;
 	background: var(--ic-page);
 	color: var(--ic-text);
 	font-family: var(--ic-font);
@@ -49,54 +49,54 @@
 	-webkit-font-smoothing: antialiased;
 }
 
-.icademie-categorie,
-.icademie-categorie *,
-.icademie-categorie *::before,
-.icademie-categorie *::after {
+.sailingloc-categorie,
+.sailingloc-categorie *,
+.sailingloc-categorie *::before,
+.sailingloc-categorie *::after {
 	box-sizing: border-box;
 }
 
 /* Remise à zéro des styles du thème sur les éléments utilisés. */
-.icademie-categorie :where(h1, h2, h3, p, ul, ol, li, fieldset, legend, details, summary, figure, dialog) {
+.sailingloc-categorie :where(h1, h2, h3, p, ul, ol, li, fieldset, legend, details, summary, figure, dialog) {
 	margin: 0;
 	padding: 0;
 }
 
-.icademie-categorie :where(ul, ol) {
+.sailingloc-categorie :where(ul, ol) {
 	list-style: none;
 }
 
-.icademie-categorie :where(a) {
+.sailingloc-categorie :where(a) {
 	color: var(--ic-primary);
 	text-decoration: underline;
 	text-underline-offset: 2px;
 }
 
-.icademie-categorie :where(a):hover {
+.sailingloc-categorie :where(a):hover {
 	color: var(--ic-primary-dark);
 }
 
 /* Liens déjà visités du contenu éditorial et des questions fréquentes (Opquast 141). */
-.icademie-categorie :where(.icademie-categorie__editorial) a:visited {
+.sailingloc-categorie :where(.sailingloc-categorie__editorial) a:visited {
 	color: #5b3f8c;
 }
 
-.icademie-categorie :where(a, button, input, select, summary, [tabindex]):focus-visible {
+.sailingloc-categorie :where(a, button, input, select, summary, [tabindex]):focus-visible {
 	outline: 2px solid var(--ic-primary);
 	outline-offset: 2px;
 }
 
-.icademie-categorie [hidden] {
+.sailingloc-categorie [hidden] {
 	display: none !important;
 }
 
-.icademie-categorie__icon {
+.sailingloc-categorie__icon {
 	flex: none;
 	display: block;
 }
 
 /* Masqué à l'écran, lu par les lecteurs d'écran. */
-.icademie-categorie__sr {
+.sailingloc-categorie__sr {
 	position: absolute !important;
 	width: 1px;
 	height: 1px;
@@ -109,11 +109,11 @@
 }
 
 /* Défilement bloqué derrière un panneau ouvert. */
-html.icademie-categorie-panneau {
+html.sailingloc-categorie-panneau {
 	overflow: hidden;
 }
 
-.icademie-categorie__inner {
+.sailingloc-categorie__inner {
 	display: flex;
 	flex-direction: column;
 	gap: 24px;
@@ -123,7 +123,7 @@ html.icademie-categorie-panneau {
 }
 
 /* Rappel aux gestionnaires : contenu à compléter. */
-.icademie-categorie__setup {
+.sailingloc-categorie__setup {
 	padding: 10px 14px;
 	border: 1px dashed #8a5a00;
 	border-radius: 8px;
@@ -132,19 +132,19 @@ html.icademie-categorie-panneau {
 	font-size: 14px;
 }
 
-.icademie-categorie__setup ul {
+.sailingloc-categorie__setup ul {
 	margin-top: 4px;
 	padding-left: 18px;
 	list-style: disc;
 }
 
-.icademie-categorie .icademie-categorie__setup a {
+.sailingloc-categorie .sailingloc-categorie__setup a {
 	color: inherit;
 	font-weight: 700;
 }
 
 /* Boutons. */
-.icademie-categorie .icademie-categorie__button {
+.sailingloc-categorie .sailingloc-categorie__button {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -165,26 +165,26 @@ html.icademie-categorie-panneau {
 	cursor: pointer;
 }
 
-.icademie-categorie .icademie-categorie__button:hover {
+.sailingloc-categorie .sailingloc-categorie__button:hover {
 	border-color: var(--ic-primary-dark);
 	background: var(--ic-primary-dark);
 	color: #fff;
 }
 
-.icademie-categorie .icademie-categorie__button--secondary {
+.sailingloc-categorie .sailingloc-categorie__button--secondary {
 	padding: 0 18px;
 	background: var(--ic-surface);
 	color: var(--ic-primary);
 }
 
-.icademie-categorie .icademie-categorie__button--secondary:hover {
+.sailingloc-categorie .sailingloc-categorie__button--secondary:hover {
 	border-color: var(--ic-primary);
 	background: var(--ic-primary-light);
 	color: var(--ic-primary-dark);
 }
 
 /* Champs. */
-.icademie-categorie .icademie-categorie__label {
+.sailingloc-categorie .sailingloc-categorie__label {
 	color: var(--ic-text);
 	font-size: 12px;
 	font-weight: 700;
@@ -193,7 +193,7 @@ html.icademie-categorie-panneau {
 	text-transform: uppercase;
 }
 
-.icademie-categorie .icademie-categorie__control {
+.sailingloc-categorie .sailingloc-categorie__control {
 	display: block;
 	width: 100%;
 	height: 44px;
@@ -211,18 +211,18 @@ html.icademie-categorie-panneau {
 	line-height: 1.2;
 }
 
-.icademie-categorie .icademie-categorie__control::placeholder {
+.sailingloc-categorie .sailingloc-categorie__control::placeholder {
 	color: var(--ic-placeholder);
 	opacity: 1;
 }
 
-.icademie-categorie .icademie-categorie__control:focus-visible {
+.sailingloc-categorie .sailingloc-categorie__control:focus-visible {
 	border-color: var(--ic-primary);
 	outline: 2px solid var(--ic-primary);
 	outline-offset: 2px;
 }
 
-.icademie-categorie select.icademie-categorie__control {
+.sailingloc-categorie select.sailingloc-categorie__control {
 	padding-right: 36px;
 	appearance: none;
 	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f2233' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
@@ -234,7 +234,7 @@ html.icademie-categorie-panneau {
 }
 
 /* Safari (iOS) : date alignée à gauche, comme les autres champs. */
-.icademie-categorie input[type="date"].icademie-categorie__control::-webkit-date-and-time-value {
+.sailingloc-categorie input[type="date"].sailingloc-categorie__control::-webkit-date-and-time-value {
 	text-align: left;
 }
 
@@ -242,7 +242,7 @@ html.icademie-categorie-panneau {
  * Zone 2 : fil d'Ariane.
  * --------------------------------------------------------------------------------------------- */
 
-.icademie-categorie__crumbs {
+.sailingloc-categorie__crumbs {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -251,7 +251,7 @@ html.icademie-categorie-panneau {
 	line-height: 20px;
 }
 
-.icademie-categorie__crumb + .icademie-categorie__crumb::before {
+.sailingloc-categorie__crumb + .sailingloc-categorie__crumb::before {
 	/* Séparateur décoratif : texte de remplacement vide, non lu par les lecteurs d'écran (Opquast 189). */
 	content: "›";
 	content: "›" / "";
@@ -259,16 +259,16 @@ html.icademie-categorie-panneau {
 	color: var(--ic-muted);
 }
 
-.icademie-categorie .icademie-categorie__crumb a:hover {
+.sailingloc-categorie .sailingloc-categorie__crumb a:hover {
 	color: var(--ic-primary-dark);
 }
 
-.icademie-categorie__crumb [aria-current] {
+.sailingloc-categorie__crumb [aria-current] {
 	color: var(--ic-text);
 	font-weight: 700;
 }
 
-.icademie-categorie .icademie-categorie__back {
+.sailingloc-categorie .sailingloc-categorie__back {
 	display: none;
 	align-items: center;
 	gap: 4px;
@@ -281,17 +281,17 @@ html.icademie-categorie-panneau {
  * Zone 3 : en-tête de la catégorie.
  * --------------------------------------------------------------------------------------------- */
 
-.icademie-categorie__head {
+.sailingloc-categorie__head {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	gap: 24px;
 }
 
-.icademie-categorie__head.has-image {
+.sailingloc-categorie__head.has-image {
 	grid-template-columns: minmax(0, 1fr) 240px;
 }
 
-.icademie-categorie__head-text {
+.sailingloc-categorie__head-text {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -300,11 +300,11 @@ html.icademie-categorie-panneau {
 }
 
 /* Hauteur du visuel seulement quand il y en a un (boutique, recherche : pas de blanc). */
-.icademie-categorie__head.has-image .icademie-categorie__head-text {
+.sailingloc-categorie__head.has-image .sailingloc-categorie__head-text {
 	min-height: 150px;
 }
 
-.icademie-categorie .icademie-categorie__title {
+.sailingloc-categorie .sailingloc-categorie__title {
 	color: var(--ic-text);
 	font-family: var(--ic-font-heading);
 	font-size: 40px;
@@ -315,7 +315,7 @@ html.icademie-categorie-panneau {
 }
 
 /* Badge « écume » : nombre de bateaux. */
-.icademie-categorie__count {
+.sailingloc-categorie__count {
 	display: inline-flex;
 	flex: none;
 	align-items: center;
@@ -330,7 +330,7 @@ html.icademie-categorie-panneau {
 	white-space: nowrap;
 }
 
-.icademie-categorie__intro {
+.sailingloc-categorie__intro {
 	flex-basis: 100%;
 	max-width: 720px;
 	color: var(--ic-text);
@@ -338,11 +338,11 @@ html.icademie-categorie-panneau {
 	line-height: 26px;
 }
 
-.icademie-categorie__intro > * + * {
+.sailingloc-categorie__intro > * + * {
 	margin-top: 6px;
 }
 
-.icademie-categorie__head-media {
+.sailingloc-categorie__head-media {
 	position: relative;
 	min-height: 150px;
 	overflow: hidden;
@@ -350,7 +350,7 @@ html.icademie-categorie-panneau {
 	background: var(--ic-box);
 }
 
-.icademie-categorie .icademie-categorie__head-media img {
+.sailingloc-categorie .sailingloc-categorie__head-media img {
 	position: absolute;
 	inset: 0;
 	display: block;
@@ -363,26 +363,26 @@ html.icademie-categorie-panneau {
  * Résultats d'une recherche de produits : champ des mots cherchés.
  * --------------------------------------------------------------------------------------------- */
 
-.icademie-categorie__text-search {
+.sailingloc-categorie__text-search {
 	display: flex;
 	flex-direction: column;
 	gap: 6px;
 	max-width: 640px;
 }
 
-.icademie-categorie__text-search-row {
+.sailingloc-categorie__text-search-row {
 	display: flex;
 	gap: 8px;
 }
 
-.icademie-categorie .icademie-categorie__text-search-row .icademie-categorie__control {
+.sailingloc-categorie .sailingloc-categorie__text-search-row .sailingloc-categorie__control {
 	flex: 1;
 	min-width: 0;
 	-webkit-appearance: none;
 	appearance: none;
 }
 
-.icademie-categorie .icademie-categorie__text-search-row .icademie-categorie__button {
+.sailingloc-categorie .sailingloc-categorie__text-search-row .sailingloc-categorie__button {
 	flex: none;
 }
 
@@ -390,11 +390,11 @@ html.icademie-categorie-panneau {
  * Zone 4 : moteur de recherche (celui de la page d'accueil).
  * --------------------------------------------------------------------------------------------- */
 
-.icademie-categorie__summary {
+.sailingloc-categorie__summary {
 	display: none;
 }
 
-.icademie-categorie__search-form {
+.sailingloc-categorie__search-form {
 	display: flex;
 	align-items: flex-end;
 	gap: 12px;
@@ -403,7 +403,7 @@ html.icademie-categorie-panneau {
 	background: var(--ic-primary-light);
 }
 
-.icademie-categorie__field {
+.sailingloc-categorie__field {
 	display: flex;
 	flex: 1 1 0;
 	flex-direction: column;
@@ -411,20 +411,20 @@ html.icademie-categorie-panneau {
 	min-width: 0;
 }
 
-.icademie-categorie__field--destination {
+.sailingloc-categorie__field--destination {
 	flex-grow: 2;
 }
 
-.icademie-categorie__field--passagers {
+.sailingloc-categorie__field--passagers {
 	flex-grow: 0.8;
 }
 
-.icademie-categorie .icademie-categorie__search-submit {
+.sailingloc-categorie .sailingloc-categorie__search-submit {
 	flex: none;
 }
 
 /* Panneaux (recherche, filtres) : tablette et smartphone. */
-.icademie-categorie__dialog[open] {
+.sailingloc-categorie__dialog[open] {
 	position: fixed;
 	display: flex;
 	flex-direction: column;
@@ -441,11 +441,11 @@ html.icademie-categorie-panneau {
 	color: var(--ic-text);
 }
 
-.icademie-categorie__dialog::backdrop {
+.sailingloc-categorie__dialog::backdrop {
 	background: rgba(15, 34, 51, 0.55);
 }
 
-.icademie-categorie__dialog-head {
+.sailingloc-categorie__dialog-head {
 	display: flex;
 	flex: none;
 	align-items: center;
@@ -455,7 +455,7 @@ html.icademie-categorie-panneau {
 	border-bottom: 1px solid var(--ic-divider);
 }
 
-.icademie-categorie .icademie-categorie__dialog-title {
+.sailingloc-categorie .sailingloc-categorie__dialog-title {
 	color: var(--ic-text);
 	font-family: var(--ic-font-heading);
 	font-size: 20px;
@@ -464,7 +464,7 @@ html.icademie-categorie-panneau {
 	text-transform: none;
 }
 
-.icademie-categorie .icademie-categorie__close {
+.sailingloc-categorie .sailingloc-categorie__close {
 	display: grid;
 	place-items: center;
 	width: 44px;
@@ -478,18 +478,18 @@ html.icademie-categorie-panneau {
 	cursor: pointer;
 }
 
-.icademie-categorie .icademie-categorie__close:hover {
+.sailingloc-categorie .sailingloc-categorie__close:hover {
 	background: var(--ic-box);
 }
 
-.icademie-categorie__dialog-body {
+.sailingloc-categorie__dialog-body {
 	flex: 1;
 	min-height: 0;
 	overflow: auto;
 	overscroll-behavior: contain;
 }
 
-.icademie-categorie__dialog .icademie-categorie__search-form {
+.sailingloc-categorie__dialog .sailingloc-categorie__search-form {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 14px 12px;
@@ -499,9 +499,9 @@ html.icademie-categorie-panneau {
 	background: none;
 }
 
-.icademie-categorie__dialog .icademie-categorie__field--destination,
-.icademie-categorie__dialog .icademie-categorie__field--passagers,
-.icademie-categorie__dialog .icademie-categorie__search-submit {
+.sailingloc-categorie__dialog .sailingloc-categorie__field--destination,
+.sailingloc-categorie__dialog .sailingloc-categorie__field--passagers,
+.sailingloc-categorie__dialog .sailingloc-categorie__search-submit {
 	grid-column: 1 / -1;
 }
 
@@ -509,7 +509,7 @@ html.icademie-categorie-panneau {
  * Zones 5 à 8 : filtres, tri, résultats, pagination.
  * --------------------------------------------------------------------------------------------- */
 
-.icademie-categorie__listing {
+.sailingloc-categorie__listing {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	align-items: start;
@@ -517,12 +517,12 @@ html.icademie-categorie-panneau {
 	scroll-margin-top: 16px;
 }
 
-.icademie-categorie__listing.has-filters {
+.sailingloc-categorie__listing.has-filters {
 	grid-template-columns: 280px minmax(0, 1fr);
 }
 
 /* Zone 5 : filtres. */
-.icademie-categorie__sidebar {
+.sailingloc-categorie__sidebar {
 	min-width: 0;
 	padding: 8px 20px 20px;
 	border: 1px solid var(--ic-border);
@@ -530,7 +530,7 @@ html.icademie-categorie-panneau {
 	background: var(--ic-surface);
 }
 
-.icademie-categorie .icademie-categorie__filters-title {
+.sailingloc-categorie .sailingloc-categorie__filters-title {
 	padding: 12px 0 2px;
 	color: var(--ic-text);
 	font-family: var(--ic-font-heading);
@@ -540,14 +540,14 @@ html.icademie-categorie-panneau {
 	text-transform: none;
 }
 
-.icademie-categorie__group {
+.sailingloc-categorie__group {
 	min-width: 0;
 	padding: 14px 0;
 	border: 0;
 	border-bottom: 1px solid var(--ic-divider);
 }
 
-.icademie-categorie .icademie-categorie__legend {
+.sailingloc-categorie .sailingloc-categorie__legend {
 	float: left;
 	width: 100%;
 	margin: 0 0 8px;
@@ -561,27 +561,27 @@ html.icademie-categorie-panneau {
 }
 
 /* Titre précédé d'une icône (feuille de l'éco-navigation). */
-.icademie-categorie .icademie-categorie__legend.has-icon {
+.sailingloc-categorie .sailingloc-categorie__legend.has-icon {
 	display: flex;
 	align-items: center;
 	gap: 6px;
 }
 
 /* Éco-navigation : titre et feuille en vert « varech », comme les badges écologiques. */
-.icademie-categorie .icademie-categorie__group--eco .icademie-categorie__legend {
+.sailingloc-categorie .sailingloc-categorie__group--eco .sailingloc-categorie__legend {
 	color: var(--ic-eco);
 }
 
 /* Tout le contenu du groupe sous le titre (le titre est flottant pour garder sa marge). */
-.icademie-categorie__group > :not(.icademie-categorie__legend) {
+.sailingloc-categorie__group > :not(.sailingloc-categorie__legend) {
 	clear: left;
 }
 
-.icademie-categorie__options > li + li {
+.sailingloc-categorie__options > li + li {
 	margin-top: 2px;
 }
 
-.icademie-categorie__check {
+.sailingloc-categorie__check {
 	display: flex;
 	align-items: center;
 	gap: 10px;
@@ -592,7 +592,7 @@ html.icademie-categorie-panneau {
 	cursor: pointer;
 }
 
-.icademie-categorie__check input {
+.sailingloc-categorie__check input {
 	flex: none;
 	width: 18px;
 	height: 18px;
@@ -601,7 +601,7 @@ html.icademie-categorie-panneau {
 	cursor: pointer;
 }
 
-.icademie-categorie__more-options > summary {
+.sailingloc-categorie__more-options > summary {
 	display: inline-block;
 	margin-top: 6px;
 	color: var(--ic-primary);
@@ -611,20 +611,20 @@ html.icademie-categorie-panneau {
 	cursor: pointer;
 }
 
-.icademie-categorie__more-options > summary::-webkit-details-marker {
+.sailingloc-categorie__more-options > summary::-webkit-details-marker {
 	display: none;
 }
 
-.icademie-categorie__more-options > summary:hover {
+.sailingloc-categorie__more-options > summary:hover {
 	text-decoration: underline;
 }
 
-.icademie-categorie__more-options[open] > summary {
+.sailingloc-categorie__more-options[open] > summary {
 	margin-bottom: 4px;
 }
 
 /* Curseurs. */
-.icademie-categorie .icademie-categorie__range {
+.sailingloc-categorie .sailingloc-categorie__range {
 	display: block;
 	width: 100%;
 	margin: 6px 0 10px;
@@ -632,29 +632,29 @@ html.icademie-categorie-panneau {
 	cursor: pointer;
 }
 
-.icademie-categorie__price {
+.sailingloc-categorie__price {
 	display: flex;
 	gap: 8px;
 }
 
-.icademie-categorie__price-field {
+.sailingloc-categorie__price-field {
 	position: relative;
 	flex: 1;
 	min-width: 0;
 }
 
-.icademie-categorie .icademie-categorie__price-field .icademie-categorie__control {
+.sailingloc-categorie .sailingloc-categorie__price-field .sailingloc-categorie__control {
 	padding-right: 26px;
 	-moz-appearance: textfield;
 }
 
-.icademie-categorie__price-field .icademie-categorie__control::-webkit-inner-spin-button,
-.icademie-categorie__price-field .icademie-categorie__control::-webkit-outer-spin-button {
+.sailingloc-categorie__price-field .sailingloc-categorie__control::-webkit-inner-spin-button,
+.sailingloc-categorie__price-field .sailingloc-categorie__control::-webkit-outer-spin-button {
 	margin: 0;
 	-webkit-appearance: none;
 }
 
-.icademie-categorie__price-unit {
+.sailingloc-categorie__price-unit {
 	position: absolute;
 	top: 50%;
 	right: 12px;
@@ -664,7 +664,7 @@ html.icademie-categorie-panneau {
 	pointer-events: none;
 }
 
-.icademie-categorie__range-output {
+.sailingloc-categorie__range-output {
 	margin-bottom: 4px;
 	color: var(--ic-muted);
 	font-size: 14px;
@@ -672,15 +672,15 @@ html.icademie-categorie-panneau {
 }
 
 /* Curseur double : deux curseurs superposés, seules les poignées reçoivent le pointeur. */
-.icademie-categorie__dual {
-	--icademie-de: 0%;
-	--icademie-a: 100%;
+.sailingloc-categorie__dual {
+	--sailingloc-de: 0%;
+	--sailingloc-a: 100%;
 
 	position: relative;
 	height: 28px;
 }
 
-.icademie-categorie__dual::before {
+.sailingloc-categorie__dual::before {
 	content: "";
 	position: absolute;
 	top: 50%;
@@ -689,10 +689,10 @@ html.icademie-categorie-panneau {
 	height: 4px;
 	margin-top: -2px;
 	border-radius: 2px;
-	background: linear-gradient(to right, var(--ic-track) var(--icademie-de), var(--ic-primary) var(--icademie-de), var(--ic-primary) var(--icademie-a), var(--ic-track) var(--icademie-a));
+	background: linear-gradient(to right, var(--ic-track) var(--sailingloc-de), var(--ic-primary) var(--sailingloc-de), var(--ic-primary) var(--sailingloc-a), var(--ic-track) var(--sailingloc-a));
 }
 
-.icademie-categorie .icademie-categorie__dual .icademie-categorie__range {
+.sailingloc-categorie .sailingloc-categorie__dual .sailingloc-categorie__range {
 	position: absolute;
 	inset: 0;
 	width: 100%;
@@ -704,17 +704,17 @@ html.icademie-categorie-panneau {
 	-webkit-appearance: none;
 }
 
-.icademie-categorie__dual .icademie-categorie__range::-webkit-slider-runnable-track {
+.sailingloc-categorie__dual .sailingloc-categorie__range::-webkit-slider-runnable-track {
 	height: 4px;
 	background: transparent;
 }
 
-.icademie-categorie__dual .icademie-categorie__range::-moz-range-track {
+.sailingloc-categorie__dual .sailingloc-categorie__range::-moz-range-track {
 	height: 4px;
 	background: transparent;
 }
 
-.icademie-categorie__dual .icademie-categorie__range::-webkit-slider-thumb {
+.sailingloc-categorie__dual .sailingloc-categorie__range::-webkit-slider-thumb {
 	width: 24px;
 	height: 24px;
 	margin-top: -10px;
@@ -727,7 +727,7 @@ html.icademie-categorie-panneau {
 	-webkit-appearance: none;
 }
 
-.icademie-categorie__dual .icademie-categorie__range::-moz-range-thumb {
+.sailingloc-categorie__dual .sailingloc-categorie__range::-moz-range-thumb {
 	width: 20px;
 	height: 20px;
 	border: 2px solid var(--ic-primary);
@@ -738,28 +738,28 @@ html.icademie-categorie-panneau {
 	pointer-events: auto;
 }
 
-.icademie-categorie__dual .icademie-categorie__range:focus-visible {
+.sailingloc-categorie__dual .sailingloc-categorie__range:focus-visible {
 	outline: none;
 }
 
-.icademie-categorie__dual .icademie-categorie__range:focus-visible::-webkit-slider-thumb {
+.sailingloc-categorie__dual .sailingloc-categorie__range:focus-visible::-webkit-slider-thumb {
 	outline: 2px solid var(--ic-primary);
 	outline-offset: 2px;
 }
 
-.icademie-categorie__dual .icademie-categorie__range:focus-visible::-moz-range-thumb {
+.sailingloc-categorie__dual .sailingloc-categorie__range:focus-visible::-moz-range-thumb {
 	outline: 2px solid var(--ic-primary);
 	outline-offset: 2px;
 }
 
 /* Compteur (passagers). */
-.icademie-categorie__stepper {
+.sailingloc-categorie__stepper {
 	display: inline-flex;
 	align-items: center;
 	gap: 12px;
 }
 
-.icademie-categorie .icademie-categorie__step {
+.sailingloc-categorie .sailingloc-categorie__step {
 	display: grid;
 	place-items: center;
 	width: 44px;
@@ -777,17 +777,17 @@ html.icademie-categorie-panneau {
 	cursor: pointer;
 }
 
-.icademie-categorie .icademie-categorie__step:hover {
+.sailingloc-categorie .sailingloc-categorie__step:hover {
 	border-color: var(--ic-primary);
 	color: var(--ic-primary);
 }
 
-.icademie-categorie .icademie-categorie__step:disabled {
+.sailingloc-categorie .sailingloc-categorie__step:disabled {
 	opacity: 0.45;
 	cursor: default;
 }
 
-.icademie-categorie .icademie-categorie__stepper-input {
+.sailingloc-categorie .sailingloc-categorie__stepper-input {
 	width: 64px;
 	padding: 0 4px;
 	font-size: 16px;
@@ -796,25 +796,25 @@ html.icademie-categorie-panneau {
 	-moz-appearance: textfield;
 }
 
-.icademie-categorie__stepper-input::-webkit-inner-spin-button,
-.icademie-categorie__stepper-input::-webkit-outer-spin-button {
+.sailingloc-categorie__stepper-input::-webkit-inner-spin-button,
+.sailingloc-categorie__stepper-input::-webkit-outer-spin-button {
 	margin: 0;
 	-webkit-appearance: none;
 }
 
 /* Pastilles (cabines, note). */
-.icademie-categorie__pills {
+.sailingloc-categorie__pills {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 6px;
 }
 
-.icademie-categorie__pill {
+.sailingloc-categorie__pill {
 	position: relative;
 	display: block;
 }
 
-.icademie-categorie__pill input {
+.sailingloc-categorie__pill input {
 	position: absolute;
 	inset: 0;
 	width: 100%;
@@ -824,7 +824,7 @@ html.icademie-categorie-panneau {
 	cursor: pointer;
 }
 
-.icademie-categorie__pill > span {
+.sailingloc-categorie__pill > span {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -840,23 +840,23 @@ html.icademie-categorie-panneau {
 	white-space: nowrap;
 }
 
-.icademie-categorie__pill:hover > span {
+.sailingloc-categorie__pill:hover > span {
 	border-color: var(--ic-primary);
 }
 
-.icademie-categorie__pill input:checked + span {
+.sailingloc-categorie__pill input:checked + span {
 	border-color: var(--ic-primary);
 	background: var(--ic-primary-light);
 	color: var(--ic-primary);
 	font-weight: 700;
 }
 
-.icademie-categorie__pill input:focus-visible + span {
+.sailingloc-categorie__pill input:focus-visible + span {
 	outline: 2px solid var(--ic-primary);
 	outline-offset: 2px;
 }
 
-.icademie-categorie__filters-actions {
+.sailingloc-categorie__filters-actions {
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
@@ -864,36 +864,36 @@ html.icademie-categorie-panneau {
 	padding-top: 14px;
 }
 
-.icademie-categorie .icademie-categorie__reset {
+.sailingloc-categorie .sailingloc-categorie__reset {
 	font-size: 15px;
 	font-weight: 700;
 }
 
-.icademie-categorie .icademie-categorie__filters-submit {
+.sailingloc-categorie .sailingloc-categorie__filters-submit {
 	width: 100%;
 }
 
 /* Ordinateur avec le script : les filtres s'appliquent dès qu'on les change. */
-.icademie-categorie.has-js .icademie-categorie__sidebar .icademie-categorie__filters-submit {
+.sailingloc-categorie.has-js .sailingloc-categorie__sidebar .sailingloc-categorie__filters-submit {
 	display: none;
 }
 
 /* Pendant le chargement de la nouvelle liste. */
-.icademie-categorie__listing.is-loading .icademie-categorie__results,
-.icademie-categorie__listing.is-loading .icademie-categorie__sidebar {
+.sailingloc-categorie__listing.is-loading .sailingloc-categorie__results,
+.sailingloc-categorie__listing.is-loading .sailingloc-categorie__sidebar {
 	opacity: 0.55;
 	transition: opacity 0.2s ease;
 }
 
 /* Zone 6 : nombre de résultats, filtres actifs, tri. */
-.icademie-categorie__results {
+.sailingloc-categorie__results {
 	display: flex;
 	flex-direction: column;
 	gap: 16px;
 	min-width: 0;
 }
 
-.icademie-categorie__toolbar {
+.sailingloc-categorie__toolbar {
 	display: grid;
 	grid-template-areas: "total active sort";
 	grid-template-columns: auto minmax(0, 1fr) auto;
@@ -902,12 +902,12 @@ html.icademie-categorie-panneau {
 	min-height: 72px;
 }
 
-.icademie-categorie .icademie-categorie__filters-open {
+.sailingloc-categorie .sailingloc-categorie__filters-open {
 	display: none;
 	grid-area: button;
 }
 
-.icademie-categorie__total {
+.sailingloc-categorie__total {
 	grid-area: total;
 	color: var(--ic-text);
 	font-size: 17px;
@@ -915,7 +915,7 @@ html.icademie-categorie-panneau {
 	white-space: nowrap;
 }
 
-.icademie-categorie__active {
+.sailingloc-categorie__active {
 	display: flex;
 	flex-wrap: wrap;
 	grid-area: active;
@@ -924,13 +924,13 @@ html.icademie-categorie-panneau {
 	min-width: 0;
 }
 
-.icademie-categorie__chips {
+.sailingloc-categorie__chips {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px;
 }
 
-.icademie-categorie .icademie-categorie__chip {
+.sailingloc-categorie .sailingloc-categorie__chip {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
@@ -946,19 +946,19 @@ html.icademie-categorie-panneau {
 	white-space: nowrap;
 }
 
-.icademie-categorie .icademie-categorie__chip:hover {
+.sailingloc-categorie .sailingloc-categorie__chip:hover {
 	background: var(--ic-primary-hover);
 	color: var(--ic-primary-dark);
 }
 
-.icademie-categorie .icademie-categorie__clear {
+.sailingloc-categorie .sailingloc-categorie__clear {
 	display: none;
 	font-size: 15px;
 	font-weight: 700;
 	white-space: nowrap;
 }
 
-.icademie-categorie__sort {
+.sailingloc-categorie__sort {
 	position: relative;
 	display: flex;
 	grid-area: sort;
@@ -966,7 +966,7 @@ html.icademie-categorie-panneau {
 	gap: 8px;
 }
 
-.icademie-categorie__sort-label {
+.sailingloc-categorie__sort-label {
 	color: var(--ic-text);
 	font-size: 12px;
 	font-weight: 700;
@@ -975,36 +975,36 @@ html.icademie-categorie-panneau {
 	white-space: nowrap;
 }
 
-.icademie-categorie__sort-face {
+.sailingloc-categorie__sort-face {
 	display: none;
 }
 
-.icademie-categorie .icademie-categorie__sort-select {
+.sailingloc-categorie .sailingloc-categorie__sort-select {
 	width: auto;
 	min-width: 180px;
 }
 
-.icademie-categorie.has-js .icademie-categorie__sort-submit {
+.sailingloc-categorie.has-js .sailingloc-categorie__sort-submit {
 	display: none;
 }
 
 /* Zone 7 : résultats. */
-.icademie-categorie__grid {
+.sailingloc-categorie__grid {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 20px;
 }
 
-.icademie-categorie__listing:not(.has-filters) .icademie-categorie__grid {
+.sailingloc-categorie__listing:not(.has-filters) .sailingloc-categorie__grid {
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.icademie-categorie__item {
+.sailingloc-categorie__item {
 	display: flex;
 	min-width: 0;
 }
 
-.icademie-categorie__card {
+.sailingloc-categorie__card {
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -1016,11 +1016,11 @@ html.icademie-categorie-panneau {
 	transition: box-shadow 0.15s ease;
 }
 
-.icademie-categorie__card:hover {
+.sailingloc-categorie__card:hover {
 	box-shadow: var(--ic-shadow-card-hover);
 }
 
-.icademie-categorie__card-media {
+.sailingloc-categorie__card-media {
 	position: relative;
 	aspect-ratio: 5 / 4;
 	overflow: hidden;
@@ -1028,7 +1028,7 @@ html.icademie-categorie-panneau {
 }
 
 /* Photos : défilement horizontal (glisser au doigt), une photo à la fois. */
-.icademie-categorie__photos {
+.sailingloc-categorie__photos {
 	display: flex;
 	height: 100%;
 	overflow-x: auto;
@@ -1037,29 +1037,29 @@ html.icademie-categorie-panneau {
 	scrollbar-width: none;
 }
 
-.icademie-categorie__photos::-webkit-scrollbar {
+.sailingloc-categorie__photos::-webkit-scrollbar {
 	display: none;
 }
 
-.icademie-categorie__photo {
+.sailingloc-categorie__photo {
 	flex: 0 0 100%;
 	height: 100%;
 	scroll-snap-align: start;
 }
 
 /* Plus précis que les règles « img { height: auto } » de WooCommerce. */
-.icademie-categorie .icademie-categorie__photo a,
-.icademie-categorie .icademie-categorie__photo img {
+.sailingloc-categorie .sailingloc-categorie__photo a,
+.sailingloc-categorie .sailingloc-categorie__photo img {
 	display: block;
 	width: 100%;
 	height: 100%;
 }
 
-.icademie-categorie .icademie-categorie__photo img {
+.sailingloc-categorie .sailingloc-categorie__photo img {
 	object-fit: cover;
 }
 
-.icademie-categorie .icademie-categorie__photo-nav {
+.sailingloc-categorie .sailingloc-categorie__photo-nav {
 	position: absolute;
 	top: 50%;
 	z-index: 2;
@@ -1080,32 +1080,32 @@ html.icademie-categorie-panneau {
 	cursor: pointer;
 }
 
-.icademie-categorie__photo-nav--prev {
+.sailingloc-categorie__photo-nav--prev {
 	left: 8px;
 }
 
-.icademie-categorie__photo-nav--next {
+.sailingloc-categorie__photo-nav--next {
 	right: 8px;
 }
 
-.icademie-categorie__card:hover .icademie-categorie__photo-nav,
-.icademie-categorie .icademie-categorie__photo-nav:focus-visible {
+.sailingloc-categorie__card:hover .sailingloc-categorie__photo-nav,
+.sailingloc-categorie .sailingloc-categorie__photo-nav:focus-visible {
 	opacity: 1;
 }
 
-.icademie-categorie .icademie-categorie__photo-nav:disabled {
+.sailingloc-categorie .sailingloc-categorie__photo-nav:disabled {
 	opacity: 0 !important;
 	pointer-events: none;
 }
 
 /* Écrans tactiles : on fait glisser les photos, sans boutons. */
 @media (hover: none) {
-	.icademie-categorie .icademie-categorie__photo-nav {
+	.sailingloc-categorie .sailingloc-categorie__photo-nav {
 		display: none;
 	}
 }
 
-.icademie-categorie__photo-dots {
+.sailingloc-categorie__photo-dots {
 	position: absolute;
 	bottom: 8px;
 	left: 50%;
@@ -1116,7 +1116,7 @@ html.icademie-categorie-panneau {
 	pointer-events: none;
 }
 
-.icademie-categorie__photo-dots > span {
+.sailingloc-categorie__photo-dots > span {
 	width: 6px;
 	height: 6px;
 	border-radius: 3px;
@@ -1125,12 +1125,12 @@ html.icademie-categorie-panneau {
 	transition: width 0.2s ease;
 }
 
-.icademie-categorie__photo-dots > span.is-active {
+.sailingloc-categorie__photo-dots > span.is-active {
 	width: 14px;
 	background: #fff;
 }
 
-.icademie-categorie__photo-empty {
+.sailingloc-categorie__photo-empty {
 	display: grid;
 	place-items: center;
 	width: 100%;
@@ -1138,7 +1138,7 @@ html.icademie-categorie-panneau {
 	color: var(--ic-muted);
 }
 
-.icademie-categorie__card-body {
+.sailingloc-categorie__card-body {
 	position: relative;
 	display: flex;
 	flex: 1;
@@ -1148,7 +1148,7 @@ html.icademie-categorie-panneau {
 }
 
 /* Le titre vient avant dans le code (lecteurs d'écran), le type et le port s'affichent au-dessus. */
-.icademie-categorie__card-kicker {
+.sailingloc-categorie__card-kicker {
 	order: -1;
 	overflow: hidden;
 	color: var(--ic-muted);
@@ -1161,7 +1161,7 @@ html.icademie-categorie-panneau {
 	white-space: nowrap;
 }
 
-.icademie-categorie .icademie-categorie__card-title {
+.sailingloc-categorie .sailingloc-categorie__card-title {
 	font-family: var(--ic-font-heading);
 	font-size: 19px;
 	font-weight: 600;
@@ -1170,40 +1170,40 @@ html.icademie-categorie-panneau {
 	text-transform: none;
 }
 
-.icademie-categorie .icademie-categorie__card-title a {
+.sailingloc-categorie .sailingloc-categorie__card-title a {
 	color: var(--ic-text);
 	text-decoration: none;
 }
 
 /* Lien du titre étendu au texte de la carte. */
-.icademie-categorie .icademie-categorie__card-title a::after {
+.sailingloc-categorie .sailingloc-categorie__card-title a::after {
 	content: "";
 	position: absolute;
 	inset: 0;
 }
 
-.icademie-categorie .icademie-categorie__card-title a:focus-visible {
+.sailingloc-categorie .sailingloc-categorie__card-title a:focus-visible {
 	outline: none;
 }
 
-.icademie-categorie .icademie-categorie__card-title a:focus-visible::after {
+.sailingloc-categorie .sailingloc-categorie__card-title a:focus-visible::after {
 	border-radius: 0 0 8px 8px;
 	outline: 2px solid var(--ic-primary);
 	outline-offset: -2px;
 }
 
-.icademie-categorie .icademie-categorie__card:hover .icademie-categorie__card-title a {
+.sailingloc-categorie .sailingloc-categorie__card:hover .sailingloc-categorie__card-title a {
 	color: var(--ic-primary-dark);
 	text-decoration: underline;
 }
 
-.icademie-categorie__card-specs {
+.sailingloc-categorie__card-specs {
 	color: var(--ic-muted);
 	font-size: 14px;
 	line-height: 20px;
 }
 
-.icademie-categorie__card-foot {
+.sailingloc-categorie__card-foot {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: baseline;
@@ -1213,7 +1213,7 @@ html.icademie-categorie-panneau {
 	padding-top: 3px;
 }
 
-.icademie-categorie__rating {
+.sailingloc-categorie__rating {
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
@@ -1222,14 +1222,14 @@ html.icademie-categorie-panneau {
 	font-weight: 700;
 }
 
-.icademie-categorie__rating-count {
+.sailingloc-categorie__rating-count {
 	color: var(--ic-muted);
 	font-weight: 400;
 }
 
 /* Badge (écologie, service ou caractéristique), posé en haut à gauche de la photo. Sélecteurs
    précis : la fiche annonce, qui reprend ces cartes, remet à zéro les marges de ses listes. */
-.icademie-categorie .icademie-categorie__badges {
+.sailingloc-categorie .sailingloc-categorie__badges {
 	position: absolute;
 	top: 10px;
 	right: 10px;
@@ -1241,7 +1241,7 @@ html.icademie-categorie-panneau {
 	pointer-events: none;
 }
 
-.icademie-categorie .icademie-categorie__badge {
+.sailingloc-categorie .sailingloc-categorie__badge {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
@@ -1256,27 +1256,27 @@ html.icademie-categorie-panneau {
 	white-space: nowrap;
 }
 
-.icademie-categorie .icademie-categorie__badge--eco {
+.sailingloc-categorie .sailingloc-categorie__badge--eco {
 	background: var(--ic-eco-light);
 	color: var(--ic-eco);
 }
 
-.icademie-categorie .icademie-categorie__badge--neutral {
+.sailingloc-categorie .sailingloc-categorie__badge--neutral {
 	background: var(--ic-surface);
 	box-shadow: inset 0 0 0 1px var(--ic-border);
 	color: var(--ic-text);
 }
 
-.icademie-categorie__rating .icademie-categorie__icon {
+.sailingloc-categorie__rating .sailingloc-categorie__icon {
 	color: var(--ic-star);
 }
 
-.icademie-categorie__rating--none {
+.sailingloc-categorie__rating--none {
 	color: var(--ic-muted);
 	font-weight: 400;
 }
 
-.icademie-categorie__price-tag {
+.sailingloc-categorie__price-tag {
 	color: var(--ic-text);
 	font-size: 20px;
 	font-weight: 700;
@@ -1284,23 +1284,23 @@ html.icademie-categorie-panneau {
 	white-space: nowrap;
 }
 
-.icademie-categorie__price-tag del {
+.sailingloc-categorie__price-tag del {
 	color: var(--ic-muted);
 	font-size: 14px;
 	font-weight: 400;
 }
 
-.icademie-categorie__price-tag ins {
+.sailingloc-categorie__price-tag ins {
 	text-decoration: none;
 }
 
-.icademie-categorie__price-day {
+.sailingloc-categorie__price-day {
 	color: var(--ic-muted);
 	font-size: 14px;
 	font-weight: 400;
 }
 
-.icademie-categorie__empty {
+.sailingloc-categorie__empty {
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
@@ -1314,14 +1314,14 @@ html.icademie-categorie-panneau {
 }
 
 /* Zone 8 : pagination (ordinateur, tablette) et « Afficher plus » (smartphone). */
-.icademie-categorie__pagination ul {
+.sailingloc-categorie__pagination ul {
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
 	gap: 8px;
 }
 
-.icademie-categorie .icademie-categorie__pagination .page-numbers {
+.sailingloc-categorie .sailingloc-categorie__pagination .page-numbers {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -1337,29 +1337,29 @@ html.icademie-categorie-panneau {
 	text-decoration: none;
 }
 
-.icademie-categorie .icademie-categorie__pagination a.page-numbers:hover {
+.sailingloc-categorie .sailingloc-categorie__pagination a.page-numbers:hover {
 	border-color: var(--ic-primary);
 	color: var(--ic-primary);
 }
 
-.icademie-categorie .icademie-categorie__pagination .page-numbers.current {
+.sailingloc-categorie .sailingloc-categorie__pagination .page-numbers.current {
 	border-color: var(--ic-primary);
 	background: var(--ic-primary);
 	color: #fff;
 }
 
-.icademie-categorie .icademie-categorie__pagination .page-numbers.dots {
+.sailingloc-categorie .sailingloc-categorie__pagination .page-numbers.dots {
 	min-width: 0;
 	border: 0;
 	background: transparent;
 }
 
-.icademie-categorie__pagination .page-numbers > span[aria-hidden] {
+.sailingloc-categorie__pagination .page-numbers > span[aria-hidden] {
 	font-size: 18px;
 	line-height: 1;
 }
 
-.icademie-categorie__more {
+.sailingloc-categorie__more {
 	display: none;
 	flex-direction: column;
 	align-items: stretch;
@@ -1367,13 +1367,13 @@ html.icademie-categorie-panneau {
 	text-align: center;
 }
 
-.icademie-categorie__more-status {
+.sailingloc-categorie__more-status {
 	color: var(--ic-muted);
 	font-size: 15px;
 }
 
 /* Barre de progression : bateaux vus sur le total. */
-.icademie-categorie__more-bar {
+.sailingloc-categorie__more-bar {
 	display: block;
 	height: 8px;
 	overflow: hidden;
@@ -1381,7 +1381,7 @@ html.icademie-categorie-panneau {
 	background: var(--ic-box);
 }
 
-.icademie-categorie__more-bar > span {
+.sailingloc-categorie__more-bar > span {
 	display: block;
 	height: 100%;
 	border-radius: 4px;
@@ -1393,21 +1393,21 @@ html.icademie-categorie-panneau {
  * Zone 9 : contenu éditorial et questions fréquentes.
  * --------------------------------------------------------------------------------------------- */
 
-.icademie-categorie__editorial {
+.sailingloc-categorie__editorial {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	gap: 24px;
 	padding-top: 16px;
 }
 
-.icademie-categorie__editorial.has-faq {
+.sailingloc-categorie__editorial.has-faq {
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 32px;
 }
 
-.icademie-categorie .icademie-categorie__section-title,
-.icademie-categorie .icademie-categorie__faq-title,
-.icademie-categorie .icademie-categorie__links-title {
+.sailingloc-categorie .sailingloc-categorie__section-title,
+.sailingloc-categorie .sailingloc-categorie__faq-title,
+.sailingloc-categorie .sailingloc-categorie__links-title {
 	margin-bottom: 12px;
 	color: var(--ic-text);
 	font-family: var(--ic-font-heading);
@@ -1418,17 +1418,17 @@ html.icademie-categorie-panneau {
 	text-transform: none;
 }
 
-.icademie-categorie__prose {
+.sailingloc-categorie__prose {
 	color: var(--ic-text);
 	font-size: 17px;
 	line-height: 26px;
 }
 
-.icademie-categorie__prose > * + * {
+.sailingloc-categorie__prose > * + * {
 	margin-top: 0.8em;
 }
 
-.icademie-categorie .icademie-categorie__prose :where(h2, h3, h4) {
+.sailingloc-categorie .sailingloc-categorie__prose :where(h2, h3, h4) {
 	color: var(--ic-text);
 	font-family: var(--ic-font-heading);
 	font-size: 20px;
@@ -1437,23 +1437,23 @@ html.icademie-categorie-panneau {
 	text-transform: none;
 }
 
-.icademie-categorie__prose ul {
+.sailingloc-categorie__prose ul {
 	padding-left: 1.4em;
 	list-style: disc;
 }
 
-.icademie-categorie__prose ol {
+.sailingloc-categorie__prose ol {
 	padding-left: 1.4em;
 	list-style: decimal;
 }
 
-.icademie-categorie__prose img {
+.sailingloc-categorie__prose img {
 	max-width: 100%;
 	height: auto;
 	border-radius: 8px;
 }
 
-.icademie-categorie .icademie-categorie__readmore {
+.sailingloc-categorie .sailingloc-categorie__readmore {
 	align-self: flex-start;
 	margin: 6px 0 0;
 	padding: 6px 0;
@@ -1468,40 +1468,40 @@ html.icademie-categorie-panneau {
 	cursor: pointer;
 }
 
-.icademie-categorie .icademie-categorie__readmore:hover {
+.sailingloc-categorie .sailingloc-categorie__readmore:hover {
 	color: var(--ic-primary-dark);
 }
 
-.icademie-categorie__editorial-text {
+.sailingloc-categorie__editorial-text {
 	display: flex;
 	flex-direction: column;
 	min-width: 0;
 }
 
-.icademie-categorie__faq {
+.sailingloc-categorie__faq {
 	display: flex;
 	flex-direction: column;
 	gap: 8px;
 	min-width: 0;
 }
 
-.icademie-categorie .icademie-categorie__faq-title {
+.sailingloc-categorie .sailingloc-categorie__faq-title {
 	margin-bottom: 4px;
 	font-size: 20px;
 	line-height: 26px;
 }
 
-.icademie-categorie__faq-item {
+.sailingloc-categorie__faq-item {
 	border: 1px solid var(--ic-border);
 	border-radius: 8px;
 	background: var(--ic-surface);
 }
 
-.icademie-categorie__faq-item:hover {
+.sailingloc-categorie__faq-item:hover {
 	border-color: var(--ic-primary);
 }
 
-.icademie-categorie__faq-question {
+.sailingloc-categorie__faq-question {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -1517,20 +1517,20 @@ html.icademie-categorie-panneau {
 	cursor: pointer;
 }
 
-.icademie-categorie__faq-question::-webkit-details-marker {
+.sailingloc-categorie__faq-question::-webkit-details-marker {
 	display: none;
 }
 
-.icademie-categorie__faq-question .icademie-categorie__icon {
+.sailingloc-categorie__faq-question .sailingloc-categorie__icon {
 	color: var(--ic-primary);
 	transition: transform 0.2s ease;
 }
 
-.icademie-categorie__faq-item[open] .icademie-categorie__faq-question .icademie-categorie__icon {
+.sailingloc-categorie__faq-item[open] .sailingloc-categorie__faq-question .sailingloc-categorie__icon {
 	transform: rotate(180deg);
 }
 
-.icademie-categorie .icademie-categorie__faq-answer {
+.sailingloc-categorie .sailingloc-categorie__faq-answer {
 	padding: 0 16px 16px;
 	font-size: 15px;
 	line-height: 22px;
@@ -1540,18 +1540,18 @@ html.icademie-categorie-panneau {
  * Zone 10 : maillage interne.
  * --------------------------------------------------------------------------------------------- */
 
-.icademie-categorie .icademie-categorie__links-title {
+.sailingloc-categorie .sailingloc-categorie__links-title {
 	font-size: 20px;
 	line-height: 26px;
 }
 
-.icademie-categorie__links-list {
+.sailingloc-categorie__links-list {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px;
 }
 
-.icademie-categorie .icademie-categorie__tag {
+.sailingloc-categorie .sailingloc-categorie__tag {
 	display: inline-flex;
 	align-items: center;
 	height: 32px;
@@ -1566,15 +1566,15 @@ html.icademie-categorie-panneau {
 	white-space: nowrap;
 }
 
-.icademie-categorie .icademie-categorie__tag:hover {
+.sailingloc-categorie .sailingloc-categorie__tag:hover {
 	border-color: var(--ic-primary);
 	color: var(--ic-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.icademie-categorie *,
-	.icademie-categorie *::before,
-	.icademie-categorie *::after {
+	.sailingloc-categorie *,
+	.sailingloc-categorie *::before,
+	.sailingloc-categorie *::after {
 		transition: none !important;
 	}
 }
@@ -1583,47 +1583,47 @@ html.icademie-categorie-panneau {
  * Tablette : zoning 768 px (bloc de 600 à 1023 px de large).
  * --------------------------------------------------------------------------------------------- */
 
-@container icademie-categorie (max-width: 1023px) {
+@container sailingloc-categorie (max-width: 1023px) {
 
-	.icademie-categorie__inner {
+	.sailingloc-categorie__inner {
 		gap: 20px;
 		padding: 20px 32px 48px;
 	}
 
-	.icademie-categorie__head.has-image {
+	.sailingloc-categorie__head.has-image {
 		grid-template-columns: minmax(0, 1fr) 180px;
 		gap: 24px;
 	}
 
-	.icademie-categorie__head-text {
+	.sailingloc-categorie__head-text {
 		flex-direction: column;
 		flex-wrap: nowrap;
 		align-items: flex-start;
 		justify-content: center;
 	}
 
-	.icademie-categorie__head.has-image .icademie-categorie__head-text {
+	.sailingloc-categorie__head.has-image .sailingloc-categorie__head-text {
 		min-height: 130px;
 	}
 
-	.icademie-categorie .icademie-categorie__title {
+	.sailingloc-categorie .sailingloc-categorie__title {
 		font-size: 34px;
 		line-height: 40px;
 	}
 
-	.icademie-categorie__intro {
+	.sailingloc-categorie__intro {
 		order: 1;
 		font-size: 16px;
 		line-height: 24px;
 	}
 
-	.icademie-categorie__count {
+	.sailingloc-categorie__count {
 		order: 2;
 	}
 
 	/* Recherche : résumé et bouton « Modifier », le formulaire s'ouvre dans un panneau. */
 	/* Encart « écume » : la recherche résumée dans un champ blanc, et « Modifier ». */
-	.icademie-categorie.has-js .icademie-categorie__summary {
+	.sailingloc-categorie.has-js .sailingloc-categorie__summary {
 		position: relative;
 		display: flex;
 		align-items: center;
@@ -1642,15 +1642,15 @@ html.icademie-categorie-panneau {
 		cursor: pointer;
 	}
 
-	.icademie-categorie.has-js .icademie-categorie__summary:hover .icademie-categorie__summary-text {
+	.sailingloc-categorie.has-js .sailingloc-categorie__summary:hover .sailingloc-categorie__summary-text {
 		border-color: var(--ic-primary);
 	}
 
-	.icademie-categorie__summary-label {
+	.sailingloc-categorie__summary-label {
 		display: none;
 	}
 
-	.icademie-categorie__summary-icon {
+	.sailingloc-categorie__summary-icon {
 		position: absolute;
 		top: 50%;
 		left: 34px;
@@ -1658,7 +1658,7 @@ html.icademie-categorie-panneau {
 		transform: translateY(-50%);
 	}
 
-	.icademie-categorie__summary-text {
+	.sailingloc-categorie__summary-text {
 		flex: 1;
 		min-width: 0;
 		height: 44px;
@@ -1672,16 +1672,16 @@ html.icademie-categorie-panneau {
 		white-space: nowrap;
 	}
 
-	.icademie-categorie__summary-part.is-empty {
+	.sailingloc-categorie__summary-part.is-empty {
 		color: var(--ic-placeholder);
 	}
 
-	.icademie-categorie__summary-sep {
+	.sailingloc-categorie__summary-sep {
 		margin: 0 6px;
 		color: var(--ic-muted);
 	}
 
-	.icademie-categorie__summary-action {
+	.sailingloc-categorie__summary-action {
 		display: inline-flex;
 		flex: none;
 		align-items: center;
@@ -1694,68 +1694,68 @@ html.icademie-categorie-panneau {
 		font-weight: 700;
 	}
 
-	.icademie-categorie.has-js .icademie-categorie__search-slot {
+	.sailingloc-categorie.has-js .sailingloc-categorie__search-slot {
 		display: none;
 	}
 
 	/* Sans script : le formulaire reste dans la page, sur trois colonnes. */
-	.icademie-categorie__search-slot .icademie-categorie__search-form {
+	.sailingloc-categorie__search-slot .sailingloc-categorie__search-form {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 
-	.icademie-categorie__search-slot .icademie-categorie__field--destination,
-	.icademie-categorie__search-slot .icademie-categorie__search-submit {
+	.sailingloc-categorie__search-slot .sailingloc-categorie__field--destination,
+	.sailingloc-categorie__search-slot .sailingloc-categorie__search-submit {
 		grid-column: 1 / -1;
 	}
 
 	/* Panneau de recherche : en haut de l'écran. */
-	.icademie-categorie__dialog--search[open] {
+	.sailingloc-categorie__dialog--search[open] {
 		inset: 0 0 auto;
 		height: auto;
 		max-height: 100%;
 	}
 
-	.icademie-categorie__dialog--search .icademie-categorie__search-form {
+	.sailingloc-categorie__dialog--search .sailingloc-categorie__search-form {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		padding: 16px 24px 24px;
 	}
 
-	.icademie-categorie__dialog--search .icademie-categorie__field--passagers {
+	.sailingloc-categorie__dialog--search .sailingloc-categorie__field--passagers {
 		grid-column: auto;
 	}
 
 	/* Filtres : panneau latéral, par-dessus la liste. */
-	.icademie-categorie__listing.has-filters {
+	.sailingloc-categorie__listing.has-filters {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
-	.icademie-categorie.has-js .icademie-categorie__sidebar {
+	.sailingloc-categorie.has-js .sailingloc-categorie__sidebar {
 		display: none;
 	}
 
 	/* Sans script : les filtres restent dans la page, sur deux colonnes. */
-	.icademie-categorie__sidebar .icademie-categorie__filters {
+	.sailingloc-categorie__sidebar .sailingloc-categorie__filters {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		column-gap: 24px;
 	}
 
-	.icademie-categorie__sidebar .icademie-categorie__filters-title,
-	.icademie-categorie__sidebar .icademie-categorie__filters-actions {
+	.sailingloc-categorie__sidebar .sailingloc-categorie__filters-title,
+	.sailingloc-categorie__sidebar .sailingloc-categorie__filters-actions {
 		grid-column: 1 / -1;
 	}
 
-	.icademie-categorie__dialog--filters[open] {
+	.sailingloc-categorie__dialog--filters[open] {
 		inset: 0 auto 0 0;
 		width: min(400px, 100%);
 	}
 
-	.icademie-categorie__dialog .icademie-categorie__filters {
+	.sailingloc-categorie__dialog .sailingloc-categorie__filters {
 		padding: 0 16px;
 	}
 
-	.icademie-categorie__dialog .icademie-categorie__filters-title {
+	.sailingloc-categorie__dialog .sailingloc-categorie__filters-title {
 		position: absolute !important;
 		width: 1px;
 		height: 1px;
@@ -1767,7 +1767,7 @@ html.icademie-categorie-panneau {
 		border: 0;
 	}
 
-	.icademie-categorie__dialog .icademie-categorie__filters-actions {
+	.sailingloc-categorie__dialog .sailingloc-categorie__filters-actions {
 		position: sticky;
 		bottom: 0;
 		z-index: 1;
@@ -1780,52 +1780,52 @@ html.icademie-categorie-panneau {
 		background: var(--ic-surface);
 	}
 
-	.icademie-categorie__dialog .icademie-categorie__filters-submit {
+	.sailingloc-categorie__dialog .sailingloc-categorie__filters-submit {
 		width: auto;
 		flex: 1;
 		max-width: 240px;
 	}
 
-	.icademie-categorie__dialog .icademie-categorie__group:last-of-type {
+	.sailingloc-categorie__dialog .sailingloc-categorie__group:last-of-type {
 		border-bottom: 0;
 	}
 
-	.icademie-categorie__dialog--search .icademie-categorie__search-form {
+	.sailingloc-categorie__dialog--search .sailingloc-categorie__search-form {
 		background: none;
 	}
 
 	/* Barre : « Filtres (n) », nombre de résultats et tri ; filtres actifs en dessous. */
-	.icademie-categorie__toolbar {
+	.sailingloc-categorie__toolbar {
 		grid-template-areas:
 			"button total sort"
 			"active active active";
 		grid-template-columns: auto minmax(0, 1fr) auto;
 	}
 
-	.icademie-categorie__toolbar:not(.has-chips) {
+	.sailingloc-categorie__toolbar:not(.has-chips) {
 		grid-template-areas: "button total sort";
 	}
 
-	.icademie-categorie.has-js .icademie-categorie__filters-open {
+	.sailingloc-categorie.has-js .sailingloc-categorie__filters-open {
 		display: inline-flex;
 		padding: 0 18px;
 	}
 
-	.icademie-categorie .icademie-categorie__clear {
+	.sailingloc-categorie .sailingloc-categorie__clear {
 		display: inline;
 	}
 
-	.icademie-categorie__grid,
-	.icademie-categorie__listing:not(.has-filters) .icademie-categorie__grid {
+	.sailingloc-categorie__grid,
+	.sailingloc-categorie__listing:not(.has-filters) .sailingloc-categorie__grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
-	.icademie-categorie__editorial.has-faq {
+	.sailingloc-categorie__editorial.has-faq {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 24px;
 	}
 
-	.icademie-categorie .icademie-categorie__section-title {
+	.sailingloc-categorie .sailingloc-categorie__section-title {
 		font-size: 26px;
 		line-height: 32px;
 	}
@@ -1835,55 +1835,55 @@ html.icademie-categorie-panneau {
  * Smartphone : zoning 390 px (bloc de moins de 600 px de large).
  * --------------------------------------------------------------------------------------------- */
 
-@container icademie-categorie (max-width: 599px) {
+@container sailingloc-categorie (max-width: 599px) {
 
-	.icademie-categorie__inner {
+	.sailingloc-categorie__inner {
 		gap: 16px;
 		padding: 16px 16px 40px;
 	}
 
 	/* Fil d'Ariane : retour au niveau au-dessus. */
-	.icademie-categorie__crumbs {
+	.sailingloc-categorie__crumbs {
 		display: none;
 	}
 
-	.icademie-categorie .icademie-categorie__back {
+	.sailingloc-categorie .sailingloc-categorie__back {
 		display: inline-flex;
 	}
 
-	.icademie-categorie__head,
-	.icademie-categorie__head.has-image {
+	.sailingloc-categorie__head,
+	.sailingloc-categorie__head.has-image {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
-	.icademie-categorie__head-media {
+	.sailingloc-categorie__head-media {
 		display: none;
 	}
 
-	.icademie-categorie__head-text,
-	.icademie-categorie__head.has-image .icademie-categorie__head-text {
+	.sailingloc-categorie__head-text,
+	.sailingloc-categorie__head.has-image .sailingloc-categorie__head-text {
 		gap: 6px;
 		min-height: 0;
 	}
 
-	.icademie-categorie .icademie-categorie__title {
+	.sailingloc-categorie .sailingloc-categorie__title {
 		font-size: 30px;
 		line-height: 36px;
 	}
 
-	.icademie-categorie__intro {
+	.sailingloc-categorie__intro {
 		font-size: 16px;
 		line-height: 24px;
 	}
 
 	/* Recherche : « Votre recherche », résumé en pastille ; la recherche s'ouvre en plein écran. */
-	.icademie-categorie.has-js .icademie-categorie__summary {
+	.sailingloc-categorie.has-js .sailingloc-categorie__summary {
 		flex-wrap: wrap;
 		gap: 10px;
 		padding: 16px;
 	}
 
-	.icademie-categorie__summary-label {
+	.sailingloc-categorie__summary-label {
 		display: block;
 		flex-basis: 100%;
 		color: var(--ic-text);
@@ -1894,73 +1894,73 @@ html.icademie-categorie-panneau {
 		text-transform: uppercase;
 	}
 
-	.icademie-categorie__summary-icon {
+	.sailingloc-categorie__summary-icon {
 		top: auto;
 		bottom: 30px;
 		left: 30px;
 		transform: none;
 	}
 
-	.icademie-categorie__summary-text {
+	.sailingloc-categorie__summary-text {
 		border-radius: 999px;
 	}
 
-	.icademie-categorie__summary-action {
+	.sailingloc-categorie__summary-action {
 		display: none;
 	}
 
-	.icademie-categorie__search-slot .icademie-categorie__search-form {
+	.sailingloc-categorie__search-slot .sailingloc-categorie__search-form {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		padding: 12px;
 	}
 
-	.icademie-categorie__search-slot .icademie-categorie__field--passagers {
+	.sailingloc-categorie__search-slot .sailingloc-categorie__field--passagers {
 		grid-column: 1 / -1;
 	}
 
-	.icademie-categorie__dialog--search[open] {
+	.sailingloc-categorie__dialog--search[open] {
 		inset: 0;
 		height: 100%;
 	}
 
-	.icademie-categorie__dialog--search .icademie-categorie__search-form {
+	.sailingloc-categorie__dialog--search .sailingloc-categorie__search-form {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		padding: 16px;
 	}
 
-	.icademie-categorie__dialog--search .icademie-categorie__field--passagers {
+	.sailingloc-categorie__dialog--search .sailingloc-categorie__field--passagers {
 		grid-column: 1 / -1;
 	}
 
-	.icademie-categorie__dialog--filters[open] {
+	.sailingloc-categorie__dialog--filters[open] {
 		width: 100%;
 	}
 
-	.icademie-categorie__sidebar .icademie-categorie__filters {
+	.sailingloc-categorie__sidebar .sailingloc-categorie__filters {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
 	/* 16 px : pas de zoom automatique de Safari (iOS) quand on touche un champ. */
-	.icademie-categorie .icademie-categorie__control {
+	.sailingloc-categorie .sailingloc-categorie__control {
 		font-size: 16px;
 	}
 
-	.icademie-categorie .icademie-categorie__step {
+	.sailingloc-categorie .sailingloc-categorie__step {
 		width: 44px;
 		height: 44px;
 	}
 
-	.icademie-categorie .icademie-categorie__stepper-input {
+	.sailingloc-categorie .sailingloc-categorie__stepper-input {
 		height: 44px;
 		min-height: 44px;
 	}
 
-	.icademie-categorie__pill > span {
+	.sailingloc-categorie__pill > span {
 		min-width: 44px;
 		height: 44px;
 	}
 
-	.icademie-categorie__check {
+	.sailingloc-categorie__check {
 		min-height: 40px;
 	}
 
@@ -1971,8 +1971,8 @@ html.icademie-categorie-panneau {
 	 * sans couvrir le pied de page. Dans le code, elle reste avant les bateaux : ordre de lecture et
 	 * de tabulation inchangé (filtres, puis résultats).
 	 */
-	.icademie-categorie__toolbar,
-	.icademie-categorie__toolbar:not(.has-chips) {
+	.sailingloc-categorie__toolbar,
+	.sailingloc-categorie__toolbar:not(.has-chips) {
 		position: sticky;
 		bottom: 0;
 		z-index: 5;
@@ -1990,30 +1990,30 @@ html.icademie-categorie-panneau {
 		box-shadow: 0 -4px 16px rgba(15, 34, 51, 0.14);
 	}
 
-	.icademie-categorie__toolbar {
+	.sailingloc-categorie__toolbar {
 		grid-template-areas:
 			"button sort"
 			"active active"
 			"total total";
 	}
 
-	.icademie-categorie__toolbar:not(.has-chips) {
+	.sailingloc-categorie__toolbar:not(.has-chips) {
 		grid-template-areas:
 			"button sort"
 			"total total";
 	}
 
-	.icademie-categorie.has-js .icademie-categorie__filters-open {
+	.sailingloc-categorie.has-js .sailingloc-categorie__filters-open {
 		justify-content: center;
 		width: 100%;
 		padding: 0 12px;
 	}
 
-	.icademie-categorie__total {
+	.sailingloc-categorie__total {
 		font-size: 15px;
 	}
 
-	.icademie-categorie__active {
+	.sailingloc-categorie__active {
 		flex-wrap: nowrap;
 		margin: 0 -16px;
 		padding: 2px 16px;
@@ -2021,20 +2021,20 @@ html.icademie-categorie-panneau {
 		scrollbar-width: none;
 	}
 
-	.icademie-categorie__active::-webkit-scrollbar {
+	.sailingloc-categorie__active::-webkit-scrollbar {
 		display: none;
 	}
 
-	.icademie-categorie__chips {
+	.sailingloc-categorie__chips {
 		flex-wrap: nowrap;
 	}
 
-	.icademie-categorie .icademie-categorie__clear {
+	.sailingloc-categorie .sailingloc-categorie__clear {
 		display: none;
 	}
 
 	/* « Trier » : la liste du navigateur, sous un bouton. */
-	.icademie-categorie__sort-label {
+	.sailingloc-categorie__sort-label {
 		position: absolute !important;
 		width: 1px;
 		height: 1px;
@@ -2046,7 +2046,7 @@ html.icademie-categorie-panneau {
 		border: 0;
 	}
 
-	.icademie-categorie.has-js .icademie-categorie__sort-face {
+	.sailingloc-categorie.has-js .sailingloc-categorie__sort-face {
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -2062,7 +2062,7 @@ html.icademie-categorie-panneau {
 		font-weight: 700;
 	}
 
-	.icademie-categorie.has-js .icademie-categorie__sort-select {
+	.sailingloc-categorie.has-js .sailingloc-categorie__sort-select {
 		position: absolute;
 		inset: 0;
 		width: 100%;
@@ -2071,65 +2071,65 @@ html.icademie-categorie-panneau {
 		opacity: 0;
 	}
 
-	.icademie-categorie.has-js .icademie-categorie__sort-select:focus-visible + .icademie-categorie__sort-submit,
-	.icademie-categorie.has-js .icademie-categorie__sort:focus-within .icademie-categorie__sort-face {
+	.sailingloc-categorie.has-js .sailingloc-categorie__sort-select:focus-visible + .sailingloc-categorie__sort-submit,
+	.sailingloc-categorie.has-js .sailingloc-categorie__sort:focus-within .sailingloc-categorie__sort-face {
 		outline: 2px solid var(--ic-primary);
 		outline-offset: 2px;
 	}
 
-	.icademie-categorie .icademie-categorie__sort-select {
+	.sailingloc-categorie .sailingloc-categorie__sort-select {
 		min-width: 0;
 	}
 
-	.icademie-categorie__grid,
-	.icademie-categorie__listing:not(.has-filters) .icademie-categorie__grid {
+	.sailingloc-categorie__grid,
+	.sailingloc-categorie__listing:not(.has-filters) .sailingloc-categorie__grid {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 16px;
 	}
 
-	.icademie-categorie__pagination {
+	.sailingloc-categorie__pagination {
 		display: none;
 	}
 
-	.icademie-categorie__more {
+	.sailingloc-categorie__more {
 		display: flex;
 	}
 
-	.icademie-categorie .icademie-categorie__more-link {
+	.sailingloc-categorie .sailingloc-categorie__more-link {
 		width: 100%;
 	}
 
-	.icademie-categorie__editorial {
+	.sailingloc-categorie__editorial {
 		gap: 20px;
 		padding-top: 20px;
 	}
 
-	.icademie-categorie .icademie-categorie__section-title {
+	.sailingloc-categorie .sailingloc-categorie__section-title {
 		font-size: 24px;
 		line-height: 30px;
 	}
 
-	.icademie-categorie .icademie-categorie__faq-title,
-	.icademie-categorie .icademie-categorie__links-title {
+	.sailingloc-categorie .sailingloc-categorie__faq-title,
+	.sailingloc-categorie .sailingloc-categorie__links-title {
 		font-size: 20px;
 		line-height: 26px;
 	}
 
 	/* Texte replié après quelques lignes : « Lire la suite ». */
-	.icademie-categorie.has-js .icademie-categorie__prose.is-collapsible:not(.is-expanded) {
+	.sailingloc-categorie.has-js .sailingloc-categorie__prose.is-collapsible:not(.is-expanded) {
 		max-height: 9.6em;
 		overflow: hidden;
 		-webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
 		mask-image: linear-gradient(to bottom, #000 55%, transparent);
 	}
 
-	.icademie-categorie__prose {
+	.sailingloc-categorie__prose {
 		font-size: 16px;
 		line-height: 24px;
 	}
 
 	/* Maillage : ruban horizontal. */
-	.icademie-categorie__links-list {
+	.sailingloc-categorie__links-list {
 		flex-wrap: nowrap;
 		margin: 0 -16px;
 		padding: 2px 16px 6px;
@@ -2137,19 +2137,19 @@ html.icademie-categorie-panneau {
 		scrollbar-width: none;
 	}
 
-	.icademie-categorie__links-list::-webkit-scrollbar {
+	.sailingloc-categorie__links-list::-webkit-scrollbar {
 		display: none;
 	}
 
-	.icademie-categorie__links-list > li {
+	.sailingloc-categorie__links-list > li {
 		flex: none;
 	}
 }
 
 /* « Lire la suite » : seulement quand le texte est replié (smartphone). */
-@container icademie-categorie (min-width: 600px) {
+@container sailingloc-categorie (min-width: 600px) {
 
-	.icademie-categorie .icademie-categorie__readmore {
+	.sailingloc-categorie .sailingloc-categorie__readmore {
 		display: none !important;
 	}
 }
@@ -2161,24 +2161,24 @@ html.icademie-categorie-panneau {
  */
 @media print {
 
-	.icademie-categorie :is(.icademie-categorie__breadcrumb, .icademie-categorie__text-search, .icademie-categorie__search, .icademie-categorie__sidebar, .icademie-categorie__dialog, .icademie-categorie__filters-open, .icademie-categorie__clear, .icademie-categorie__sort, .icademie-categorie__pagination, .icademie-categorie__more-bar, .icademie-categorie__more-link, .icademie-categorie__readmore, .icademie-categorie__links, .icademie-categorie__photo-nav, .icademie-categorie__photo-dots) {
+	.sailingloc-categorie :is(.sailingloc-categorie__breadcrumb, .sailingloc-categorie__text-search, .sailingloc-categorie__search, .sailingloc-categorie__sidebar, .sailingloc-categorie__dialog, .sailingloc-categorie__filters-open, .sailingloc-categorie__clear, .sailingloc-categorie__sort, .sailingloc-categorie__pagination, .sailingloc-categorie__more-bar, .sailingloc-categorie__more-link, .sailingloc-categorie__readmore, .sailingloc-categorie__links, .sailingloc-categorie__photo-nav, .sailingloc-categorie__photo-dots) {
 		display: none !important;
 	}
 
 	/* Sans la colonne des filtres, les bateaux prennent toute la largeur. */
-	.icademie-categorie__listing.has-filters {
+	.sailingloc-categorie__listing.has-filters {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
 	/* Texte replié sur smartphone et réponses des questions fermées : imprimés en entier. */
-	.icademie-categorie.has-js .icademie-categorie__prose.is-collapsible:not(.is-expanded) {
+	.sailingloc-categorie.has-js .sailingloc-categorie__prose.is-collapsible:not(.is-expanded) {
 		max-height: none !important;
 		overflow: visible !important;
 		-webkit-mask-image: none !important;
 		mask-image: none !important;
 	}
 
-	.icademie-categorie__faq-item::details-content {
+	.sailingloc-categorie__faq-item::details-content {
 		content-visibility: visible;
 	}
 }

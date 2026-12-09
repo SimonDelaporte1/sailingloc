@@ -26,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
 final class Sailingloc_Page_Accueil_Newsletter {
 
 	/** Conteneur de l'ancien code d'intégration. */
-	const LEGACY_TARGET = 'icademie-accueil-hubspot';
+	const LEGACY_TARGET = 'sailingloc-accueil-hubspot';
 
 	/**
 	 * Page Newsletter : celle de l'adresse indiquée dans les réglages, sinon la page « newsletter ».
@@ -184,7 +184,7 @@ final class Sailingloc_Page_Accueil_Newsletter {
 	 */
 	public static function markup( $form ) {
 		if ( Sailingloc_Page_Accueil::is_editor_preview() ) {
-			return '<p class="icademie-accueil__newsletter-preview">' . esc_html__( 'Formulaire HubSpot de la page Newsletter (affiché sur le site).', 'sailingloc-page-accueil' ) . '</p>';
+			return '<p class="sailingloc-accueil__newsletter-preview">' . esc_html__( 'Formulaire HubSpot de la page Newsletter (affiché sur le site).', 'sailingloc-page-accueil' ) . '</p>';
 		}
 
 		// Le script de HubSpot (avec le reCAPTCHA qu'il appelle : environ 600 Ko) n'est pas chargé
@@ -194,7 +194,7 @@ final class Sailingloc_Page_Accueil_Newsletter {
 		switch ( $form['type'] ) {
 			case 'frame':
 				return sprintf(
-					'<div class="hs-form-frame" data-region="%1$s" data-form-id="%2$s" data-portal-id="%3$s" data-icademie-hubspot="%4$s"></div>',
+					'<div class="hs-form-frame" data-region="%1$s" data-form-id="%2$s" data-portal-id="%3$s" data-sailingloc-hubspot="%4$s"></div>',
 					esc_attr( '' !== $form['region'] ? $form['region'] : 'na1' ),
 					esc_attr( $form['form'] ),
 					esc_attr( $form['portal'] ),
@@ -214,7 +214,7 @@ final class Sailingloc_Page_Accueil_Newsletter {
 
 				// Formulaire créé par hbspt.forms.create( réglages ) une fois le script chargé.
 				return sprintf(
-					'<div id="%1$s" data-icademie-hubspot="%2$s" data-icademie-hubspot-form="%3$s"></div>',
+					'<div id="%1$s" data-sailingloc-hubspot="%2$s" data-sailingloc-hubspot-form="%3$s"></div>',
 					esc_attr( self::LEGACY_TARGET ),
 					esc_url( $form['script'] ),
 					esc_attr( (string) wp_json_encode( $settings ) )

@@ -1,5 +1,5 @@
 /**
- * Icademie – En-tête et pied de page : panneau du menu (tablette, smartphone, menu trop long),
+ * SailingLoc – En-tête et pied de page : panneau du menu (tablette, smartphone, menu trop long),
  * sous-menus, « Top destinations », recherche, lien du panier, colonnes repliables du pied de page
  * (smartphone).
  *
@@ -16,7 +16,7 @@
 	'use strict';
 
 	const reduceMotion = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
-	const CHEVRON = '<svg class="icademie-ep__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>';
+	const CHEVRON = '<svg class="sailingloc-ep__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>';
 
 	document.querySelectorAll( '[data-entete]' ).forEach( initHeader );
 	document.querySelectorAll( '[data-pied]' ).forEach( initFooter );
@@ -29,14 +29,14 @@
 	function initHeader( header ) {
 		header.classList.add( 'has-js' );
 
-		const bar = header.querySelector( '.icademie-entete__bar' );
+		const bar = header.querySelector( '.sailingloc-entete__bar' );
 		const nav = header.querySelector( '[data-nav]' );
 		const panel = header.querySelector( '[data-menu-panel]' );
 		// Deux boutons « Menu » (avant le logo sur smartphone, après les boutons ailleurs) : un seul
 		// est affiché à chaque largeur.
 		const openers = Array.from( header.querySelectorAll( '[data-menu-open]' ) );
 		const panelReady = !! ( panel && openers.length && 'function' === typeof window.HTMLDialogElement );
-		const destinations = header.querySelector( '.icademie-entete__destinations--barre' );
+		const destinations = header.querySelector( '.sailingloc-entete__destinations--barre' );
 		const searchToggle = header.querySelector( '[data-search-toggle]' );
 		const searchPanel = header.querySelector( '[data-search-panel]' );
 		const cart = header.querySelector( '[data-cart]' );
@@ -53,7 +53,7 @@
 				opener.addEventListener( 'click', () => {
 					closeSearch();
 					closeDestinations();
-					document.documentElement.classList.add( 'icademie-entete-panneau' );
+					document.documentElement.classList.add( 'sailingloc-entete-panneau' );
 					panel.showModal();
 				} );
 			} );
@@ -61,7 +61,7 @@
 			panel.addEventListener( 'close', () => {
 				const visible = openers.find( ( opener ) => opener.offsetParent );
 
-				document.documentElement.classList.remove( 'icademie-entete-panneau' );
+				document.documentElement.classList.remove( 'sailingloc-entete-panneau' );
 				if ( visible ) {
 					visible.focus();
 				}
@@ -70,7 +70,7 @@
 
 		// Sous-menus de la barre : ouverts au survol et au focus (CSS), ouverts ou fermés au clic.
 		header.querySelectorAll( '[data-submenu-toggle]' ).forEach( ( toggle ) => {
-			const item = toggle.closest( '.icademie-entete__item' );
+			const item = toggle.closest( '.sailingloc-entete__item' );
 
 			toggle.addEventListener( 'click', () => {
 				const open = 'true' !== toggle.getAttribute( 'aria-expanded' );
@@ -114,7 +114,7 @@
 		}
 
 		function closeSubmenus( except ) {
-			header.querySelectorAll( '.icademie-entete__item.is-open' ).forEach( ( item ) => {
+			header.querySelectorAll( '.sailingloc-entete__item.is-open' ).forEach( ( item ) => {
 				if ( item !== except ) {
 					reset( item, item.querySelector( '[data-submenu-toggle]' ) );
 				}
@@ -140,7 +140,7 @@
 		}
 
 		function placeDestinations() {
-			const menu = destinations.querySelector( '.icademie-entete__destinations-menu' );
+			const menu = destinations.querySelector( '.sailingloc-entete__destinations-menu' );
 			const margin = 16;
 			const width = document.documentElement.clientWidth;
 
@@ -285,7 +285,7 @@
 					const button = document.createElement( 'button' );
 
 					button.type = 'button';
-					button.className = 'icademie-pied__toggle';
+					button.className = 'sailingloc-pied__toggle';
 					button.setAttribute( 'aria-expanded', 'false' );
 					button.setAttribute( 'aria-controls', list.id );
 					button.innerHTML = '<span></span>' + CHEVRON;

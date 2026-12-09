@@ -21,7 +21,7 @@ require_once __DIR__ . '/includes/class-sailingloc-page-contact-form.php';
  * Le bloc « Page contact » (icademie/page-contact) affiche tout le contenu de la page, du fil
  * d'Ariane au bandeau d'assistance : zones 2 à 8 du zoning. L'en-tête et le pied de page (zones 1
  * et 9, communs à tout le site) sont ceux du thème, ou ceux de
- * l'extension « Icademie – En-tête et pied de page » qui les remplace.
+ * l'extension « SailingLoc – En-tête et pied de page » qui les remplace.
  *
  * Une page qui contient ce bloc utilise automatiquement le modèle « Page de contact » : pleine
  * largeur et sans titre de page, puisque le bloc affiche son propre titre. Un autre modèle choisi
@@ -39,10 +39,10 @@ final class Sailingloc_Page_Contact {
 	const TEMPLATE_SLUG = 'icademie-page-contact';
 
 	/** Poignée commune de la feuille de styles et du script. */
-	const HANDLE = 'icademie-page-contact';
+	const HANDLE = 'sailingloc-page-contact';
 
 	/** Avis affiché une fois après l'activation. */
-	const NOTICE_TRANSIENT = 'icademie_page_contact_activation';
+	const NOTICE_TRANSIENT = 'sailingloc_page_contact_activation';
 
 	/**
 	 * Branche le plugin sur WordPress.
@@ -240,7 +240,7 @@ final class Sailingloc_Page_Contact {
 
 		return sprintf(
 			'<div %1$s>%2$s</div>',
-			get_block_wrapper_attributes( array( 'class' => 'icademie-contact' ) ),
+			get_block_wrapper_attributes( array( 'class' => 'sailingloc-contact' ) ),
 			$html
 		);
 	}
@@ -624,7 +624,7 @@ final class Sailingloc_Page_Contact {
 		}
 
 		return sprintf(
-			'<svg class="icademie-contact__icon" width="%1$d" height="%1$d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%2$s</svg>',
+			'<svg class="sailingloc-contact__icon" width="%1$d" height="%1$d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%2$s</svg>',
 			(int) $size,
 			$paths[ $name ]
 		);
@@ -637,7 +637,7 @@ final class Sailingloc_Page_Contact {
 	 * @return string SVG décoratif.
 	 */
 	public static function illustration() {
-		return '<svg class="icademie-contact__illustration" viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
+		return '<svg class="sailingloc-contact__illustration" viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
 			. '<rect width="480" height="240" fill="#dce5ea"/>'
 			. '<path d="M0 150h480v26H0z" fill="#b9a98c"/>'
 			. '<path d="M0 176h480v64H0z" fill="#3f6c87"/>'

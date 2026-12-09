@@ -80,7 +80,7 @@ final class Sailingloc_Comptes_Messages {
 			return $user;
 		}
 
-		return new WP_Error( 'icademie_identifiants_incorrects', self::login_error() );
+		return new WP_Error( 'sailingloc_identifiants_incorrects', self::login_error() );
 	}
 
 	/**
@@ -186,7 +186,7 @@ final class Sailingloc_Comptes_Messages {
 	 * @param WP_User $user Compte.
 	 */
 	private static function notify_existing_account( WP_User $user ) {
-		$key = 'icademie_comptes_avis_' . $user->ID;
+		$key = 'sailingloc_comptes_avis_' . $user->ID;
 
 		if ( get_transient( $key ) ) {
 			return;

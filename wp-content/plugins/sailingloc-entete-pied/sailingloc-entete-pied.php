@@ -38,7 +38,7 @@ final class Sailingloc_Entete_Pied {
 	const BLOCK_FOOTER = 'icademie/pied-de-page';
 
 	/** Poignée de la feuille de styles et du script. */
-	const HANDLE = 'icademie-entete-pied';
+	const HANDLE = 'sailingloc-entete-pied';
 
 	/** Parties du thème remplacées. */
 	const HEADER_PARTS = array( 'header', 'header-alternative' );
@@ -46,7 +46,7 @@ final class Sailingloc_Entete_Pied {
 	const CHECKOUT_PART = 'checkout-header';
 
 	/** Avis affiché une fois après l'activation. */
-	const NOTICE_TRANSIENT = 'icademie_entete_pied_activation';
+	const NOTICE_TRANSIENT = 'sailingloc_entete_pied_activation';
 
 	/** Police du texte de la charte (déclarée par l'extension de la page d'accueil). */
 	const CHARTER_FONT = '"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif';
@@ -160,7 +160,7 @@ final class Sailingloc_Entete_Pied {
 		 * @param bool   $replace Oui par défaut.
 		 * @param string $slug    Partie du thème.
 		 */
-		if ( ! apply_filters( 'icademie_entete_pied_remplacer', true, $slug ) ) {
+		if ( ! apply_filters( 'sailingloc_entete_pied_remplacer', true, $slug ) ) {
 			return $pre;
 		}
 
@@ -233,7 +233,7 @@ final class Sailingloc_Entete_Pied {
 		 *                            <dialog> du navigateur, 'reveal' => sélecteurs des éléments
 		 *                            affichés par le script (attribut hidden retiré) ).
 		 */
-		$components = (array) apply_filters( 'icademie_entete_pied_premier_affichage', array() );
+		$components = (array) apply_filters( 'sailingloc_entete_pied_premier_affichage', array() );
 
 		// « data-cookieconsent=ignore » : le blocage automatique de Cookiebot retient les scripts de la
 		// page et ne les exécute qu'une fois le bandeau prêt, c'est-à-dire après le premier affichage.
@@ -264,8 +264,8 @@ final class Sailingloc_Entete_Pied {
 			. 'var g="function"===typeof window.HTMLDialogElement;'
 			// En-tête : menu rangé dans le panneau s'il ne tient pas dans la barre (fit() du script).
 			. 'function fit(h){var p=h.querySelector("[data-menu-panel]"),o=h.querySelectorAll("[data-menu-open]"),'
-			. 'n=h.querySelector("[data-nav]"),b=h.querySelector(".icademie-entete__bar"),'
-			. 'd=h.querySelector(".icademie-entete__destinations--barre"),w=h.clientWidth>=1024;'
+			. 'n=h.querySelector("[data-nav]"),b=h.querySelector(".sailingloc-entete__bar"),'
+			. 'd=h.querySelector(".sailingloc-entete__destinations--barre"),w=h.clientWidth>=1024;'
 			. 'if(!(p&&o.length&&g)){return;}h.classList.remove("is-collapsed","is-tight");'
 			. 'if(n&&w&&n.scrollWidth>n.clientWidth+1){h.classList.add("is-collapsed");}'
 			. 'if(d&&d.offsetParent&&b&&b.scrollWidth>b.clientWidth+1){h.classList.add("is-tight");if(w){h.classList.add("is-collapsed");}}}'
@@ -471,7 +471,7 @@ final class Sailingloc_Entete_Pied {
 		}
 
 		return sprintf(
-			'<svg class="icademie-ep__icon" width="%1$d" height="%1$d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%2$s</svg>',
+			'<svg class="sailingloc-ep__icon" width="%1$d" height="%1$d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%2$s</svg>',
 			(int) $size,
 			$paths[ $name ]
 		);

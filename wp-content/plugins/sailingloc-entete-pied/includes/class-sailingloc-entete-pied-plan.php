@@ -28,7 +28,7 @@ final class Sailingloc_Entete_Pied_Plan {
 	const OPTION = 'icademie_entete_pied_plan';
 
 	/** Action du formulaire (admin-post.php) et du jeton de sécurité. */
-	const ACTION = 'icademie_plan_du_site';
+	const ACTION = 'sailingloc_plan_du_site';
 
 	/** Adresse de la page. */
 	const SLUG = 'plan-du-site';
@@ -100,7 +100,7 @@ final class Sailingloc_Entete_Pied_Plan {
 					self::DONE_ARG => is_wp_error( $result ) ? 'erreur' : 'ok',
 				),
 				admin_url( 'options-general.php' )
-			) . '#icademie-plan-du-site'
+			) . '#sailingloc-plan-du-site'
 		);
 		exit;
 	}
@@ -280,7 +280,7 @@ final class Sailingloc_Entete_Pied_Plan {
 		 *
 		 * @param WP_Post[] $kept Pages, par identifiant.
 		 */
-		$kept = (array) apply_filters( 'icademie_plan_du_site_pages', $kept );
+		$kept = (array) apply_filters( 'sailingloc_plan_du_site_pages', $kept );
 
 		$children = array();
 
@@ -465,7 +465,7 @@ final class Sailingloc_Entete_Pied_Plan {
 	 */
 	public static function post_state( $states, $post ) {
 		if ( $post instanceof WP_Post && (int) $post->ID === self::page_id() ) {
-			$states['icademie_plan_du_site'] = __( 'Plan du site (mis à jour depuis Réglages › En-tête et pied de page)', 'sailingloc-entete-pied' );
+			$states['sailingloc_plan_du_site'] = __( 'Plan du site (mis à jour depuis Réglages › En-tête et pied de page)', 'sailingloc-entete-pied' );
 		}
 
 		return $states;
@@ -480,7 +480,7 @@ final class Sailingloc_Entete_Pied_Plan {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Simple message après la redirection.
 		$done = isset( $_GET[ self::DONE_ARG ] ) ? sanitize_key( wp_unslash( $_GET[ self::DONE_ARG ] ) ) : '';
 		?>
-		<h2 id="icademie-plan-du-site"><?php esc_html_e( 'Plan du site', 'sailingloc-entete-pied' ); ?></h2>
+		<h2 id="sailingloc-plan-du-site"><?php esc_html_e( 'Plan du site', 'sailingloc-entete-pied' ); ?></h2>
 		<?php if ( 'ok' === $done ) : ?>
 			<div class="notice notice-success inline"><p><?php esc_html_e( 'Le plan du site a été mis à jour.', 'sailingloc-entete-pied' ); ?></p></div>
 		<?php elseif ( 'erreur' === $done ) : ?>
@@ -507,7 +507,7 @@ final class Sailingloc_Entete_Pied_Plan {
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="<?php echo esc_attr( self::ACTION ); ?>">
 			<?php wp_nonce_field( self::ACTION ); ?>
-			<?php submit_button( $page_id ? __( 'Mettre à jour le plan du site', 'sailingloc-entete-pied' ) : __( 'Créer le plan du site', 'sailingloc-entete-pied' ), 'secondary', 'icademie-plan-du-site', false ); ?>
+			<?php submit_button( $page_id ? __( 'Mettre à jour le plan du site', 'sailingloc-entete-pied' ) : __( 'Créer le plan du site', 'sailingloc-entete-pied' ), 'secondary', 'sailingloc-plan-du-site', false ); ?>
 		</form>
 		<?php
 	}

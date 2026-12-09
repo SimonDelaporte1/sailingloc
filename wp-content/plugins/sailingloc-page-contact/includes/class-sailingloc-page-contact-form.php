@@ -26,15 +26,15 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Sailingloc_Page_Contact_Form {
 
-	/** Champs du formulaire, envoyés dans un tableau : icademie_contact[nom], icademie_contact[email]… */
-	const FIELD = 'icademie_contact';
+	/** Champs du formulaire, envoyés dans un tableau : sailingloc_contact[nom], sailingloc_contact[email]… */
+	const FIELD = 'sailingloc_contact';
 
 	/** Champ de la pièce jointe. */
-	const FILE_FIELD = 'icademie_contact_fichier';
+	const FILE_FIELD = 'sailingloc_contact_fichier';
 
 	/** Jeton de sécurité. */
-	const NONCE_ACTION = 'icademie_page_contact_envoi';
-	const NONCE_FIELD  = 'icademie_contact_nonce';
+	const NONCE_ACTION = 'sailingloc_page_contact_envoi';
+	const NONCE_FIELD  = 'sailingloc_contact_nonce';
 
 	/** Paramètre ajouté à l'adresse de la page après un envoi réussi. */
 	const SENT_ARG = 'message-envoye';
@@ -674,7 +674,7 @@ final class Sailingloc_Page_Contact_Form {
 		 *
 		 * @param int $size Taille en octets.
 		 */
-		$size = (int) apply_filters( 'icademie_page_contact_max_file_size', self::MAX_FILE_SIZE );
+		$size = (int) apply_filters( 'sailingloc_page_contact_max_file_size', self::MAX_FILE_SIZE );
 
 		return (int) min( $size, wp_max_upload_size() );
 	}
@@ -723,7 +723,7 @@ final class Sailingloc_Page_Contact_Form {
 	 * @return string
 	 */
 	private static function token_hash( $time ) {
-		return substr( wp_hash( 'icademie-page-contact|' . $time, 'nonce' ), 0, 16 );
+		return substr( wp_hash( 'sailingloc-page-contact|' . $time, 'nonce' ), 0, 16 );
 	}
 
 	/**
@@ -836,7 +836,7 @@ final class Sailingloc_Page_Contact_Form {
 	 */
 	private static function send_acknowledgement( $values, $reference ) {
 		$email = sanitize_email( $values['email'] );
-		$key   = 'icademie_contact_ar_' . md5( strtolower( $email ) );
+		$key   = 'sailingloc_contact_ar_' . md5( strtolower( $email ) );
 		$count = (int) get_transient( $key );
 
 		if ( $count >= self::ACK_LIMIT ) {

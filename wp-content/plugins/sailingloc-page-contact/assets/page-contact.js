@@ -1,5 +1,5 @@
 /**
- * Icademie – Page Contact.
+ * SailingLoc – Page Contact.
  *
  * Améliore la page Contact, qui fonctionne aussi sans JavaScript (le serveur vérifie tout) :
  * - la liste « Objet de la demande » et le champ « N° de réservation » suivent le profil choisi ;
@@ -12,20 +12,20 @@
 ( function () {
 	'use strict';
 
-	const root = document.querySelector( '.icademie-contact' );
+	const root = document.querySelector( '.sailingloc-contact' );
 
 	if ( ! root ) {
 		return;
 	}
 
-	const form = root.querySelector( '.icademie-contact__form' );
+	const form = root.querySelector( '.sailingloc-contact__form' );
 
 	if ( form ) {
 		initForm( form );
 	}
 
-	root.querySelectorAll( '.icademie-contact__map[data-embed]' ).forEach( initMap );
-	initAssistance( root.querySelector( '.icademie-contact__assistance' ) );
+	root.querySelectorAll( '.sailingloc-contact__map[data-embed]' ).forEach( initMap );
+	initAssistance( root.querySelector( '.sailingloc-contact__assistance' ) );
 
 	// Après un envoi (confirmation ou erreurs), le message affiché reçoit le focus.
 	const notice = root.querySelector( '[data-focus]:not([hidden])' );
@@ -49,11 +49,11 @@
 		}
 
 		const messages = config.messages || {};
-		const control = ( name ) => form.elements[ 'icademie_contact[' + name + ']' ];
-		const profiles = Array.from( form.querySelectorAll( 'input[name="icademie_contact[profil]"]' ) );
+		const control = ( name ) => form.elements[ 'sailingloc_contact[' + name + ']' ];
+		const profiles = Array.from( form.querySelectorAll( 'input[name="sailingloc_contact[profil]"]' ) );
 		const subject = control( 'objet' );
 		const reservationField = form.querySelector( '[data-field="reservation"]' );
-		const fileInput = form.querySelector( '.icademie-contact__file-input' );
+		const fileInput = form.querySelector( '.sailingloc-contact__file-input' );
 		const summary = form.parentElement.querySelector( '[data-summary]' );
 		const submitButton = form.querySelector( '[type="submit"]' );
 		const submitLabel = submitButton.textContent;
@@ -225,7 +225,7 @@
 		 */
 		const showError = ( name, message ) => {
 			const wrapper = form.querySelector( '[data-field="' + name + '"]' );
-			const error = document.getElementById( 'icademie-contact-' + name + '-erreur' );
+			const error = document.getElementById( 'sailingloc-contact-' + name + '-erreur' );
 
 			if ( ! wrapper || ! error ) {
 				return;
@@ -304,7 +304,7 @@
 				return ( profiles.find( ( radio ) => radio.checked ) || profiles[ 0 ] ).id;
 			}
 
-			return 'icademie-contact-' + name;
+			return 'sailingloc-contact-' + name;
 		};
 
 		// Lien du résumé : place le focus sur le champ, en gardant son libellé visible.
@@ -437,7 +437,7 @@
 			iframe.title = map.dataset.title || '';
 			iframe.referrerPolicy = 'strict-origin-when-cross-origin';
 
-			map.querySelector( '.icademie-contact__map-placeholder' ).hidden = true;
+			map.querySelector( '.sailingloc-contact__map-placeholder' ).hidden = true;
 			map.append( iframe );
 			iframe.focus();
 		} );

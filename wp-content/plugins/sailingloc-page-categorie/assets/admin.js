@@ -1,5 +1,5 @@
 /**
- * Icademie – Page catégorie : liens du maillage interne sur la fiche d'une catégorie.
+ * SailingLoc – Page catégorie : liens du maillage interne sur la fiche d'une catégorie.
  *
  * Ajouter un lien, le monter, le descendre ou le retirer. Une adresse de catégorie choisie dans les
  * propositions remplit le libellé s'il est vide. Sans ce script, une ligne vide est proposée sous
@@ -8,7 +8,7 @@
 ( function () {
 	'use strict';
 
-	var table = document.querySelector( '[data-icademie-links]' );
+	var table = document.querySelector( '[data-sailingloc-links]' );
 
 	if ( ! table ) {
 		return;
@@ -17,7 +17,7 @@
 	var body = table.querySelector( '[data-links-body]' );
 	var template = document.querySelector( '[data-link-template]' );
 	var add = document.querySelector( '[data-link-add]' );
-	var list = document.getElementById( 'icademie-categorie-adresses' );
+	var list = document.getElementById( 'sailingloc-categorie-adresses' );
 	var limit = parseInt( table.getAttribute( 'data-limit' ), 10 ) || 12;
 	var counter = body.querySelectorAll( '[data-link-row]' ).length;
 

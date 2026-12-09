@@ -1,4 +1,4 @@
-/* Icademie – En-tête et pied de page
+/* SailingLoc – En-tête et pied de page
  *
  * D'après la charte graphique et les maquettes SailingLoc : fond encre, logo typographique en
  * Fraunces (« Sailing » craie, « Loc » écume) ou image des réglages dans l'en-tête, liens craie,
@@ -11,8 +11,8 @@
  * ligne (« is-collapsed »). Sans script, le menu reste dans la barre et passe à la ligne.
  */
 
-.icademie-entete,
-.icademie-pied {
+.sailingloc-entete,
+.sailingloc-pied {
 	--ep-encre: #0f2233;
 	--ep-craie: #f7f5f0;
 	--ep-ecume: #e4eef3;
@@ -59,44 +59,44 @@ html body .skip-link.screen-reader-text:focus {
 	outline-offset: 2px;
 }
 
-.icademie-entete *,
-.icademie-entete *::before,
-.icademie-entete *::after,
-.icademie-pied *,
-.icademie-pied *::before,
-.icademie-pied *::after {
+.sailingloc-entete *,
+.sailingloc-entete *::before,
+.sailingloc-entete *::after,
+.sailingloc-pied *,
+.sailingloc-pied *::before,
+.sailingloc-pied *::after {
 	box-sizing: border-box;
 }
 
-.icademie-entete :where(ul, ol, li, p, h2, details, summary, dialog),
-.icademie-pied :where(ul, ol, li, p, h2, details, summary) {
+.sailingloc-entete :where(ul, ol, li, p, h2, details, summary, dialog),
+.sailingloc-pied :where(ul, ol, li, p, h2, details, summary) {
 	margin: 0;
 	padding: 0;
 }
 
-.icademie-entete :where(ul, ol),
-.icademie-pied :where(ul, ol) {
+.sailingloc-entete :where(ul, ol),
+.sailingloc-pied :where(ul, ol) {
 	list-style: none;
 }
 
-.icademie-entete [hidden],
-.icademie-pied [hidden] {
+.sailingloc-entete [hidden],
+.sailingloc-pied [hidden] {
 	display: none !important;
 }
 
 /* Anneau de focus : craie sur fond encre (charte). */
-.icademie-entete :where(a, button, input, summary):focus-visible,
-.icademie-pied :where(a, button, summary):focus-visible {
+.sailingloc-entete :where(a, button, input, summary):focus-visible,
+.sailingloc-pied :where(a, button, summary):focus-visible {
 	outline: 2px solid var(--ep-craie);
 	outline-offset: 2px;
 }
 
-.icademie-ep__icon {
+.sailingloc-ep__icon {
 	display: block;
 	flex: none;
 }
 
-.icademie-ep__sr {
+.sailingloc-ep__sr {
 	position: absolute !important;
 	width: 1px;
 	height: 1px;
@@ -109,8 +109,8 @@ html body .skip-link.screen-reader-text:focus {
 }
 
 /* Logo typographique (proposition de la charte). */
-.icademie-entete .icademie-ep__logo,
-.icademie-pied .icademie-ep__logo {
+.sailingloc-entete .sailingloc-ep__logo,
+.sailingloc-pied .sailingloc-ep__logo {
 	flex: none;
 	color: var(--ep-craie);
 	font: 600 30px/1 var(--ep-font-heading);
@@ -119,32 +119,32 @@ html body .skip-link.screen-reader-text:focus {
 	white-space: nowrap;
 }
 
-.icademie-ep__logo b {
+.sailingloc-ep__logo b {
 	color: var(--ep-ecume);
 	font-weight: 600;
 }
 
-.icademie-entete a.icademie-ep__logo:hover,
-.icademie-pied a.icademie-ep__logo:hover {
+.sailingloc-entete a.sailingloc-ep__logo:hover,
+.sailingloc-pied a.sailingloc-ep__logo:hover {
 	color: var(--ep-blanc);
 }
 
 /* Logo image (Réglages › En-tête et pied de page) : 60 px de haut à toutes les largeurs, largeur
    d'après ses proportions, sans limite (place réservée avant le chargement, grâce à la largeur et à
    la hauteur de la balise) ; sur smartphone seulement, réduit s'il ne tient pas dans la barre. */
-.icademie-entete .icademie-ep__logo--image {
+.sailingloc-entete .sailingloc-ep__logo--image {
 	display: flex;
 	align-items: center;
 	min-width: 0;
 }
 
-.icademie-entete .icademie-ep__logo-image {
+.sailingloc-entete .sailingloc-ep__logo-image {
 	display: block;
 	width: auto;
 	height: 60px;
 }
 
-.icademie-entete a.icademie-ep__logo--image:hover .icademie-ep__logo-image {
+.sailingloc-entete a.sailingloc-ep__logo--image:hover .sailingloc-ep__logo-image {
 	opacity: 0.85;
 }
 
@@ -152,13 +152,13 @@ html body .skip-link.screen-reader-text:focus {
  * En-tête
  * --------------------------------------------------------------------------------------------- */
 
-.icademie-entete {
-	container: icademie-entete / inline-size;
+.sailingloc-entete {
+	container: sailingloc-entete / inline-size;
 	position: relative;
 	z-index: 50;
 }
 
-.icademie-entete__bar {
+.sailingloc-entete__bar {
 	display: flex;
 	align-items: center;
 	gap: 12px;
@@ -168,35 +168,35 @@ html body .skip-link.screen-reader-text:focus {
 	padding: 0 var(--ep-gutter);
 }
 
-.icademie-entete__logo {
+.sailingloc-entete__logo {
 	margin-right: 20px;
 }
 
 /* Menu principal. */
-.icademie-entete__nav {
+.sailingloc-entete__nav {
 	flex: 1 1 auto;
 	min-width: 0;
 }
 
-.icademie-entete__menu--1 {
+.sailingloc-entete__menu--1 {
 	display: flex;
 	flex-wrap: nowrap;
 	align-items: stretch;
 	gap: 4px;
 }
 
-.icademie-entete:not(.has-js) .icademie-entete__menu--1 {
+.sailingloc-entete:not(.has-js) .sailingloc-entete__menu--1 {
 	flex-wrap: wrap;
 }
 
-.icademie-entete__menu--1 > .icademie-entete__item {
+.sailingloc-entete__menu--1 > .sailingloc-entete__item {
 	position: relative;
 	display: flex;
 	flex: none;
 	align-items: stretch;
 }
 
-.icademie-entete .icademie-entete__link {
+.sailingloc-entete .sailingloc-entete__link {
 	display: flex;
 	align-items: center;
 	min-height: 80px;
@@ -211,18 +211,18 @@ html body .skip-link.screen-reader-text:focus {
 	cursor: pointer;
 }
 
-.icademie-entete .icademie-entete__link:hover {
+.sailingloc-entete .sailingloc-entete__link:hover {
 	color: var(--ep-blanc);
 	text-decoration: underline;
 	text-underline-offset: 3px;
 }
 
 /* Page affichée (ou une de ses sous-pages) : soulignée d'écume (charte). */
-.icademie-entete__menu--1 > .is-current > .icademie-entete__link {
+.sailingloc-entete__menu--1 > .is-current > .sailingloc-entete__link {
 	box-shadow: inset 0 -3px 0 var(--ep-ecume);
 }
 
-.icademie-entete .icademie-entete__toggle {
+.sailingloc-entete .sailingloc-entete__toggle {
 	display: flex;
 	align-items: center;
 	gap: 4px;
@@ -234,21 +234,21 @@ html body .skip-link.screen-reader-text:focus {
 	cursor: pointer;
 }
 
-.icademie-entete .icademie-entete__toggle--label {
+.sailingloc-entete .sailingloc-entete__toggle--label {
 	margin: 0;
 	padding: 0 14px;
 }
 
-.icademie-entete__toggle .icademie-ep__icon {
+.sailingloc-entete__toggle .sailingloc-ep__icon {
 	transition: transform 0.2s ease;
 }
 
-.icademie-entete__toggle[aria-expanded="true"] .icademie-ep__icon {
+.sailingloc-entete__toggle[aria-expanded="true"] .sailingloc-ep__icon {
 	transform: rotate(180deg);
 }
 
 /* Sous-menu déroulant : carte blanche. Ouvert au survol, au clavier (focus) et au clic. */
-.icademie-entete__submenu {
+.sailingloc-entete__submenu {
 	position: absolute;
 	top: 100%;
 	left: 0;
@@ -262,26 +262,26 @@ html body .skip-link.screen-reader-text:focus {
 	box-shadow: 0 10px 30px rgba(15, 34, 51, 0.22);
 }
 
-.icademie-entete__item.has-children:hover > .icademie-entete__submenu,
-.icademie-entete__item.has-children:focus-within > .icademie-entete__submenu,
-.icademie-entete__item.is-open > .icademie-entete__submenu {
+.sailingloc-entete__item.has-children:hover > .sailingloc-entete__submenu,
+.sailingloc-entete__item.has-children:focus-within > .sailingloc-entete__submenu,
+.sailingloc-entete__item.is-open > .sailingloc-entete__submenu {
 	display: block;
 }
 
-.icademie-entete.has-js .icademie-entete__item.is-closed > .icademie-entete__submenu {
+.sailingloc-entete.has-js .sailingloc-entete__item.is-closed > .sailingloc-entete__submenu {
 	display: none;
 }
 
-.icademie-entete__submenu .icademie-entete__menu {
+.sailingloc-entete__submenu .sailingloc-entete__menu {
 	display: flex;
 	flex-direction: column;
 }
 
-.icademie-entete__submenu .icademie-entete__item {
+.sailingloc-entete__submenu .sailingloc-entete__item {
 	display: block;
 }
 
-.icademie-entete .icademie-entete__submenu .icademie-entete__link {
+.sailingloc-entete .sailingloc-entete__submenu .sailingloc-entete__link {
 	min-height: 44px;
 	padding: 10px 12px;
 	border-radius: 6px;
@@ -290,17 +290,17 @@ html body .skip-link.screen-reader-text:focus {
 	white-space: normal;
 }
 
-.icademie-entete .icademie-entete__submenu .icademie-entete__link:hover {
+.sailingloc-entete .sailingloc-entete__submenu .sailingloc-entete__link:hover {
 	background: var(--ep-ecume);
 	color: var(--ep-encre);
 }
 
-.icademie-entete .icademie-entete__submenu .icademie-entete__link[aria-current] {
+.sailingloc-entete .sailingloc-entete__submenu .sailingloc-entete__link[aria-current] {
 	box-shadow: inset 3px 0 0 var(--ep-manche);
 }
 
 /* Sous-menus imbriqués : liste en retrait, toujours dépliée dans la carte. */
-.icademie-entete__submenu .icademie-entete__submenu {
+.sailingloc-entete__submenu .sailingloc-entete__submenu {
 	position: static;
 	display: block;
 	min-width: 0;
@@ -308,26 +308,26 @@ html body .skip-link.screen-reader-text:focus {
 	box-shadow: none;
 }
 
-.icademie-entete__submenu .icademie-entete__toggle {
+.sailingloc-entete__submenu .sailingloc-entete__toggle {
 	display: none;
 }
 
-.icademie-entete .icademie-entete__submenu .icademie-entete__toggle--label {
+.sailingloc-entete .sailingloc-entete__submenu .sailingloc-entete__toggle--label {
 	display: flex;
 	color: var(--ep-encre);
 	cursor: default;
 }
 
-.icademie-entete .icademie-entete__submenu .icademie-entete__toggle--label .icademie-ep__icon {
+.sailingloc-entete .sailingloc-entete__submenu .sailingloc-entete__toggle--label .sailingloc-ep__icon {
 	display: none;
 }
 
-.icademie-entete .icademie-entete__submenu :focus-visible {
+.sailingloc-entete .sailingloc-entete__submenu :focus-visible {
 	outline-color: var(--ep-manche);
 }
 
 /* Actions à droite. */
-.icademie-entete__actions {
+.sailingloc-entete__actions {
 	display: flex;
 	flex: none;
 	align-items: center;
@@ -335,13 +335,13 @@ html body .skip-link.screen-reader-text:focus {
 	margin-left: auto;
 }
 
-.icademie-entete__lang {
+.sailingloc-entete__lang {
 	color: var(--ep-ecume);
 	font-size: 14px;
 	white-space: nowrap;
 }
 
-.icademie-entete .icademie-entete__icon-button {
+.sailingloc-entete .sailingloc-entete__icon-button {
 	display: flex;
 	flex: none;
 	align-items: center;
@@ -357,7 +357,7 @@ html body .skip-link.screen-reader-text:focus {
 	cursor: pointer;
 }
 
-.icademie-entete .icademie-entete__icon-button:hover {
+.sailingloc-entete .sailingloc-entete__icon-button:hover {
 	background: rgba(247, 245, 240, 0.2);
 	color: var(--ep-blanc);
 }
@@ -365,7 +365,7 @@ html body .skip-link.screen-reader-text:focus {
 /* Bouton du menu : seulement quand le menu est rangé dans le panneau (tablette, smartphone, menu
    trop long). Écrit avant le logo (smartphone) et après les boutons (tablette, ordinateur), pour
    que l'ordre du clavier suive l'ordre visuel (Opquast 167). Libellé « Menu » visible (Opquast 159). */
-.icademie-entete .icademie-entete__menu-open {
+.sailingloc-entete .sailingloc-entete__menu-open {
 	display: none;
 	gap: 6px;
 	width: auto;
@@ -377,13 +377,13 @@ html body .skip-link.screen-reader-text:focus {
 }
 
 /* Infobulle des boutons à icône (Opquast 159) : leur nom, au survol et au focus. */
-.icademie-entete .icademie-entete__icon-button,
-.icademie-entete .icademie-entete__propose,
-.icademie-entete .icademie-entete__account {
+.sailingloc-entete .sailingloc-entete__icon-button,
+.sailingloc-entete .sailingloc-entete__propose,
+.sailingloc-entete .sailingloc-entete__account {
 	position: relative;
 }
 
-.icademie-entete :is(a, button):is(:hover, :focus-visible) > .icademie-entete__infobulle {
+.sailingloc-entete :is(a, button):is(:hover, :focus-visible) > .sailingloc-entete__infobulle {
 	top: calc(100% + 8px);
 	left: 50%;
 	z-index: 60;
@@ -407,26 +407,26 @@ html body .skip-link.screen-reader-text:focus {
 }
 
 /* Boutons du bord droit : infobulle alignée à droite (pas de débordement de la page). */
-.icademie-entete .icademie-entete__actions > :last-child:is(:hover, :focus-visible) > .icademie-entete__infobulle,
-.icademie-entete .icademie-entete__propose:is(:hover, :focus-visible) > .icademie-entete__infobulle,
-.icademie-entete .icademie-entete__menu-close:is(:hover, :focus-visible) > .icademie-entete__infobulle {
+.sailingloc-entete .sailingloc-entete__actions > :last-child:is(:hover, :focus-visible) > .sailingloc-entete__infobulle,
+.sailingloc-entete .sailingloc-entete__propose:is(:hover, :focus-visible) > .sailingloc-entete__infobulle,
+.sailingloc-entete .sailingloc-entete__menu-close:is(:hover, :focus-visible) > .sailingloc-entete__infobulle {
 	right: 0;
 	left: auto;
 	transform: none;
 }
 
 /* Espace réservé aux propriétaires (Opquast 143) : mention visible dans le panneau. */
-.icademie-entete__acces {
+.sailingloc-entete__acces {
 	font-size: 13px;
 	font-weight: 400;
 }
 
-.icademie-entete .icademie-entete__search-open[aria-expanded="true"] {
+.sailingloc-entete .sailingloc-entete__search-open[aria-expanded="true"] {
 	background: var(--ep-craie);
 	color: var(--ep-encre);
 }
 
-.icademie-entete .icademie-entete__button {
+.sailingloc-entete .sailingloc-entete__button {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -444,34 +444,34 @@ html body .skip-link.screen-reader-text:focus {
 	cursor: pointer;
 }
 
-.icademie-entete .icademie-entete__button:hover {
+.sailingloc-entete .sailingloc-entete__button:hover {
 	border-color: var(--ep-manche-strong);
 	background: var(--ep-manche-strong);
 	color: var(--ep-blanc);
 }
 
 /* « Proposer mon bateau » : contour craie. */
-.icademie-entete .icademie-entete__button--outline {
+.sailingloc-entete .sailingloc-entete__button--outline {
 	padding: 0 16px;
 	border-color: var(--ep-craie);
 	background: transparent;
 	color: var(--ep-craie);
 }
 
-.icademie-entete .icademie-entete__button--outline:hover {
+.sailingloc-entete .sailingloc-entete__button--outline:hover {
 	border-color: var(--ep-craie);
 	background: var(--ep-voile);
 	color: var(--ep-blanc);
 }
 
 /* « Connexion » : bouton clair (charte : bouton craie sur fond encre). */
-.icademie-entete .icademie-entete__button--light {
+.sailingloc-entete .sailingloc-entete__button--light {
 	border-color: var(--ep-craie);
 	background: var(--ep-craie);
 	color: var(--ep-encre);
 }
 
-.icademie-entete .icademie-entete__button--light:hover {
+.sailingloc-entete .sailingloc-entete__button--light:hover {
 	border-color: var(--ep-blanc);
 	background: var(--ep-blanc);
 	color: var(--ep-encre);
@@ -479,35 +479,35 @@ html body .skip-link.screen-reader-text:focus {
 
 /* « Top destinations » : même bouton que « Proposer mon bateau » ; un clic déplie l'arborescence des
    catégories (élément details). */
-.icademie-entete__destinations {
+.sailingloc-entete__destinations {
 	position: relative;
 	flex: none;
 }
 
-.icademie-entete .icademie-entete__destinations-toggle {
+.sailingloc-entete .sailingloc-entete__destinations-toggle {
 	list-style: none;
 }
 
-.icademie-entete__destinations-toggle::-webkit-details-marker {
+.sailingloc-entete__destinations-toggle::-webkit-details-marker {
 	display: none;
 }
 
-.icademie-entete__destinations-toggle .icademie-ep__icon {
+.sailingloc-entete__destinations-toggle .sailingloc-ep__icon {
 	margin-right: -4px;
 	transition: transform 0.2s ease;
 }
 
-.icademie-entete .icademie-entete__destinations[open] > .icademie-entete__destinations-toggle {
+.sailingloc-entete .sailingloc-entete__destinations[open] > .sailingloc-entete__destinations-toggle {
 	background: var(--ep-voile);
 }
 
-.icademie-entete__destinations[open] > .icademie-entete__destinations-toggle .icademie-ep__icon {
+.sailingloc-entete__destinations[open] > .sailingloc-entete__destinations-toggle .sailingloc-ep__icon {
 	transform: rotate(180deg);
 }
 
 /* Barre : carte blanche posée sous la barre, alignée sur la droite du bouton (décalée par le script
    si elle sortait de l'écran) ; une colonne par catégorie principale. */
-.icademie-entete__destinations--barre .icademie-entete__destinations-menu {
+.sailingloc-entete__destinations--barre .sailingloc-entete__destinations-menu {
 	position: absolute;
 	top: calc(100% + 18px);
 	right: var(--ep-decalage, 0px);
@@ -520,14 +520,14 @@ html body .skip-link.screen-reader-text:focus {
 	box-shadow: 0 10px 30px rgba(15, 34, 51, 0.22);
 }
 
-.icademie-entete__destinations--barre .icademie-entete__tree--1 {
+.sailingloc-entete__destinations--barre .sailingloc-entete__tree--1 {
 	display: grid;
 	grid-template-columns: repeat(var(--ep-colonnes, 2), minmax(170px, 220px));
 	align-items: start;
 	gap: 8px 24px;
 }
 
-.icademie-entete .icademie-entete__tree-link {
+.sailingloc-entete .sailingloc-entete__tree-link {
 	display: flex;
 	align-items: center;
 	min-height: 36px;
@@ -538,47 +538,47 @@ html body .skip-link.screen-reader-text:focus {
 	text-decoration: none;
 }
 
-.icademie-entete .icademie-entete__tree--1 > .icademie-entete__tree-item > .icademie-entete__tree-link {
+.sailingloc-entete .sailingloc-entete__tree--1 > .sailingloc-entete__tree-item > .sailingloc-entete__tree-link {
 	min-height: 44px;
 	font-weight: 700;
 }
 
-.icademie-entete .icademie-entete__tree-link:hover {
+.sailingloc-entete .sailingloc-entete__tree-link:hover {
 	background: var(--ep-ecume);
 	color: var(--ep-encre);
 }
 
-.icademie-entete .icademie-entete__tree-link[aria-current] {
+.sailingloc-entete .sailingloc-entete__tree-link[aria-current] {
 	box-shadow: inset 3px 0 0 var(--ep-manche);
 }
 
-.icademie-entete__tree--3 {
+.sailingloc-entete__tree--3 {
 	padding-left: 12px;
 }
 
-.icademie-entete .icademie-entete__destinations--barre .icademie-entete__destinations-menu :focus-visible {
+.sailingloc-entete .sailingloc-entete__destinations--barre .sailingloc-entete__destinations-menu :focus-visible {
 	outline-color: var(--ep-manche);
 }
 
 /* Panneau : le bouton (pleine largeur, au-dessus de « Proposer mon bateau ») et la liste sous lui,
    seulement quand le bouton de la barre est masqué (smartphone, barre trop étroite). */
-.icademie-entete__destinations--panneau {
+.sailingloc-entete__destinations--panneau {
 	display: none;
 }
 
-.icademie-entete.is-tight .icademie-entete__destinations--barre {
+.sailingloc-entete.is-tight .sailingloc-entete__destinations--barre {
 	display: none;
 }
 
-.icademie-entete.is-tight .icademie-entete__destinations--panneau {
+.sailingloc-entete.is-tight .sailingloc-entete__destinations--panneau {
 	display: block;
 }
 
-.icademie-entete__destinations--panneau .icademie-entete__destinations-menu {
+.sailingloc-entete__destinations--panneau .sailingloc-entete__destinations-menu {
 	padding: 12px 0 4px;
 }
 
-.icademie-entete .icademie-entete__destinations--panneau .icademie-entete__tree-link {
+.sailingloc-entete .sailingloc-entete__destinations--panneau .sailingloc-entete__tree-link {
 	min-height: 44px;
 	padding: 8px 0;
 	border-radius: 0;
@@ -586,51 +586,51 @@ html body .skip-link.screen-reader-text:focus {
 	font-size: 17px;
 }
 
-.icademie-entete .icademie-entete__destinations--panneau .icademie-entete__tree--2 .icademie-entete__tree-link {
+.sailingloc-entete .sailingloc-entete__destinations--panneau .sailingloc-entete__tree--2 .sailingloc-entete__tree-link {
 	color: var(--ep-ecume);
 }
 
-.icademie-entete .icademie-entete__destinations--panneau .icademie-entete__tree-link:hover {
+.sailingloc-entete .sailingloc-entete__destinations--panneau .sailingloc-entete__tree-link:hover {
 	background: none;
 	color: var(--ep-blanc);
 	text-decoration: underline;
 	text-underline-offset: 3px;
 }
 
-.icademie-entete .icademie-entete__destinations--panneau .icademie-entete__tree-link[aria-current] {
+.sailingloc-entete .sailingloc-entete__destinations--panneau .sailingloc-entete__tree-link[aria-current] {
 	padding-left: 14px;
 	box-shadow: inset 4px 0 0 var(--ep-ecume);
 }
 
-.icademie-entete__destinations--panneau .icademie-entete__tree--2,
-.icademie-entete__destinations--panneau .icademie-entete__tree--3 {
+.sailingloc-entete__destinations--panneau .sailingloc-entete__tree--2,
+.sailingloc-entete__destinations--panneau .sailingloc-entete__tree--3 {
 	padding-left: 16px;
 }
 
 /* Recherche : bandeau craie sous la barre. */
-.icademie-entete__search {
+.sailingloc-entete__search {
 	border-top: 1px solid var(--ep-filet);
 	background: var(--ep-craie);
 	color: var(--ep-encre);
 }
 
-.icademie-entete.has-js .icademie-entete__search:not(.is-open) {
+.sailingloc-entete.has-js .sailingloc-entete__search:not(.is-open) {
 	display: none;
 }
 
-.icademie-entete__search .icademie-entete__search-form {
+.sailingloc-entete__search .sailingloc-entete__search-form {
 	max-width: calc(1200px + 2 * var(--ep-gutter));
 	margin: 0 auto;
 	padding: 16px var(--ep-gutter);
 }
 
-.icademie-entete__search-form {
+.sailingloc-entete__search-form {
 	display: flex;
 	flex-direction: column;
 	gap: 8px;
 }
 
-.icademie-entete__search-label {
+.sailingloc-entete__search-label {
 	font-size: 12px;
 	font-weight: 700;
 	letter-spacing: 1px;
@@ -638,12 +638,12 @@ html body .skip-link.screen-reader-text:focus {
 	text-transform: uppercase;
 }
 
-.icademie-entete__search-row {
+.sailingloc-entete__search-row {
 	display: flex;
 	gap: 12px;
 }
 
-.icademie-entete .icademie-entete__search-input {
+.sailingloc-entete .sailingloc-entete__search-input {
 	flex: 1;
 	min-width: 0;
 	height: 44px;
@@ -656,18 +656,18 @@ html body .skip-link.screen-reader-text:focus {
 	font: 400 16px/1.2 var(--ep-font);
 }
 
-.icademie-entete .icademie-entete__search .icademie-entete__search-input:focus-visible {
+.sailingloc-entete .sailingloc-entete__search .sailingloc-entete__search-input:focus-visible {
 	border-color: var(--ep-manche);
 	outline: 2px solid var(--ep-manche);
 	outline-offset: 2px;
 }
 
-.icademie-entete .icademie-entete__search .icademie-entete__button:focus-visible {
+.sailingloc-entete .sailingloc-entete__search .sailingloc-entete__button:focus-visible {
 	outline-color: var(--ep-manche);
 }
 
 /* Panneau plein écran (tablette, smartphone, menu trop long). */
-.icademie-entete .icademie-entete__panel {
+.sailingloc-entete .sailingloc-entete__panel {
 	max-width: none;
 	max-height: none;
 	margin: 0;
@@ -677,7 +677,7 @@ html body .skip-link.screen-reader-text:focus {
 	color: var(--ep-craie);
 }
 
-.icademie-entete__panel[open] {
+.sailingloc-entete__panel[open] {
 	position: fixed;
 	inset: 0;
 	display: flex;
@@ -689,11 +689,11 @@ html body .skip-link.screen-reader-text:focus {
 	overflow-y: auto;
 }
 
-.icademie-entete__panel::backdrop {
+.sailingloc-entete__panel::backdrop {
 	background: var(--ep-encre);
 }
 
-.icademie-entete__panel-head {
+.sailingloc-entete__panel-head {
 	display: flex;
 	flex: none;
 	align-items: center;
@@ -701,22 +701,22 @@ html body .skip-link.screen-reader-text:focus {
 	min-height: 72px;
 }
 
-.icademie-entete .icademie-entete__panel-head .icademie-ep__logo {
+.sailingloc-entete .sailingloc-entete__panel-head .sailingloc-ep__logo {
 	font-size: 26px;
 }
 
 /* Menu du panneau : entrées empilées (la mise en page de la barre ne s'applique pas). */
-.icademie-entete__panel-nav .icademie-entete__menu,
-.icademie-entete__panel-nav .icademie-entete__menu--1 > .icademie-entete__item {
+.sailingloc-entete__panel-nav .sailingloc-entete__menu,
+.sailingloc-entete__panel-nav .sailingloc-entete__menu--1 > .sailingloc-entete__item {
 	display: block;
 }
 
-.icademie-entete__panel-nav .icademie-entete__item {
+.sailingloc-entete__panel-nav .sailingloc-entete__item {
 	border-bottom: 1px solid var(--ep-filet);
 }
 
-.icademie-entete .icademie-entete__panel-nav .icademie-entete__link,
-.icademie-entete .icademie-entete__summary {
+.sailingloc-entete .sailingloc-entete__panel-nav .sailingloc-entete__link,
+.sailingloc-entete .sailingloc-entete__summary {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -731,107 +731,107 @@ html body .skip-link.screen-reader-text:focus {
 	list-style: none;
 }
 
-.icademie-entete__summary::-webkit-details-marker {
+.sailingloc-entete__summary::-webkit-details-marker {
 	display: none;
 }
 
-.icademie-entete__details[open] > .icademie-entete__summary .icademie-ep__icon {
+.sailingloc-entete__details[open] > .sailingloc-entete__summary .sailingloc-ep__icon {
 	transform: rotate(180deg);
 }
 
-.icademie-entete .icademie-entete__panel-nav .icademie-entete__link[aria-current] {
+.sailingloc-entete .sailingloc-entete__panel-nav .sailingloc-entete__link[aria-current] {
 	box-shadow: inset 4px 0 0 var(--ep-ecume);
 	padding-left: 14px;
 }
 
-.icademie-entete__panel-nav .icademie-entete__menu--2,
-.icademie-entete__panel-nav .icademie-entete__menu--3,
-.icademie-entete__panel-nav .icademie-entete__menu--4 {
+.sailingloc-entete__panel-nav .sailingloc-entete__menu--2,
+.sailingloc-entete__panel-nav .sailingloc-entete__menu--3,
+.sailingloc-entete__panel-nav .sailingloc-entete__menu--4 {
 	padding: 0 0 12px 16px;
 }
 
-.icademie-entete__panel-nav .icademie-entete__menu--2 .icademie-entete__item,
-.icademie-entete__panel-nav .icademie-entete__menu--3 .icademie-entete__item,
-.icademie-entete__panel-nav .icademie-entete__menu--4 .icademie-entete__item {
+.sailingloc-entete__panel-nav .sailingloc-entete__menu--2 .sailingloc-entete__item,
+.sailingloc-entete__panel-nav .sailingloc-entete__menu--3 .sailingloc-entete__item,
+.sailingloc-entete__panel-nav .sailingloc-entete__menu--4 .sailingloc-entete__item {
 	border: 0;
 }
 
-.icademie-entete .icademie-entete__panel-nav .icademie-entete__menu--2 .icademie-entete__link,
-.icademie-entete .icademie-entete__panel-nav .icademie-entete__menu--3 .icademie-entete__link,
-.icademie-entete .icademie-entete__panel-nav .icademie-entete__menu--4 .icademie-entete__link,
-.icademie-entete .icademie-entete__panel-nav .icademie-entete__menu--2 .icademie-entete__summary,
-.icademie-entete .icademie-entete__panel-nav .icademie-entete__menu--3 .icademie-entete__summary {
+.sailingloc-entete .sailingloc-entete__panel-nav .sailingloc-entete__menu--2 .sailingloc-entete__link,
+.sailingloc-entete .sailingloc-entete__panel-nav .sailingloc-entete__menu--3 .sailingloc-entete__link,
+.sailingloc-entete .sailingloc-entete__panel-nav .sailingloc-entete__menu--4 .sailingloc-entete__link,
+.sailingloc-entete .sailingloc-entete__panel-nav .sailingloc-entete__menu--2 .sailingloc-entete__summary,
+.sailingloc-entete .sailingloc-entete__panel-nav .sailingloc-entete__menu--3 .sailingloc-entete__summary {
 	min-height: 44px;
 	color: var(--ep-ecume);
 	font-size: 17px;
 	font-weight: 400;
 }
 
-.icademie-entete__panel-actions {
+.sailingloc-entete__panel-actions {
 	display: flex;
 	flex-direction: column;
 	gap: 12px;
 }
 
-.icademie-entete__panel-actions .icademie-entete__button {
+.sailingloc-entete__panel-actions .sailingloc-entete__button {
 	width: 100%;
 }
 
-.icademie-entete__panel-search .icademie-entete__search-row {
+.sailingloc-entete__panel-search .sailingloc-entete__search-row {
 	flex-direction: column;
 }
 
-.icademie-entete .icademie-entete__panel-search .icademie-entete__search-input {
+.sailingloc-entete .sailingloc-entete__panel-search .sailingloc-entete__search-input {
 	flex: none;
 }
 
-.icademie-entete__panel-lang {
+.sailingloc-entete__panel-lang {
 	margin-top: auto;
 }
 
-html.icademie-entete-panneau {
+html.sailingloc-entete-panneau {
 	overflow: hidden;
 }
 
 /* Menu trop long pour la barre (ordinateur) : rangé dans le panneau, comme sur tablette. */
-.icademie-entete.is-collapsed .icademie-entete__nav {
+.sailingloc-entete.is-collapsed .sailingloc-entete__nav {
 	display: none;
 }
 
-.icademie-entete.is-collapsed .icademie-entete__menu-open--fin {
+.sailingloc-entete.is-collapsed .sailingloc-entete__menu-open--fin {
 	display: flex !important;
 }
 
 /* En-tête de la page de commande : logo et compte seulement. */
-.icademie-entete.is-compact .icademie-entete__bar {
+.sailingloc-entete.is-compact .sailingloc-entete__bar {
 	min-height: 72px;
 }
 
 /* Tablette. */
-@container icademie-entete (max-width: 1023px) {
+@container sailingloc-entete (max-width: 1023px) {
 
-	.icademie-entete__bar {
+	.sailingloc-entete__bar {
 		gap: 10px;
 		min-height: 72px;
 		padding: 0 32px;
 	}
 
-	.icademie-entete .icademie-ep__logo {
+	.sailingloc-entete .sailingloc-ep__logo {
 		font-size: 28px;
 	}
 
-	.icademie-entete.has-js .icademie-entete__nav,
-	.icademie-entete.has-js .icademie-entete__lang,
-	.icademie-entete.has-js .icademie-entete__search-open {
+	.sailingloc-entete.has-js .sailingloc-entete__nav,
+	.sailingloc-entete.has-js .sailingloc-entete__lang,
+	.sailingloc-entete.has-js .sailingloc-entete__search-open {
 		display: none !important;
 	}
 
-	.icademie-entete.has-js .icademie-entete__menu-open--fin {
+	.sailingloc-entete.has-js .sailingloc-entete__menu-open--fin {
 		display: flex !important;
 	}
 
 	/* Compte : icône seule. */
-	.icademie-entete .icademie-entete__account {
+	.sailingloc-entete .sailingloc-entete__account {
 		width: 44px;
 		padding: 0;
 		border-color: transparent;
@@ -839,13 +839,13 @@ html.icademie-entete-panneau {
 		color: var(--ep-craie);
 	}
 
-	.icademie-entete .icademie-entete__account:hover {
+	.sailingloc-entete .sailingloc-entete__account:hover {
 		border-color: transparent;
 		background: rgba(247, 245, 240, 0.2);
 		color: var(--ep-blanc);
 	}
 
-	.icademie-entete__account-label {
+	.sailingloc-entete__account-label {
 		position: absolute;
 		width: 1px;
 		height: 1px;
@@ -855,7 +855,7 @@ html.icademie-entete-panneau {
 	}
 
 	/* Compte réduit à son icône : libellé en infobulle (Opquast 159). */
-	.icademie-entete .icademie-entete__account:is(:hover, :focus-visible) > .icademie-entete__account-label {
+	.sailingloc-entete .sailingloc-entete__account:is(:hover, :focus-visible) > .sailingloc-entete__account-label {
 		top: calc(100% + 8px);
 		right: 0;
 		z-index: 60;
@@ -873,43 +873,43 @@ html.icademie-entete-panneau {
 		pointer-events: none;
 	}
 
-	.icademie-entete__search .icademie-entete__search-form {
+	.sailingloc-entete__search .sailingloc-entete__search-form {
 		padding: 16px 32px;
 	}
 
-	.icademie-entete__destinations--barre .icademie-entete__destinations-menu {
+	.sailingloc-entete__destinations--barre .sailingloc-entete__destinations-menu {
 		top: calc(100% + 14px);
 	}
 
 	/* Sans script : la barre passe à la ligne (logo et boutons, puis le menu) ; la carte des
 	   destinations prend la largeur de la barre. */
-	.icademie-entete:not(.has-js) .icademie-entete__bar {
+	.sailingloc-entete:not(.has-js) .sailingloc-entete__bar {
 		position: relative;
 		flex-wrap: wrap;
 		row-gap: 8px;
 		padding-block: 12px;
 	}
 
-	.icademie-entete:not(.has-js) .icademie-entete__nav {
+	.sailingloc-entete:not(.has-js) .sailingloc-entete__nav {
 		flex-basis: 100%;
 		order: 5;
 	}
 
-	.icademie-entete:not(.has-js) .icademie-entete__link,
-	.icademie-entete:not(.has-js) .icademie-entete__toggle {
+	.sailingloc-entete:not(.has-js) .sailingloc-entete__link,
+	.sailingloc-entete:not(.has-js) .sailingloc-entete__toggle {
 		min-height: 44px;
 	}
 
-	.icademie-entete:not(.has-js) .icademie-entete__actions {
+	.sailingloc-entete:not(.has-js) .sailingloc-entete__actions {
 		flex: 0 1 auto;
 		flex-wrap: wrap;
 	}
 
-	.icademie-entete:not(.has-js) .icademie-entete__destinations {
+	.sailingloc-entete:not(.has-js) .sailingloc-entete__destinations {
 		position: static;
 	}
 
-	.icademie-entete:not(.has-js) .icademie-entete__destinations--barre .icademie-entete__destinations-menu {
+	.sailingloc-entete:not(.has-js) .sailingloc-entete__destinations--barre .sailingloc-entete__destinations-menu {
 		top: 100%;
 		right: 16px;
 		left: 16px;
@@ -917,79 +917,79 @@ html.icademie-entete-panneau {
 		max-width: none;
 	}
 
-	.icademie-entete:not(.has-js) .icademie-entete__destinations--barre .icademie-entete__tree--1 {
+	.sailingloc-entete:not(.has-js) .sailingloc-entete__destinations--barre .sailingloc-entete__tree--1 {
 		grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
 	}
 
-	.icademie-entete__panel[open] {
+	.sailingloc-entete__panel[open] {
 		padding: 0 32px 32px;
 	}
 }
 
 /* Smartphone : menu à gauche, logo au centre, compte à droite. */
-@container icademie-entete (max-width: 599px) {
+@container sailingloc-entete (max-width: 599px) {
 
-	.icademie-entete__bar {
+	.sailingloc-entete__bar {
 		gap: 8px;
 		min-height: 60px;
 		padding: 0 16px;
 	}
 
-	.icademie-entete.has-js .icademie-entete__menu-open--fin {
+	.sailingloc-entete.has-js .sailingloc-entete__menu-open--fin {
 		display: none !important;
 	}
 
-	.icademie-entete.has-js .icademie-entete__menu-open--debut {
+	.sailingloc-entete.has-js .sailingloc-entete__menu-open--debut {
 		display: flex !important;
 	}
 
-	.icademie-entete .icademie-entete__logo {
+	.sailingloc-entete .sailingloc-entete__logo {
 		flex: 1;
 		margin: 0;
 		font-size: 26px;
 		text-align: center;
 	}
 
-	.icademie-entete .icademie-entete__logo.icademie-ep__logo--image {
+	.sailingloc-entete .sailingloc-entete__logo.sailingloc-ep__logo--image {
 		justify-content: center;
 	}
 
 	/* Logo image trop large pour la place entre « Menu » et le compte (ou à côté de « Fermer le
 	   menu ») : réduit dans son cadre, sans déformation ; 60 px de haut dès qu'il tient. */
-	.icademie-entete .icademie-ep__logo--image {
+	.sailingloc-entete .sailingloc-ep__logo--image {
 		flex-shrink: 1;
 	}
 
-	.icademie-entete .icademie-ep__logo-image {
+	.sailingloc-entete .sailingloc-ep__logo-image {
 		max-width: 100%;
 		object-fit: contain;
 	}
 
-	.icademie-entete .icademie-entete__panel-head .icademie-ep__logo-image {
+	.sailingloc-entete .sailingloc-entete__panel-head .sailingloc-ep__logo-image {
 		object-position: left center;
 	}
 
-	.icademie-entete.has-js .icademie-entete__propose,
-	.icademie-entete.has-js .icademie-entete__cart,
-	.icademie-entete.has-js .icademie-entete__destinations--barre {
+	.sailingloc-entete.has-js .sailingloc-entete__propose,
+	.sailingloc-entete.has-js .sailingloc-entete__cart,
+	.sailingloc-entete.has-js .sailingloc-entete__destinations--barre {
 		display: none !important;
 	}
 
-	.icademie-entete.has-js .icademie-entete__destinations--panneau {
+	.sailingloc-entete.has-js .sailingloc-entete__destinations--panneau {
 		display: block;
 	}
 
-	.icademie-entete__actions {
+	.sailingloc-entete__actions {
 		margin-left: 0;
 	}
 
-	.icademie-entete__search .icademie-entete__search-form,
-	.icademie-entete__panel[open] {
+	.sailingloc-entete__search .sailingloc-entete__search-form,
+	.sailingloc-entete__panel[open] {
 		padding-inline: 16px;
 	}
 
-	.icademie-entete .icademie-entete__panel-nav .icademie-entete__link,
-	.icademie-entete .icademie-entete__summary {
+	.sailingloc-entete .sailingloc-entete__panel-nav .sailingloc-entete__link,
+	.sailingloc-entete .sailingloc-entete__summary {
 		font-size: 18px;
 	}
 }
@@ -998,11 +998,11 @@ html.icademie-entete-panneau {
  * Pied de page
  * --------------------------------------------------------------------------------------------- */
 
-.icademie-pied {
-	container: icademie-pied / inline-size;
+.sailingloc-pied {
+	container: sailingloc-pied / inline-size;
 }
 
-.icademie-pied__inner {
+.sailingloc-pied__inner {
 	display: flex;
 	flex-direction: column;
 	gap: 28px;
@@ -1012,7 +1012,7 @@ html.icademie-entete-panneau {
 	padding: 40px var(--ep-gutter) 24px;
 }
 
-.icademie-pied__top {
+.sailingloc-pied__top {
 	display: grid;
 	flex: 1;
 	grid-template-columns: 1.3fr 3fr;
@@ -1020,26 +1020,26 @@ html.icademie-entete-panneau {
 	gap: 32px;
 }
 
-.icademie-pied__brand {
+.sailingloc-pied__brand {
 	display: flex;
 	flex-direction: column;
 	gap: 12px;
 	min-width: 0;
 }
 
-.icademie-pied .icademie-pied__logo {
+.sailingloc-pied .sailingloc-pied__logo {
 	align-self: flex-start;
 	font-size: 26px;
 }
 
-.icademie-pied__baseline {
+.sailingloc-pied__baseline {
 	max-width: 36ch;
 	color: var(--ep-ecume);
 	font-size: 15px;
 	line-height: 22px;
 }
 
-.icademie-pied__assist {
+.sailingloc-pied__assist {
 	display: flex;
 	align-items: center;
 	gap: 8px;
@@ -1048,25 +1048,25 @@ html.icademie-entete-panneau {
 	line-height: 20px;
 }
 
-.icademie-pied .icademie-pied__assist a {
+.sailingloc-pied .sailingloc-pied__assist a {
 	color: var(--ep-craie);
 	font-weight: 700;
 	text-decoration: none;
 	white-space: nowrap;
 }
 
-.icademie-pied .icademie-pied__assist a:hover {
+.sailingloc-pied .sailingloc-pied__assist a:hover {
 	color: var(--ep-blanc);
 	text-decoration: underline;
 }
 
-.icademie-pied__social {
+.sailingloc-pied__social {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px;
 }
 
-.icademie-pied .icademie-pied__social a {
+.sailingloc-pied .sailingloc-pied__social a {
 	display: grid;
 	place-items: center;
 	width: 44px;
@@ -1076,33 +1076,33 @@ html.icademie-entete-panneau {
 	color: var(--ep-craie);
 }
 
-.icademie-pied .icademie-pied__social a:hover {
+.sailingloc-pied .sailingloc-pied__social a:hover {
 	background: rgba(247, 245, 240, 0.2);
 	color: var(--ep-blanc);
 }
 
-.icademie-pied__social svg {
+.sailingloc-pied__social svg {
 	width: 20px;
 	height: 20px;
 	fill: currentColor;
 }
 
 /* Colonnes de liens. */
-.icademie-pied__nav {
+.sailingloc-pied__nav {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 32px;
 	min-width: 0;
 }
 
-.icademie-pied__column {
+.sailingloc-pied__column {
 	display: flex;
 	flex-direction: column;
 	gap: 12px;
 	min-width: 0;
 }
 
-.icademie-pied .icademie-pied__heading {
+.sailingloc-pied .sailingloc-pied__heading {
 	margin: 0;
 	color: var(--ep-craie);
 	font: 700 13px/16px var(--ep-font);
@@ -1111,7 +1111,7 @@ html.icademie-entete-panneau {
 }
 
 /* Bouton du titre (smartphone, ajouté par le script). */
-.icademie-pied .icademie-pied__toggle {
+.sailingloc-pied .sailingloc-pied__toggle {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -1129,23 +1129,23 @@ html.icademie-entete-panneau {
 	cursor: pointer;
 }
 
-.icademie-pied__toggle .icademie-ep__icon {
+.sailingloc-pied__toggle .sailingloc-ep__icon {
 	transition: transform 0.2s ease;
 }
 
-.icademie-pied__toggle[aria-expanded="true"] .icademie-ep__icon {
+.sailingloc-pied__toggle[aria-expanded="true"] .sailingloc-ep__icon {
 	transform: rotate(180deg);
 }
 
-.icademie-pied__links {
+.sailingloc-pied__links {
 	display: flex;
 	flex-direction: column;
 	gap: 8px;
 }
 
 /* Liens de 24 px de haut au moins (WCAG 2.5.8). */
-.icademie-pied .icademie-pied__links a,
-.icademie-pied .icademie-pied__legal a {
+.sailingloc-pied .sailingloc-pied__links a,
+.sailingloc-pied .sailingloc-pied__legal a {
 	display: inline-block;
 	padding: 2px 0;
 	color: var(--ep-ecume);
@@ -1154,14 +1154,14 @@ html.icademie-entete-panneau {
 	text-decoration: none;
 }
 
-.icademie-pied .icademie-pied__links a:hover,
-.icademie-pied .icademie-pied__legal a:hover {
+.sailingloc-pied .sailingloc-pied__links a:hover,
+.sailingloc-pied .sailingloc-pied__legal a:hover {
 	color: var(--ep-blanc);
 	text-decoration: underline;
 }
 
 /* Espace réservé aux propriétaires (Opquast 143) : cadenas et « (connexion requise) ». */
-.icademie-pied__acces {
+.sailingloc-pied__acces {
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
@@ -1171,7 +1171,7 @@ html.icademie-entete-panneau {
 }
 
 /* Barre du bas. */
-.icademie-pied__bottom {
+.sailingloc-pied__bottom {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -1180,35 +1180,35 @@ html.icademie-entete-panneau {
 	border-top: 1px solid var(--ep-filet);
 }
 
-.icademie-pied__legal {
+.sailingloc-pied__legal {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 }
 
-.icademie-pied .icademie-pied__legal a {
+.sailingloc-pied .sailingloc-pied__legal a {
 	font-size: 14px;
 }
 
-.icademie-pied__legal li + li::before {
+.sailingloc-pied__legal li + li::before {
 	content: "·";
 	margin: 0 6px;
 	color: var(--ep-ecume);
 }
 
-.icademie-pied__copyright {
+.sailingloc-pied__copyright {
 	color: var(--ep-ecume);
 	font-size: 14px;
 }
 
-.icademie-pied__chips {
+.sailingloc-pied__chips {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px;
 	margin-left: auto;
 }
 
-.icademie-pied__chip {
+.sailingloc-pied__chip {
 	display: inline-flex;
 	align-items: center;
 	min-height: 32px;
@@ -1221,72 +1221,72 @@ html.icademie-entete-panneau {
 }
 
 /* Tablette : logo et première colonne, puis les deux autres. */
-@container icademie-pied (max-width: 1023px) {
+@container sailingloc-pied (max-width: 1023px) {
 
-	.icademie-pied__inner {
+	.sailingloc-pied__inner {
 		padding: 32px 32px 24px;
 	}
 
-	.icademie-pied__top {
+	.sailingloc-pied__top {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 28px 32px;
 	}
 
-	.icademie-pied__nav {
+	.sailingloc-pied__nav {
 		display: contents;
 	}
 }
 
 /* Smartphone : colonnes repliables. */
-@container icademie-pied (max-width: 599px) {
+@container sailingloc-pied (max-width: 599px) {
 
-	.icademie-pied__inner {
+	.sailingloc-pied__inner {
 		gap: 20px;
 		padding: 28px 16px 24px;
 	}
 
-	.icademie-pied__top {
+	.sailingloc-pied__top {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 0;
 	}
 
-	.icademie-pied__brand {
+	.sailingloc-pied__brand {
 		padding-bottom: 20px;
 	}
 
-	.icademie-pied__column {
+	.sailingloc-pied__column {
 		gap: 0;
 		border-bottom: 1px solid var(--ep-filet);
 	}
 
-	.icademie-pied__nav {
+	.sailingloc-pied__nav {
 		gap: 0;
 	}
 
 	/* Sans script : titres et listes dépliés. */
-	.icademie-pied:not(.has-js) .icademie-pied__heading {
+	.sailingloc-pied:not(.has-js) .sailingloc-pied__heading {
 		padding: 18px 0 12px;
 	}
 
-	.icademie-pied__links {
+	.sailingloc-pied__links {
 		padding-bottom: 16px;
 	}
 
-	.icademie-pied__bottom {
+	.sailingloc-pied__bottom {
 		flex-direction: column;
 		align-items: flex-start;
 		border-top: 0;
 	}
 
-	.icademie-pied__chips {
+	.sailingloc-pied__chips {
 		order: -1;
 		margin-left: 0;
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.icademie-entete *,
-	.icademie-pied * {
+	.sailingloc-entete *,
+	.sailingloc-pied * {
 		transition: none !important;
 	}
 }
@@ -1301,14 +1301,14 @@ html.icademie-entete-panneau {
  * avec la même précision que les règles qui l'affichent.
  */
 @media print {
-	.icademie-entete__search,
-	.icademie-entete__actions,
-	.icademie-entete__nav,
-	.icademie-entete__menu-open,
-	.icademie-entete.has-js .icademie-entete__menu-open,
-	.icademie-entete.is-collapsed .icademie-entete__menu-open,
-	.icademie-entete__panel,
-	.icademie-pied,
+	.sailingloc-entete__search,
+	.sailingloc-entete__actions,
+	.sailingloc-entete__nav,
+	.sailingloc-entete__menu-open,
+	.sailingloc-entete.has-js .sailingloc-entete__menu-open,
+	.sailingloc-entete.is-collapsed .sailingloc-entete__menu-open,
+	.sailingloc-entete__panel,
+	.sailingloc-pied,
 	.wp-block-breadcrumbs,
 	.woocommerce-breadcrumb,
 	.wp-block-woocommerce-breadcrumbs,

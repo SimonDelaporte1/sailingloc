@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 final class Sailingloc_Habillage_Compte {
 
 	/** Colonne ajoutée au tableau des commandes. */
-	const COLUMN = 'icademie-location';
+	const COLUMN = 'sailingloc-location';
 
 	/**
 	 * Branche les filtres du compte.
@@ -58,7 +58,7 @@ final class Sailingloc_Habillage_Compte {
 		 *
 		 * @param string[] $items Libellés, par point d'accès.
 		 */
-		return (array) apply_filters( 'icademie_habillage_menu_compte', $items );
+		return (array) apply_filters( 'sailingloc_habillage_menu_compte', $items );
 	}
 
 	/**
@@ -113,7 +113,7 @@ final class Sailingloc_Habillage_Compte {
 	 * @param WC_Order $order Commande.
 	 */
 	public static function order_number_column( $order ) {
-		echo '<a href="' . esc_url( $order->get_view_order_url() ) . '"><span class="icademie-habillage__sr">' . esc_html__( 'Voir la location', 'sailingloc-habillage' ) . ' </span>' . esc_html( _x( '#', 'hash before order number', 'woocommerce' ) . $order->get_order_number() ) . '</a>';
+		echo '<a href="' . esc_url( $order->get_view_order_url() ) . '"><span class="sailingloc-habillage__sr">' . esc_html__( 'Voir la location', 'sailingloc-habillage' ) . ' </span>' . esc_html( _x( '#', 'hash before order number', 'woocommerce' ) . $order->get_order_number() ) . '</a>';
 	}
 
 	/**
@@ -139,16 +139,16 @@ final class Sailingloc_Habillage_Compte {
 	 */
 	public static function orders_column( $order ) {
 		foreach ( self::rentals( $order ) as $rental ) {
-			echo '<span class="icademie-habillage__location">';
+			echo '<span class="sailingloc-habillage__location">';
 
 			if ( '' !== $rental['url'] ) {
-				echo '<a class="icademie-habillage__location-bateau" href="' . esc_url( $rental['url'] ) . '">' . esc_html( $rental['name'] ) . '</a>';
+				echo '<a class="sailingloc-habillage__location-bateau" href="' . esc_url( $rental['url'] ) . '">' . esc_html( $rental['name'] ) . '</a>';
 			} else {
-				echo '<span class="icademie-habillage__location-bateau">' . esc_html( $rental['name'] ) . '</span>';
+				echo '<span class="sailingloc-habillage__location-bateau">' . esc_html( $rental['name'] ) . '</span>';
 			}
 
 			if ( '' !== $rental['dates'] ) {
-				echo '<span class="icademie-habillage__location-dates">' . esc_html( $rental['dates'] ) . '</span>';
+				echo '<span class="sailingloc-habillage__location-dates">' . esc_html( $rental['dates'] ) . '</span>';
 			}
 
 			echo '</span>';

@@ -87,7 +87,7 @@ final class Sailingloc_Comptes_Saisie {
 		 *
 		 * @param bool $secure Page servie en HTTPS (is_ssl()).
 		 */
-		return (bool) apply_filters( 'icademie_comptes_connexion_securisee', is_ssl() );
+		return (bool) apply_filters( 'sailingloc_comptes_connexion_securisee', is_ssl() );
 	}
 
 	/**
@@ -109,9 +109,9 @@ final class Sailingloc_Comptes_Saisie {
 			return '';
 		}
 
-		$lock = '<svg class="icademie-comptes-securise__icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>';
+		$lock = '<svg class="sailingloc-comptes-securise__icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>';
 
-		return '<p class="icademie-comptes-securise">' . $lock . '<span>' . esc_html__( 'Connexion sécurisée (HTTPS) : vos informations sont chiffrées pendant leur envoi.', 'sailingloc-comptes' ) . '</span></p>';
+		return '<p class="sailingloc-comptes-securise">' . $lock . '<span>' . esc_html__( 'Connexion sécurisée (HTTPS) : vos informations sont chiffrées pendant leur envoi.', 'sailingloc-comptes' ) . '</span></p>';
 	}
 
 	/**
@@ -131,7 +131,7 @@ final class Sailingloc_Comptes_Saisie {
 	public static function checkout_block( $content ) {
 		$notice = self::secure_notice();
 
-		return '' === $notice ? $content : $content . '<div class="icademie-comptes-securise-commande alignwide">' . $notice . '</div>';
+		return '' === $notice ? $content : $content . '<div class="sailingloc-comptes-securise-commande alignwide">' . $notice . '</div>';
 	}
 
 	/**
@@ -179,7 +179,7 @@ final class Sailingloc_Comptes_Saisie {
 	 * @return string
 	 */
 	public static function complete( $html, $form ) {
-		$hint_id = 'icademie-comptes-casse-' . sanitize_key( $form );
+		$hint_id = 'sailingloc-comptes-casse-' . sanitize_key( $form );
 		$tags    = new WP_HTML_Tag_Processor( $html );
 		$found   = false;
 
@@ -199,7 +199,7 @@ final class Sailingloc_Comptes_Saisie {
 
 			// Aide visible une fois, sous le premier champ mot de passe.
 			if ( ! $found ) {
-				$tags->set_attribute( 'data-icademie-casse', '1' );
+				$tags->set_attribute( 'data-sailingloc-casse', '1' );
 				$found = true;
 			}
 		}
@@ -207,8 +207,8 @@ final class Sailingloc_Comptes_Saisie {
 		$html = $tags->get_updated_html();
 
 		if ( $found ) {
-			$hint = '<span class="icademie-comptes__aide icademie-comptes__casse" id="' . esc_attr( $hint_id ) . '">' . esc_html( self::case_text() ) . '</span>';
-			$html = (string) preg_replace( '/(<input\b[^>]*?)\s+data-icademie-casse="1"([^>]*>)/i', '$1$2' . $hint, $html, 1 );
+			$hint = '<span class="sailingloc-comptes__aide sailingloc-comptes__casse" id="' . esc_attr( $hint_id ) . '">' . esc_html( self::case_text() ) . '</span>';
+			$html = (string) preg_replace( '/(<input\b[^>]*?)\s+data-sailingloc-casse="1"([^>]*>)/i', '$1$2' . $hint, $html, 1 );
 		}
 
 		$notice = self::secure_notice();
@@ -227,7 +227,7 @@ final class Sailingloc_Comptes_Saisie {
 	 * Page de connexion de WordPress : aides sous le champ mot de passe.
 	 */
 	public static function wp_login_hint() {
-		echo '<p class="icademie-comptes-wp-login">' . esc_html( self::case_text() ) . '</p>';
+		echo '<p class="sailingloc-comptes-wp-login">' . esc_html( self::case_text() ) . '</p>';
 		echo self::secure_notice(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Texte échappé, SVG fixe.
 	}
 
@@ -235,8 +235,8 @@ final class Sailingloc_Comptes_Saisie {
 	 * Styles de la page de connexion de WordPress.
 	 */
 	public static function login_style() {
-		wp_register_style( 'icademie-comptes-login', false, array(), Sailingloc_Comptes::VERSION );
-		wp_enqueue_style( 'icademie-comptes-login' );
-		wp_add_inline_style( 'icademie-comptes-login', '.icademie-comptes-wp-login,.icademie-comptes-securise{margin:-8px 0 16px;color:#50575e;font-size:13px}.icademie-comptes-securise{display:flex;gap:6px;align-items:center;margin-top:0}.icademie-comptes-securise svg{flex:none}' );
+		wp_register_style( 'sailingloc-comptes-login', false, array(), Sailingloc_Comptes::VERSION );
+		wp_enqueue_style( 'sailingloc-comptes-login' );
+		wp_add_inline_style( 'sailingloc-comptes-login', '.sailingloc-comptes-wp-login,.sailingloc-comptes-securise{margin:-8px 0 16px;color:#50575e;font-size:13px}.sailingloc-comptes-securise{display:flex;gap:6px;align-items:center;margin-top:0}.sailingloc-comptes-securise svg{flex:none}' );
 	}
 }

@@ -1,4 +1,4 @@
-/* Icademie – Page d'accueil
+/* SailingLoc – Page d'accueil
  *
  * Mise en page d'après les zonings « Accueil » : ordinateur (1440 px), tablette (768 px) et
  * smartphone (390 px). Habillage d'après la charte graphique et les maquettes SailingLoc : fond
@@ -13,7 +13,7 @@
 /* Polices (Fraunces, Atkinson Hyperlegible) : règles @font-face ajoutées par l'extension, fichiers
  * hébergés avec elle (pas d'appel à Google Fonts). Licences : fonts/OFL-*.txt. */
 
-.icademie-accueil {
+.sailingloc-accueil {
 	/* Couleurs de la charte (nom du jeton en commentaire). */
 	--ia-primary: #1d5a80; /* manche : action */
 	--ia-primary-dark: #164766; /* manche-strong : survol */
@@ -43,7 +43,7 @@
 	--ia-font-heading: Fraunces, Georgia, "Times New Roman", serif;
 	--ia-gutter: 24px;
 
-	container: icademie-accueil / inline-size;
+	container: sailingloc-accueil / inline-size;
 	background: var(--ia-page);
 	color: var(--ia-text);
 	font-family: var(--ia-font);
@@ -53,49 +53,49 @@
 	-webkit-font-smoothing: antialiased;
 }
 
-.icademie-accueil,
-.icademie-accueil *,
-.icademie-accueil *::before,
-.icademie-accueil *::after {
+.sailingloc-accueil,
+.sailingloc-accueil *,
+.sailingloc-accueil *::before,
+.sailingloc-accueil *::after {
 	box-sizing: border-box;
 }
 
 /* Remise à zéro des styles du thème sur les éléments utilisés. */
-.icademie-accueil :where(h1, h2, h3, p, ul, ol, li, figure, figcaption, blockquote) {
+.sailingloc-accueil :where(h1, h2, h3, p, ul, ol, li, figure, figcaption, blockquote) {
 	margin: 0;
 	padding: 0;
 }
 
-.icademie-accueil :where(ul, ol) {
+.sailingloc-accueil :where(ul, ol) {
 	list-style: none;
 }
 
-.icademie-accueil :where(a) {
+.sailingloc-accueil :where(a) {
 	color: var(--ia-primary);
 	text-decoration: underline;
 	text-underline-offset: 2px;
 }
 
-.icademie-accueil :where(a):hover {
+.sailingloc-accueil :where(a):hover {
 	color: var(--ia-primary-dark);
 }
 
-.icademie-accueil :where(a, button, input, select, [tabindex]):focus-visible {
+.sailingloc-accueil :where(a, button, input, select, [tabindex]):focus-visible {
 	outline: 2px solid var(--ia-primary);
 	outline-offset: 2px;
 }
 
-.icademie-accueil [hidden] {
+.sailingloc-accueil [hidden] {
 	display: none !important;
 }
 
-.icademie-accueil__icon {
+.sailingloc-accueil__icon {
 	flex: none;
 	display: block;
 }
 
 /* Masqué à l'écran, lu par les lecteurs d'écran. */
-.icademie-accueil__sr {
+.sailingloc-accueil__sr {
 	position: absolute !important;
 	width: 1px;
 	height: 1px;
@@ -108,12 +108,12 @@
 }
 
 /* Libellés longs (ordinateur, tablette) et courts (smartphone). */
-.icademie-accueil__narrow {
+.sailingloc-accueil__narrow {
 	display: none;
 }
 
 /* Rappel aux administrateurs : réglages à compléter. */
-.icademie-accueil__setup {
+.sailingloc-accueil__setup {
 	max-width: 1200px;
 	margin: 16px var(--ia-gutter);
 	padding: 10px 14px;
@@ -125,30 +125,30 @@
 }
 
 @media (min-width: 1249px) {
-	.icademie-accueil__setup {
+	.sailingloc-accueil__setup {
 		margin-inline: auto;
 	}
 }
 
-.icademie-accueil__setup ul {
+.sailingloc-accueil__setup ul {
 	margin-top: 4px;
 	padding-left: 18px;
 	list-style: disc;
 }
 
-.icademie-accueil .icademie-accueil__setup a {
+.sailingloc-accueil .sailingloc-accueil__setup a {
 	color: inherit;
 	font-weight: 700;
 }
 
 /* Boutons. */
 /* Lien vers l'espace réservé aux propriétaires : « (connexion requise) » (Opquast 143). */
-.icademie-accueil .icademie-accueil__acces {
+.sailingloc-accueil .sailingloc-accueil__acces {
 	font-size: 13px;
 	font-weight: 400;
 }
 
-.icademie-accueil .icademie-accueil__button {
+.sailingloc-accueil .sailingloc-accueil__button {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -169,19 +169,19 @@
 	cursor: pointer;
 }
 
-.icademie-accueil .icademie-accueil__button:hover {
+.sailingloc-accueil .sailingloc-accueil__button:hover {
 	border-color: var(--ia-primary-dark);
 	background: var(--ia-primary-dark);
 	color: #fff;
 }
 
-.icademie-accueil .icademie-accueil__button--secondary {
+.sailingloc-accueil .sailingloc-accueil__button--secondary {
 	padding: 0 18px;
 	background: var(--ia-surface);
 	color: var(--ia-primary);
 }
 
-.icademie-accueil .icademie-accueil__button--secondary:hover {
+.sailingloc-accueil .sailingloc-accueil__button--secondary:hover {
 	border-color: var(--ia-primary);
 	background: var(--ia-primary-light);
 	color: var(--ia-primary-dark);
@@ -191,7 +191,7 @@
  * Zone 2 : bandeau, accroche et moteur de recherche.
  * --------------------------------------------------------------------------------------------- */
 
-.icademie-accueil__hero {
+.sailingloc-accueil__hero {
 	position: relative;
 	isolation: isolate;
 	display: flex;
@@ -204,14 +204,14 @@
 	color: var(--ia-page);
 }
 
-.icademie-accueil__hero-media {
+.sailingloc-accueil__hero-media {
 	position: absolute;
 	inset: 0;
 	z-index: -2;
 }
 
-.icademie-accueil__hero-media > img,
-.icademie-accueil__hero-media > svg {
+.sailingloc-accueil__hero-media > img,
+.sailingloc-accueil__hero-media > svg {
 	display: block;
 	width: 100%;
 	height: 100%;
@@ -220,7 +220,7 @@
 
 /* Voile « encre » sur la photo (charte : 40 % environ) : titre et sous-titre lisibles quelle que
    soit l'image, sans dégradé. */
-.icademie-accueil__hero::after {
+.sailingloc-accueil__hero::after {
 	content: "";
 	position: absolute;
 	inset: 0;
@@ -229,7 +229,7 @@
 	pointer-events: none;
 }
 
-.icademie-accueil__hero-inner {
+.sailingloc-accueil__hero-inner {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -239,7 +239,7 @@
 	text-align: center;
 }
 
-.icademie-accueil .icademie-accueil__hero-title {
+.sailingloc-accueil .sailingloc-accueil__hero-title {
 	max-width: 900px;
 	color: var(--ia-page);
 	font-family: var(--ia-font-heading);
@@ -250,14 +250,14 @@
 	text-transform: none;
 }
 
-.icademie-accueil__hero-text {
+.sailingloc-accueil__hero-text {
 	max-width: 900px;
 	color: var(--ia-page);
 	font-size: 19px;
 	line-height: 28px;
 }
 
-.icademie-accueil__search {
+.sailingloc-accueil__search {
 	display: flex;
 	align-items: flex-end;
 	gap: 12px;
@@ -271,7 +271,7 @@
 	text-align: left;
 }
 
-.icademie-accueil__field {
+.sailingloc-accueil__field {
 	display: flex;
 	flex: 1 1 0;
 	flex-direction: column;
@@ -279,19 +279,19 @@
 	min-width: 0;
 }
 
-.icademie-accueil__field--destination {
+.sailingloc-accueil__field--destination {
 	flex-grow: 2;
 }
 
-.icademie-accueil__field--type {
+.sailingloc-accueil__field--type {
 	flex-grow: 1.2;
 }
 
-.icademie-accueil__field--passagers {
+.sailingloc-accueil__field--passagers {
 	flex-grow: 0.8;
 }
 
-.icademie-accueil .icademie-accueil__label {
+.sailingloc-accueil .sailingloc-accueil__label {
 	color: var(--ia-text);
 	font-size: 12px;
 	font-weight: 700;
@@ -300,7 +300,7 @@
 	text-transform: uppercase;
 }
 
-.icademie-accueil .icademie-accueil__control {
+.sailingloc-accueil .sailingloc-accueil__control {
 	display: block;
 	width: 100%;
 	height: 44px;
@@ -318,18 +318,18 @@
 	line-height: 1.2;
 }
 
-.icademie-accueil .icademie-accueil__control::placeholder {
+.sailingloc-accueil .sailingloc-accueil__control::placeholder {
 	color: var(--ia-placeholder);
 	opacity: 1;
 }
 
-.icademie-accueil .icademie-accueil__control:focus-visible {
+.sailingloc-accueil .sailingloc-accueil__control:focus-visible {
 	border-color: var(--ia-primary);
 	outline: 2px solid var(--ia-primary);
 	outline-offset: 2px;
 }
 
-.icademie-accueil select.icademie-accueil__control {
+.sailingloc-accueil select.sailingloc-accueil__control {
 	padding-right: 36px;
 	appearance: none;
 	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f2233' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
@@ -341,11 +341,11 @@
 }
 
 /* Safari (iOS) : date alignée à gauche, comme les autres champs. */
-.icademie-accueil input[type="date"].icademie-accueil__control::-webkit-date-and-time-value {
+.sailingloc-accueil input[type="date"].sailingloc-accueil__control::-webkit-date-and-time-value {
 	text-align: left;
 }
 
-.icademie-accueil .icademie-accueil__search-submit {
+.sailingloc-accueil .sailingloc-accueil__search-submit {
 	flex: none;
 	padding: 0 26px;
 }
@@ -354,7 +354,7 @@
  * Zones 3 à 10 : colonne de 1200 px.
  * --------------------------------------------------------------------------------------------- */
 
-.icademie-accueil__zones {
+.sailingloc-accueil__zones {
 	display: flex;
 	flex-direction: column;
 	gap: 32px;
@@ -363,14 +363,14 @@
 	padding: 48px var(--ia-gutter) 64px;
 }
 
-.icademie-accueil__section {
+.sailingloc-accueil__section {
 	display: flex;
 	flex-direction: column;
 	gap: 14px;
 	min-width: 0;
 }
 
-.icademie-accueil__section-head {
+.sailingloc-accueil__section-head {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -378,7 +378,7 @@
 	min-height: 44px;
 }
 
-.icademie-accueil .icademie-accueil__section-title {
+.sailingloc-accueil .sailingloc-accueil__section-title {
 	color: var(--ia-text);
 	font-family: var(--ia-font-heading);
 	font-size: 30px;
@@ -388,7 +388,7 @@
 	text-transform: none;
 }
 
-.icademie-accueil .icademie-accueil__section-link {
+.sailingloc-accueil .sailingloc-accueil__section-link {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
@@ -399,29 +399,29 @@
 
 /* Liens de texte déjà visités (Opquast 141), comme sur les autres pages : violet ; le survol garde
    le bleu foncé. Pas les cartes, puces et boutons (navigation). */
-.icademie-accueil .icademie-accueil__section-link:visited,
-.icademie-accueil .icademie-accueil__newsletter-text a:visited {
+.sailingloc-accueil .sailingloc-accueil__section-link:visited,
+.sailingloc-accueil .sailingloc-accueil__newsletter-text a:visited {
 	color: var(--ia-visited);
 }
 
-.icademie-accueil .icademie-accueil__section-link:hover,
-.icademie-accueil .icademie-accueil__newsletter-text a:visited:hover {
+.sailingloc-accueil .sailingloc-accueil__section-link:hover,
+.sailingloc-accueil .sailingloc-accueil__newsletter-text a:visited:hover {
 	color: var(--ia-primary-dark);
 }
 
 /* Zone 3 : réassurance. */
-.icademie-accueil__reassurance-list {
+.sailingloc-accueil__reassurance-list {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: 16px;
 }
 
-.icademie-accueil__reassurance-list > li {
+.sailingloc-accueil__reassurance-list > li {
 	display: flex;
 	min-width: 0;
 }
 
-.icademie-accueil .icademie-accueil__reassurance-item {
+.sailingloc-accueil .sailingloc-accueil__reassurance-item {
 	display: flex;
 	align-items: center;
 	gap: 14px;
@@ -436,17 +436,17 @@
 	transition: border-color 0.15s ease;
 }
 
-.icademie-accueil a.icademie-accueil__reassurance-item:hover {
+.sailingloc-accueil a.sailingloc-accueil__reassurance-item:hover {
 	border-color: var(--ia-primary);
 	color: var(--ia-text);
 }
 
-.icademie-accueil a.icademie-accueil__reassurance-item:hover .icademie-accueil__reassurance-title {
+.sailingloc-accueil a.sailingloc-accueil__reassurance-item:hover .sailingloc-accueil__reassurance-title {
 	text-decoration: underline;
 	text-underline-offset: 2px;
 }
 
-.icademie-accueil__reassurance-icon {
+.sailingloc-accueil__reassurance-icon {
 	flex: none;
 	display: grid;
 	place-items: center;
@@ -457,43 +457,43 @@
 	color: var(--ia-primary);
 }
 
-.icademie-accueil__reassurance-icon .icademie-accueil__icon {
+.sailingloc-accueil__reassurance-icon .sailingloc-accueil__icon {
 	width: 22px;
 	height: 22px;
 }
 
-.icademie-accueil__reassurance-content {
+.sailingloc-accueil__reassurance-content {
 	display: flex;
 	flex-direction: column;
 	gap: 4px;
 	min-width: 0;
 }
 
-.icademie-accueil__reassurance-title {
+.sailingloc-accueil__reassurance-title {
 	font-size: 16px;
 	font-weight: 700;
 	line-height: 20px;
 }
 
-.icademie-accueil__reassurance-text {
+.sailingloc-accueil__reassurance-text {
 	color: var(--ia-text-muted);
 	font-size: 14px;
 	line-height: 20px;
 }
 
 /* Zone 4 : catégories de bateaux. */
-.icademie-accueil__types-list {
+.sailingloc-accueil__types-list {
 	display: grid;
-	grid-template-columns: repeat(var(--icademie-accueil-colonnes, 6), minmax(0, 1fr));
+	grid-template-columns: repeat(var(--sailingloc-accueil-colonnes, 6), minmax(0, 1fr));
 	gap: 16px;
 }
 
-.icademie-accueil__types-item {
+.sailingloc-accueil__types-item {
 	display: flex;
 	min-width: 0;
 }
 
-.icademie-accueil .icademie-accueil__type {
+.sailingloc-accueil .sailingloc-accueil__type {
 	display: flex;
 	flex-direction: column;
 	gap: 8px;
@@ -502,7 +502,7 @@
 	text-decoration: none;
 }
 
-.icademie-accueil__type-media {
+.sailingloc-accueil__type-media {
 	display: grid;
 	place-items: center;
 	height: 236px;
@@ -512,7 +512,7 @@
 	color: var(--ia-primary);
 }
 
-.icademie-accueil__type-media img {
+.sailingloc-accueil__type-media img {
 	display: block;
 	width: 100%;
 	height: 100%;
@@ -520,11 +520,11 @@
 	transition: transform 0.3s ease;
 }
 
-.icademie-accueil__type:hover .icademie-accueil__type-media img {
+.sailingloc-accueil__type:hover .sailingloc-accueil__type-media img {
 	transform: scale(1.04);
 }
 
-.icademie-accueil__type-name {
+.sailingloc-accueil__type-name {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -540,7 +540,7 @@
 	transition: border-color 0.15s ease;
 }
 
-.icademie-accueil__type:hover .icademie-accueil__type-name {
+.sailingloc-accueil__type:hover .sailingloc-accueil__type-name {
 	border-color: var(--ia-primary);
 	color: var(--ia-primary-dark);
 	text-decoration: underline;
@@ -548,7 +548,7 @@
 }
 
 /* Carrousels (bateaux à la une, avis) : défilement horizontal, cartes calées au début. */
-.icademie-accueil__track {
+.sailingloc-accueil__track {
 	/* Bloc conteneur des éléments positionnés (textes pour lecteurs d'écran des avis) : sinon ils sortent du
 	   défilement et élargissent la page sur téléphone. */
 	position: relative;
@@ -566,28 +566,28 @@
 }
 
 /* Avec le script, les boutons et les points remplacent la barre de défilement. */
-.is-enhanced .icademie-accueil__track {
+.is-enhanced .sailingloc-accueil__track {
 	scrollbar-width: none;
 }
 
-.is-enhanced .icademie-accueil__track::-webkit-scrollbar {
+.is-enhanced .sailingloc-accueil__track::-webkit-scrollbar {
 	display: none;
 }
 
-.icademie-accueil__track-item {
+.sailingloc-accueil__track-item {
 	display: flex;
 	min-width: 0;
 	scroll-snap-align: start;
 }
 
-.icademie-accueil__carousel-nav {
+.sailingloc-accueil__carousel-nav {
 	display: flex;
 	gap: 8px;
 	margin-left: auto;
 }
 
 /* Avis : « Tous les avis » et flèches groupés à droite de l'en-tête, à la ligne ensemble. */
-.icademie-accueil__section-tools {
+.sailingloc-accueil__section-tools {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -596,11 +596,11 @@
 	margin-left: auto;
 }
 
-.icademie-accueil .icademie-accueil__section-tools > * {
+.sailingloc-accueil .sailingloc-accueil__section-tools > * {
 	margin-left: 0;
 }
 
-.icademie-accueil .icademie-accueil__round {
+.sailingloc-accueil .sailingloc-accueil__round {
 	display: grid;
 	place-items: center;
 	width: 44px;
@@ -614,24 +614,24 @@
 	cursor: pointer;
 }
 
-.icademie-accueil .icademie-accueil__round:hover:not(:disabled) {
+.sailingloc-accueil .sailingloc-accueil__round:hover:not(:disabled) {
 	background: var(--ia-primary-light);
 	color: var(--ia-primary-dark);
 }
 
-.icademie-accueil .icademie-accueil__round:disabled {
+.sailingloc-accueil .sailingloc-accueil__round:disabled {
 	border-color: var(--ia-border);
 	color: var(--ia-field-border);
 	cursor: default;
 }
 
-.icademie-accueil__dots {
+.sailingloc-accueil__dots {
 	display: none;
 	justify-content: center;
 	gap: 6px;
 }
 
-.icademie-accueil__dots span {
+.sailingloc-accueil__dots span {
 	width: 8px;
 	height: 8px;
 	border-radius: 4px;
@@ -639,13 +639,13 @@
 	transition: width 0.2s ease, background-color 0.2s ease;
 }
 
-.icademie-accueil__dots span.is-active {
+.sailingloc-accueil__dots span.is-active {
 	width: 22px;
 	background: var(--ia-primary);
 }
 
 /* Zone 5 : bateaux à la une. Toute la carte mène à la fiche (lien du titre étendu). */
-.icademie-accueil__boat {
+.sailingloc-accueil__boat {
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -657,11 +657,11 @@
 	transition: box-shadow 0.15s ease;
 }
 
-.icademie-accueil__boat:hover {
+.sailingloc-accueil__boat:hover {
 	box-shadow: var(--ia-shadow-card-hover);
 }
 
-.icademie-accueil__boat-media {
+.sailingloc-accueil__boat-media {
 	display: grid;
 	place-items: center;
 	aspect-ratio: 10 / 9;
@@ -670,14 +670,14 @@
 	color: var(--ia-text-muted);
 }
 
-.icademie-accueil__boat-media img {
+.sailingloc-accueil__boat-media img {
 	display: block;
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
 }
 
-.icademie-accueil__boat-body {
+.sailingloc-accueil__boat-body {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
@@ -686,7 +686,7 @@
 }
 
 /* Le titre vient avant dans le code (lecteurs d'écran), le type et le port s'affichent au-dessus. */
-.icademie-accueil__boat-kicker {
+.sailingloc-accueil__boat-kicker {
 	order: -1;
 	overflow: hidden;
 	color: var(--ia-text-muted);
@@ -699,7 +699,7 @@
 	white-space: nowrap;
 }
 
-.icademie-accueil .icademie-accueil__boat-title {
+.sailingloc-accueil .sailingloc-accueil__boat-title {
 	font-family: var(--ia-font-heading);
 	font-size: 19px;
 	font-weight: 600;
@@ -708,39 +708,39 @@
 	text-transform: none;
 }
 
-.icademie-accueil .icademie-accueil__boat-title a {
+.sailingloc-accueil .sailingloc-accueil__boat-title a {
 	color: var(--ia-text);
 	text-decoration: none;
 }
 
-.icademie-accueil .icademie-accueil__boat-title a::after {
+.sailingloc-accueil .sailingloc-accueil__boat-title a::after {
 	content: "";
 	position: absolute;
 	inset: 0;
 	border-radius: 8px;
 }
 
-.icademie-accueil .icademie-accueil__boat-title a:focus-visible {
+.sailingloc-accueil .sailingloc-accueil__boat-title a:focus-visible {
 	outline: none;
 }
 
-.icademie-accueil .icademie-accueil__boat-title a:focus-visible::after {
+.sailingloc-accueil .sailingloc-accueil__boat-title a:focus-visible::after {
 	outline: 2px solid var(--ia-primary);
 	outline-offset: -2px;
 }
 
-.icademie-accueil .icademie-accueil__boat:hover .icademie-accueil__boat-title a {
+.sailingloc-accueil .sailingloc-accueil__boat:hover .sailingloc-accueil__boat-title a {
 	color: var(--ia-primary-dark);
 	text-decoration: underline;
 }
 
-.icademie-accueil__boat-specs {
+.sailingloc-accueil__boat-specs {
 	color: var(--ia-text-muted);
 	font-size: 14px;
 	line-height: 20px;
 }
 
-.icademie-accueil__boat-foot {
+.sailingloc-accueil__boat-foot {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: baseline;
@@ -750,7 +750,7 @@
 	padding-top: 3px;
 }
 
-.icademie-accueil__rating {
+.sailingloc-accueil__rating {
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
@@ -759,13 +759,13 @@
 	font-weight: 700;
 }
 
-.icademie-accueil__rating-count {
+.sailingloc-accueil__rating-count {
 	color: var(--ia-text-muted);
 	font-weight: 400;
 }
 
 /* Badge (écologie, service ou caractéristique), posé en haut à gauche de la photo. */
-.icademie-accueil__badges {
+.sailingloc-accueil__badges {
 	position: absolute;
 	top: 10px;
 	left: 10px;
@@ -776,7 +776,7 @@
 	pointer-events: none;
 }
 
-.icademie-accueil__badge {
+.sailingloc-accueil__badge {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
@@ -791,29 +791,29 @@
 	white-space: nowrap;
 }
 
-.icademie-accueil__badge--eco {
+.sailingloc-accueil__badge--eco {
 	background: var(--ia-eco-light);
 	color: var(--ia-eco);
 }
 
-.icademie-accueil__badge--neutral {
+.sailingloc-accueil__badge--neutral {
 	background: var(--ia-surface);
 	box-shadow: inset 0 0 0 1px var(--ia-border);
 	color: var(--ia-text);
 }
 
-.icademie-accueil__rating .icademie-accueil__icon,
-.icademie-accueil__reviews-summary .icademie-accueil__icon,
-.icademie-accueil__review-rating .icademie-accueil__icon {
+.sailingloc-accueil__rating .sailingloc-accueil__icon,
+.sailingloc-accueil__reviews-summary .sailingloc-accueil__icon,
+.sailingloc-accueil__review-rating .sailingloc-accueil__icon {
 	color: var(--ia-star);
 }
 
-.icademie-accueil__rating--none {
+.sailingloc-accueil__rating--none {
 	color: var(--ia-text-muted);
 	font-weight: 400;
 }
 
-.icademie-accueil__price {
+.sailingloc-accueil__price {
 	color: var(--ia-text);
 	font-size: 20px;
 	font-weight: 700;
@@ -821,55 +821,55 @@
 	white-space: nowrap;
 }
 
-.icademie-accueil__price del {
+.sailingloc-accueil__price del {
 	color: var(--ia-text-muted);
 	font-size: 14px;
 	font-weight: 400;
 }
 
-.icademie-accueil__price ins {
+.sailingloc-accueil__price ins {
 	text-decoration: none;
 }
 
-.icademie-accueil__price-unit {
+.sailingloc-accueil__price-unit {
 	color: var(--ia-text-muted);
 	font-size: 14px;
 	font-weight: 400;
 }
 
 /* Zone 6 : destinations populaires, la première en grande vignette. */
-.icademie-accueil__destinations-list {
+.sailingloc-accueil__destinations-list {
 	display: grid;
 	grid-auto-rows: 140px;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: 16px;
 }
 
-.icademie-accueil__destinations-item {
+.sailingloc-accueil__destinations-item {
 	display: flex;
 	min-width: 0;
 }
 
-.icademie-accueil__destinations-item:first-child {
+.sailingloc-accueil__destinations-item:first-child {
 	grid-column: span 2;
 	grid-row: span 2;
 }
 
-.icademie-accueil__destinations-list--1 .icademie-accueil__destinations-item:first-child {
+.sailingloc-accueil__destinations-list--1 .sailingloc-accueil__destinations-item:first-child {
 	grid-column: 1 / -1;
 }
 
-.icademie-accueil__destinations-list--2 .icademie-accueil__destinations-item {
+.sailingloc-accueil__destinations-list--2 .sailingloc-accueil__destinations-item {
 	grid-column: span 2;
 	grid-row: span 2;
 }
 
-.icademie-accueil__destinations-list--3 .icademie-accueil__destinations-item:not(:first-child),
-.icademie-accueil__destinations-list--4 .icademie-accueil__destinations-item:last-child {
+.sailingloc-accueil__destinations-list--3 .sailingloc-accueil__destinations-item:not(:first-child),
+.sailingloc-accueil__destinations-list--4 .sailingloc-accueil__destinations-item:last-child {
 	grid-column: span 2;
 }
 
-.icademie-accueil .icademie-accueil__destination {
+.sailingloc-accueil .sailingloc-accueil__destination {
 	position: relative;
 	display: flex;
 	align-items: flex-end;
@@ -882,7 +882,7 @@
 	text-decoration: none;
 }
 
-.icademie-accueil__destination img {
+.sailingloc-accueil__destination img {
 	position: absolute;
 	inset: 0;
 	width: 100%;
@@ -891,11 +891,11 @@
 	transition: transform 0.3s ease;
 }
 
-.icademie-accueil__destination:hover img {
+.sailingloc-accueil__destination:hover img {
 	transform: scale(1.04);
 }
 
-.icademie-accueil__chip {
+.sailingloc-accueil__chip {
 	position: relative;
 	padding: 6px 12px;
 	border-radius: 8px;
@@ -906,11 +906,11 @@
 	line-height: 20px;
 }
 
-.icademie-accueil__destinations-item:first-child .icademie-accueil__destination {
+.sailingloc-accueil__destinations-item:first-child .sailingloc-accueil__destination {
 	padding: 14px;
 }
 
-.icademie-accueil__destinations-item:first-child .icademie-accueil__chip {
+.sailingloc-accueil__destinations-item:first-child .sailingloc-accueil__chip {
 	padding: 8px 16px;
 	font-family: var(--ia-font-heading);
 	font-size: 24px;
@@ -918,20 +918,20 @@
 	line-height: 30px;
 }
 
-.icademie-accueil__destination:hover .icademie-accueil__chip {
+.sailingloc-accueil__destination:hover .sailingloc-accueil__chip {
 	color: var(--ia-primary-dark);
 	text-decoration: underline;
 	text-underline-offset: 2px;
 }
 
 /* Zone 7 : comment ça marche. */
-.icademie-accueil__tabs {
+.sailingloc-accueil__tabs {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px;
 }
 
-.icademie-accueil .icademie-accueil__tab {
+.sailingloc-accueil .sailingloc-accueil__tab {
 	display: inline-flex;
 	align-items: center;
 	min-height: 40px;
@@ -948,24 +948,24 @@
 	cursor: pointer;
 }
 
-.icademie-accueil .icademie-accueil__tab:hover {
+.sailingloc-accueil .sailingloc-accueil__tab:hover {
 	background: var(--ia-primary-light);
 	color: var(--ia-primary-dark);
 }
 
-.icademie-accueil .icademie-accueil__tab[aria-selected="true"] {
+.sailingloc-accueil .sailingloc-accueil__tab[aria-selected="true"] {
 	background: var(--ia-primary);
 	color: #fff;
 }
 
-.icademie-accueil__steps-panel {
+.sailingloc-accueil__steps-panel {
 	display: flex;
 	flex-direction: column;
 	gap: 12px;
 	border-radius: 6px;
 }
 
-.icademie-accueil .icademie-accueil__steps-panel-title {
+.sailingloc-accueil .sailingloc-accueil__steps-panel-title {
 	color: var(--ia-text);
 	font-family: var(--ia-font-heading);
 	font-size: 20px;
@@ -976,7 +976,7 @@
 }
 
 /* Avec les onglets, le nom du parcours est celui de l'onglet : le titre reste pour les lecteurs d'écran. */
-.is-enhanced .icademie-accueil__steps-panel-title {
+.is-enhanced .sailingloc-accueil__steps-panel-title {
 	position: absolute !important;
 	width: 1px;
 	height: 1px;
@@ -986,13 +986,13 @@
 	white-space: nowrap;
 }
 
-.icademie-accueil__steps-list {
+.sailingloc-accueil__steps-list {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 16px;
 }
 
-.icademie-accueil__step {
+.sailingloc-accueil__step {
 	display: flex;
 	align-items: flex-start;
 	gap: 16px;
@@ -1003,7 +1003,7 @@
 	background: var(--ia-surface);
 }
 
-.icademie-accueil__step-number {
+.sailingloc-accueil__step-number {
 	flex: none;
 	display: grid;
 	place-items: center;
@@ -1018,14 +1018,14 @@
 	line-height: 1;
 }
 
-.icademie-accueil__step-content {
+.sailingloc-accueil__step-content {
 	display: flex;
 	flex-direction: column;
 	gap: 6px;
 	min-width: 0;
 }
 
-.icademie-accueil__step-title {
+.sailingloc-accueil__step-title {
 	color: var(--ia-text);
 	font-family: var(--ia-font-heading);
 	font-size: 20px;
@@ -1033,14 +1033,14 @@
 	line-height: 26px;
 }
 
-.icademie-accueil__step-text {
+.sailingloc-accueil__step-text {
 	color: var(--ia-text-muted);
 	font-size: 15px;
 	line-height: 22px;
 }
 
 /* Zone 8 : devenir loueur. */
-.icademie-accueil__owner {
+.sailingloc-accueil__owner {
 	display: grid;
 	grid-template-columns: 420px minmax(0, 1fr);
 	gap: 32px;
@@ -1049,22 +1049,22 @@
 	background: var(--ia-sand);
 }
 
-.icademie-accueil__owner-media {
+.sailingloc-accueil__owner-media {
 	min-height: 212px;
 	overflow: hidden;
 	border-radius: 8px;
 	background: #dce5ea;
 }
 
-.icademie-accueil__owner-media > img,
-.icademie-accueil__owner-media > svg {
+.sailingloc-accueil__owner-media > img,
+.sailingloc-accueil__owner-media > svg {
 	display: block;
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
 }
 
-.icademie-accueil__owner-body {
+.sailingloc-accueil__owner-body {
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -1073,7 +1073,7 @@
 	padding: 0 16px 0 0;
 }
 
-.icademie-accueil__owner-kicker {
+.sailingloc-accueil__owner-kicker {
 	order: -1;
 	color: var(--ia-primary);
 	font-size: 12px;
@@ -1083,7 +1083,7 @@
 	text-transform: uppercase;
 }
 
-.icademie-accueil .icademie-accueil__owner-title {
+.sailingloc-accueil .sailingloc-accueil__owner-title {
 	color: var(--ia-text);
 	font-family: var(--ia-font-heading);
 	font-size: 28px;
@@ -1093,14 +1093,14 @@
 	text-transform: none;
 }
 
-.icademie-accueil__owner-text {
+.sailingloc-accueil__owner-text {
 	max-width: 640px;
 	color: var(--ia-text);
 	font-size: 16px;
 	line-height: 24px;
 }
 
-.icademie-accueil__owner-actions {
+.sailingloc-accueil__owner-actions {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 12px;
@@ -1108,7 +1108,7 @@
 }
 
 /* Zone 9 : avis des membres. */
-.icademie-accueil__reviews-summary {
+.sailingloc-accueil__reviews-summary {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
@@ -1116,16 +1116,16 @@
 	font-size: 15px;
 }
 
-.icademie-accueil__reviews-summary strong {
+.sailingloc-accueil__reviews-summary strong {
 	color: var(--ia-text);
 	font-weight: 700;
 }
 
-.icademie-accueil__reviews-list {
+.sailingloc-accueil__reviews-list {
 	grid-auto-columns: calc((100% - 2 * 20px) / 3);
 }
 
-.icademie-accueil__review {
+.sailingloc-accueil__review {
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
@@ -1136,14 +1136,14 @@
 	background: var(--ia-surface);
 }
 
-.icademie-accueil__review-head {
+.sailingloc-accueil__review-head {
 	display: flex;
 	align-items: center;
 	gap: 12px;
 	min-width: 0;
 }
 
-.icademie-accueil__review-avatar {
+.sailingloc-accueil__review-avatar {
 	flex: none;
 	display: grid;
 	place-items: center;
@@ -1156,26 +1156,26 @@
 	font-weight: 700;
 }
 
-.icademie-accueil__review-who {
+.sailingloc-accueil__review-who {
 	display: flex;
 	flex-direction: column;
 	gap: 2px;
 	min-width: 0;
 }
 
-.icademie-accueil__review-name {
+.sailingloc-accueil__review-name {
 	font-size: 15px;
 	font-weight: 700;
 	line-height: 20px;
 }
 
-.icademie-accueil__review-meta {
+.sailingloc-accueil__review-meta {
 	color: var(--ia-text-muted);
 	font-size: 14px;
 	line-height: 20px;
 }
 
-.icademie-accueil__review-rating {
+.sailingloc-accueil__review-rating {
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
@@ -1186,7 +1186,7 @@
 	white-space: nowrap;
 }
 
-.icademie-accueil .icademie-accueil__review-text {
+.sailingloc-accueil .sailingloc-accueil__review-text {
 	margin: 0;
 	padding: 0;
 	border: 0;
@@ -1199,7 +1199,7 @@
 	quotes: none;
 }
 
-.icademie-accueil .icademie-accueil__review-text p {
+.sailingloc-accueil .sailingloc-accueil__review-text p {
 	display: -webkit-box;
 	overflow: hidden;
 	-webkit-box-orient: vertical;
@@ -1209,7 +1209,7 @@
 }
 
 /* « Avis vérifié » : information secondaire, pas un signal écologique (le varech y est réservé). */
-.icademie-accueil__review-verified {
+.sailingloc-accueil__review-verified {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
@@ -1220,7 +1220,7 @@
 }
 
 /* Zone 10 : newsletter (formulaire HubSpot de la page Newsletter). */
-.icademie-accueil__newsletter {
+.sailingloc-accueil__newsletter {
 	display: grid;
 	grid-template-areas:
 		"title form"
@@ -1234,7 +1234,7 @@
 	background: var(--ia-primary-light);
 }
 
-.icademie-accueil .icademie-accueil__newsletter-title {
+.sailingloc-accueil .sailingloc-accueil__newsletter-title {
 	grid-area: title;
 	align-self: end;
 	color: var(--ia-text);
@@ -1246,7 +1246,7 @@
 	text-transform: none;
 }
 
-.icademie-accueil__newsletter-text {
+.sailingloc-accueil__newsletter-text {
 	grid-area: text;
 	align-self: start;
 	color: var(--ia-text-muted);
@@ -1254,19 +1254,19 @@
 	line-height: 18px;
 }
 
-.icademie-accueil__newsletter-form {
+.sailingloc-accueil__newsletter-form {
 	grid-area: form;
 	min-width: 0;
 	min-height: 48px;
 }
 
-.icademie-accueil__newsletter-form iframe {
+.sailingloc-accueil__newsletter-form iframe {
 	display: block;
 	max-width: 100%;
 	border: 0;
 }
 
-.icademie-accueil__newsletter-preview {
+.sailingloc-accueil__newsletter-preview {
 	padding: 12px;
 	border: 1px dashed var(--ia-field-border);
 	border-radius: 8px;
@@ -1278,109 +1278,109 @@
  * Tablette : zoning 768 px (bloc de 600 à 1023 px de large).
  * --------------------------------------------------------------------------------------------- */
 
-@container icademie-accueil (max-width: 1023px) {
+@container sailingloc-accueil (max-width: 1023px) {
 
-	.icademie-accueil__hero {
+	.sailingloc-accueil__hero {
 		min-height: 520px;
 		padding: 64px 32px 32px;
 	}
 
-	.icademie-accueil .icademie-accueil__hero-title {
+	.sailingloc-accueil .sailingloc-accueil__hero-title {
 		max-width: 640px;
 		font-size: 40px;
 		line-height: 46px;
 	}
 
-	.icademie-accueil__hero-text {
+	.sailingloc-accueil__hero-text {
 		max-width: 640px;
 		font-size: 17px;
 		line-height: 26px;
 	}
 
-	.icademie-accueil__search {
+	.sailingloc-accueil__search {
 		padding: 18px;
 	}
 
 	/* Destination sur toute la largeur, puis départ, retour, passagers, puis type et bouton. */
-	.icademie-accueil__search {
+	.sailingloc-accueil__search {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 
-	.icademie-accueil__field--destination {
+	.sailingloc-accueil__field--destination {
 		grid-column: 1 / -1;
 	}
 
-	.icademie-accueil__field--depart {
+	.sailingloc-accueil__field--depart {
 		grid-row: 2;
 		grid-column: 1;
 	}
 
-	.icademie-accueil__field--retour {
+	.sailingloc-accueil__field--retour {
 		grid-row: 2;
 		grid-column: 2;
 	}
 
-	.icademie-accueil__field--passagers {
+	.sailingloc-accueil__field--passagers {
 		grid-row: 2;
 		grid-column: 3;
 	}
 
-	.icademie-accueil__field--type {
+	.sailingloc-accueil__field--type {
 		grid-row: 3;
 		grid-column: 1 / span 2;
 	}
 
-	.icademie-accueil .icademie-accueil__search-submit {
+	.sailingloc-accueil .sailingloc-accueil__search-submit {
 		grid-row: 3;
 		grid-column: 3;
 		align-self: end;
 		padding: 0 16px;
 	}
 
-	.icademie-accueil__zones {
+	.sailingloc-accueil__zones {
 		gap: 28px;
 		padding: 40px 32px 56px;
 	}
 
-	.icademie-accueil__section {
+	.sailingloc-accueil__section {
 		gap: 12px;
 	}
 
-	.icademie-accueil .icademie-accueil__section-title {
+	.sailingloc-accueil .sailingloc-accueil__section-title {
 		font-size: 26px;
 		line-height: 32px;
 	}
 
-	.icademie-accueil .icademie-accueil__reassurance-item {
+	.sailingloc-accueil .sailingloc-accueil__reassurance-item {
 		min-height: 92px;
 	}
 
 	/* « Tous → » dès la tablette, comme dans le zoning. */
-	.icademie-accueil__section-link .icademie-accueil__wide {
+	.sailingloc-accueil__section-link .sailingloc-accueil__wide {
 		display: none;
 	}
 
-	.icademie-accueil__section-link .icademie-accueil__narrow {
+	.sailingloc-accueil__section-link .sailingloc-accueil__narrow {
 		display: inline;
 	}
 
-	.icademie-accueil__reassurance-list {
+	.sailingloc-accueil__reassurance-list {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 12px;
 	}
 
-	.icademie-accueil__types-list {
+	.sailingloc-accueil__types-list {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 
-	.icademie-accueil__type-media {
+	.sailingloc-accueil__type-media {
 		height: 160px;
 	}
 
 	/* Carrousels : deux cartes et le début de la suivante, points de position. */
-	.icademie-accueil__track,
-	.icademie-accueil__reviews-list {
+	.sailingloc-accueil__track,
+	.sailingloc-accueil__reviews-list {
 		grid-auto-columns: 42.5%;
 		gap: 16px;
 	}
@@ -1391,75 +1391,75 @@
 	 * cartes, avec les points.
 	 */
 	@media (hover: none) and (pointer: coarse) {
-		.icademie-accueil__carousel-nav {
+		.sailingloc-accueil__carousel-nav {
 			display: none !important;
 		}
 	}
 
-	.icademie-accueil__dots {
+	.sailingloc-accueil__dots {
 		display: flex;
 	}
 
-	.icademie-accueil__destinations-list {
+	.sailingloc-accueil__destinations-list {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		grid-template-rows: 176px;
 		grid-auto-rows: 126px;
 		gap: 12px;
 	}
 
-	.icademie-accueil__destinations-list .icademie-accueil__destinations-item {
+	.sailingloc-accueil__destinations-list .sailingloc-accueil__destinations-item {
 		grid-row: auto;
 		grid-column: auto;
 	}
 
-	.icademie-accueil__destinations-list .icademie-accueil__destinations-item:first-child,
-	.icademie-accueil__destinations-list--2 .icademie-accueil__destinations-item:last-child,
-	.icademie-accueil__destinations-list--4 .icademie-accueil__destinations-item:last-child {
+	.sailingloc-accueil__destinations-list .sailingloc-accueil__destinations-item:first-child,
+	.sailingloc-accueil__destinations-list--2 .sailingloc-accueil__destinations-item:last-child,
+	.sailingloc-accueil__destinations-list--4 .sailingloc-accueil__destinations-item:last-child {
 		grid-column: 1 / -1;
 	}
 
-	.icademie-accueil__steps-list {
+	.sailingloc-accueil__steps-list {
 		gap: 12px;
 	}
 
-	.icademie-accueil__step {
+	.sailingloc-accueil__step {
 		flex-direction: column;
 		gap: 10px;
 		padding: 16px;
 	}
 
-	.icademie-accueil__owner {
+	.sailingloc-accueil__owner {
 		grid-template-columns: 240px minmax(0, 1fr);
 		gap: 24px;
 	}
 
-	.icademie-accueil__owner-media {
+	.sailingloc-accueil__owner-media {
 		min-height: 252px;
 	}
 
-	.icademie-accueil__owner-body {
+	.sailingloc-accueil__owner-body {
 		padding: 0;
 	}
 
-	.icademie-accueil .icademie-accueil__owner-title {
+	.sailingloc-accueil .sailingloc-accueil__owner-title {
 		font-size: 24px;
 		line-height: 30px;
 	}
 
-	.icademie-accueil__owner-text {
+	.sailingloc-accueil__owner-text {
 		font-size: 15px;
 		line-height: 22px;
 	}
 
-	.icademie-accueil__owner-actions {
+	.sailingloc-accueil__owner-actions {
 		gap: 10px;
 	}
 
-	.icademie-accueil__owner-actions .icademie-accueil__button {
+	.sailingloc-accueil__owner-actions .sailingloc-accueil__button {
 		padding: 0 16px;
 	}
 
-	.icademie-accueil__newsletter {
+	.sailingloc-accueil__newsletter {
 		grid-template-areas:
 			"title"
 			"form"
@@ -1469,7 +1469,7 @@
 		padding: 20px 24px;
 	}
 
-	.icademie-accueil .icademie-accueil__newsletter-title {
+	.sailingloc-accueil .sailingloc-accueil__newsletter-title {
 		font-size: 20px;
 		line-height: 26px;
 	}
@@ -1479,110 +1479,110 @@
  * Smartphone : zoning 390 px (bloc de moins de 600 px de large).
  * --------------------------------------------------------------------------------------------- */
 
-@container icademie-accueil (max-width: 599px) {
+@container sailingloc-accueil (max-width: 599px) {
 
-	.icademie-accueil__wide {
+	.sailingloc-accueil__wide {
 		display: none;
 	}
 
-	.icademie-accueil__narrow {
+	.sailingloc-accueil__narrow {
 		display: inline;
 	}
 
-	.icademie-accueil__hero {
+	.sailingloc-accueil__hero {
 		min-height: 540px;
 		padding: 52px 16px 20px;
 	}
 
-	.icademie-accueil__hero-inner {
+	.sailingloc-accueil__hero-inner {
 		gap: 14px;
 	}
 
-	.icademie-accueil .icademie-accueil__hero-title {
+	.sailingloc-accueil .sailingloc-accueil__hero-title {
 		font-size: 34px;
 		line-height: 40px;
 	}
 
-	.icademie-accueil__hero-text {
+	.sailingloc-accueil__hero-text {
 		font-size: 16px;
 		line-height: 24px;
 	}
 
 	/* Où partez-vous ?, départ et retour, passagers, bouton. Le type se choisit avec les vignettes
 	   « Catégories de bateaux », juste en dessous (zoning smartphone). */
-	.icademie-accueil__search {
+	.sailingloc-accueil__search {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 10px;
 		margin-top: 8px;
 		padding: 14px;
 	}
 
-	.icademie-accueil__field--passagers {
+	.sailingloc-accueil__field--passagers {
 		grid-row: 3;
 		grid-column: 1 / -1;
 	}
 
-	.icademie-accueil__field--type {
+	.sailingloc-accueil__field--type {
 		display: none;
 	}
 
-	.icademie-accueil .icademie-accueil__search-submit {
+	.sailingloc-accueil .sailingloc-accueil__search-submit {
 		grid-row: auto;
 		grid-column: 1 / -1;
 		min-height: 48px;
 	}
 
 	/* 16 px : pas de zoom automatique de Safari (iOS) quand on touche un champ. */
-	.icademie-accueil .icademie-accueil__control {
+	.sailingloc-accueil .sailingloc-accueil__control {
 		font-size: 16px;
 	}
 
-	.icademie-accueil__zones {
+	.sailingloc-accueil__zones {
 		gap: 24px;
 		padding: 24px 16px 40px;
 	}
 
-	.icademie-accueil .icademie-accueil__section-title {
+	.sailingloc-accueil .sailingloc-accueil__section-title {
 		font-size: 22px;
 		line-height: 28px;
 	}
 
-	.icademie-accueil__section {
+	.sailingloc-accueil__section {
 		gap: 10px;
 	}
 
 	/* Quatre arguments compacts : pictogramme et titre. */
-	.icademie-accueil__reassurance-list {
+	.sailingloc-accueil__reassurance-list {
 		gap: 8px;
 	}
 
-	.icademie-accueil .icademie-accueil__reassurance-item {
+	.sailingloc-accueil .sailingloc-accueil__reassurance-item {
 		gap: 10px;
 		min-height: 86px;
 		padding: 8px 10px;
 	}
 
-	.icademie-accueil__reassurance-icon {
+	.sailingloc-accueil__reassurance-icon {
 		width: 36px;
 		height: 36px;
 	}
 
-	.icademie-accueil__reassurance-icon .icademie-accueil__icon {
+	.sailingloc-accueil__reassurance-icon .sailingloc-accueil__icon {
 		width: 20px;
 		height: 20px;
 	}
 
-	.icademie-accueil__reassurance-title {
+	.sailingloc-accueil__reassurance-title {
 		font-size: 15px;
 		line-height: 1.25;
 	}
 
-	.icademie-accueil__reassurance-text {
+	.sailingloc-accueil__reassurance-text {
 		display: none;
 	}
 
 	/* Catégories : carrousel de vignettes. */
-	.icademie-accueil__types-list {
+	.sailingloc-accueil__types-list {
 		position: relative;
 		display: flex;
 		gap: 10px;
@@ -1595,133 +1595,133 @@
 		scrollbar-width: none;
 	}
 
-	.icademie-accueil__types-list::-webkit-scrollbar {
+	.sailingloc-accueil__types-list::-webkit-scrollbar {
 		display: none;
 	}
 
-	.icademie-accueil__types-item {
+	.sailingloc-accueil__types-item {
 		flex: 0 0 132px;
 		scroll-snap-align: start;
 	}
 
-	.icademie-accueil__type-media {
+	.sailingloc-accueil__type-media {
 		height: 196px;
 	}
 
-	.icademie-accueil__type-name {
+	.sailingloc-accueil__type-name {
 		min-height: 44px;
 		font-size: 15px;
 	}
 
 	/* Carrousels : une carte et le début de la suivante. */
-	.icademie-accueil__track,
-	.icademie-accueil__reviews-list {
+	.sailingloc-accueil__track,
+	.sailingloc-accueil__reviews-list {
 		grid-auto-columns: 78%;
 		gap: 12px;
 	}
 
-	.icademie-accueil__destinations-list {
+	.sailingloc-accueil__destinations-list {
 		grid-template-rows: 130px;
 		grid-auto-rows: 100px;
 		gap: 8px;
 	}
 
-	.icademie-accueil__destinations-item:first-child .icademie-accueil__destination {
+	.sailingloc-accueil__destinations-item:first-child .sailingloc-accueil__destination {
 		padding: 10px;
 	}
 
-	.icademie-accueil__destinations-item:first-child .icademie-accueil__chip {
+	.sailingloc-accueil__destinations-item:first-child .sailingloc-accueil__chip {
 		padding: 6px 12px;
 		font-size: 20px;
 		line-height: 26px;
 	}
 
-	.icademie-accueil .icademie-accueil__destination {
+	.sailingloc-accueil .sailingloc-accueil__destination {
 		padding: 8px;
 	}
 
 	/* Étapes empilées : numéro à gauche, texte à droite. */
-	.icademie-accueil .icademie-accueil__tab {
+	.sailingloc-accueil .sailingloc-accueil__tab {
 		padding: 0 14px;
 	}
 
-	.icademie-accueil__steps-list {
+	.sailingloc-accueil__steps-list {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 8px;
 	}
 
-	.icademie-accueil__step {
+	.sailingloc-accueil__step {
 		flex-direction: row;
 		align-items: center;
 		gap: 12px;
 		padding: 14px;
 	}
 
-	.icademie-accueil__step-content {
+	.sailingloc-accueil__step-content {
 		gap: 2px;
 	}
 
-	.icademie-accueil__step-title {
+	.sailingloc-accueil__step-title {
 		font-size: 18px;
 		line-height: 24px;
 	}
 
 	/* Devenir loueur : image, titre, texte, bouton pleine largeur, puis lien. */
-	.icademie-accueil__owner {
+	.sailingloc-accueil__owner {
 		display: flex;
 		flex-direction: column;
 		gap: 10px;
 		padding: 20px;
 	}
 
-	.icademie-accueil__owner-media {
+	.sailingloc-accueil__owner-media {
 		height: 150px;
 		min-height: 0;
 	}
 
-	.icademie-accueil__owner-body {
+	.sailingloc-accueil__owner-body {
 		gap: 10px;
 		padding: 0;
 	}
 
-	.icademie-accueil__owner-kicker {
+	.sailingloc-accueil__owner-kicker {
 		display: none;
 	}
 
-	.icademie-accueil .icademie-accueil__owner-title {
+	.sailingloc-accueil .sailingloc-accueil__owner-title {
 		font-size: 22px;
 		line-height: 28px;
 	}
 
-	.icademie-accueil__owner-actions {
+	.sailingloc-accueil__owner-actions {
 		flex-direction: column;
 		align-items: stretch;
 		gap: 4px;
 		margin-top: 0;
 	}
 
-	.icademie-accueil .icademie-accueil__owner-actions .icademie-accueil__button {
+	.sailingloc-accueil .sailingloc-accueil__owner-actions .sailingloc-accueil__button {
 		width: 100%;
 		white-space: normal;
 	}
 
-	.icademie-accueil .icademie-accueil__owner-actions .icademie-accueil__button--secondary {
+	.sailingloc-accueil .sailingloc-accueil__owner-actions .sailingloc-accueil__button--secondary {
 		border: 0;
 		background: none;
 		text-decoration: underline;
 		text-underline-offset: 2px;
 	}
 
-	.icademie-accueil__newsletter {
+	.sailingloc-accueil__newsletter {
 		padding: 18px 16px;
 	}
 
-	.icademie-accueil .icademie-accueil__newsletter-title {
+	.sailingloc-accueil .sailingloc-accueil__newsletter-title {
 		font-size: 18px;
 		line-height: 24px;
 	}
 
-	.icademie-accueil .icademie-accueil__newsletter-form .icademie-accueil__button {
+	.sailingloc-accueil .sailingloc-accueil__newsletter-form .sailingloc-accueil__button {
 		width: 100%;
 	}
 }
@@ -1729,50 +1729,50 @@
 /* Mouvements réduits : pas de zoom des images ni de défilement animé. */
 @media (prefers-reduced-motion: reduce) {
 
-	.icademie-accueil *,
-	.icademie-accueil *::before,
-	.icademie-accueil *::after {
+	.sailingloc-accueil *,
+	.sailingloc-accueil *::before,
+	.sailingloc-accueil *::after {
 		scroll-behavior: auto !important;
 		transition: none !important;
 	}
 
-	.icademie-accueil__type:hover .icademie-accueil__type-media img,
-	.icademie-accueil__destination:hover img {
+	.sailingloc-accueil__type:hover .sailingloc-accueil__type-media img,
+	.sailingloc-accueil__destination:hover img {
 		transform: none;
 	}
 }
 
 @media print {
 
-	.icademie-accueil__search,
-	.icademie-accueil__carousel-nav,
-	.icademie-accueil__dots,
-	.icademie-accueil__tabs,
-	.icademie-accueil__newsletter {
+	.sailingloc-accueil__search,
+	.sailingloc-accueil__carousel-nav,
+	.sailingloc-accueil__dots,
+	.sailingloc-accueil__tabs,
+	.sailingloc-accueil__newsletter {
 		display: none !important;
 	}
 
-	.icademie-accueil__steps-panel[hidden] {
+	.sailingloc-accueil__steps-panel[hidden] {
 		display: flex !important;
 	}
 
-	.icademie-accueil__hero {
+	.sailingloc-accueil__hero {
 		min-height: 0;
 		background: none;
 		color: var(--ia-text);
 	}
 
-	.icademie-accueil {
+	.sailingloc-accueil {
 		background: none;
 	}
 
-	.icademie-accueil__hero::after,
-	.icademie-accueil__hero-media {
+	.sailingloc-accueil__hero::after,
+	.sailingloc-accueil__hero-media {
 		display: none;
 	}
 
-	.icademie-accueil .icademie-accueil__hero-title,
-	.icademie-accueil__hero-text {
+	.sailingloc-accueil .sailingloc-accueil__hero-title,
+	.sailingloc-accueil__hero-text {
 		color: var(--ia-text);
 		text-shadow: none;
 	}

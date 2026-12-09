@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * - Formulaire produit du tableau de bord vendeur (WC Vendors) : encart « Conditions de location »
  *   sous le prix, six listes obligatoires (affichées par l'extension « Formulaire produit des
- *   vendeurs » avec l'action « icademie_formulaire_vendeur_conditions »).
+ *   vendeurs » avec l'action « sailingloc_formulaire_vendeur_conditions »).
  * - Administration : onglet « Conditions de location » des données du produit.
  * - Fiche annonce : encart « Conditions de location » ; la caution apparaît aussi dans le module de
  *   réservation (empreinte, non débitée).
@@ -27,14 +27,14 @@ final class Sailingloc_Annonce_Conditions {
 	const META_PREFIX = '_icademie_condition_';
 
 	/** Nom des champs envoyés. */
-	const FIELD = 'icademie_conditions';
+	const FIELD = 'sailingloc_conditions';
 
 	/**
 	 * Branche les formulaires et les enregistrements.
 	 */
 	public static function init() {
 		// Tableau de bord vendeur (WC Vendors).
-		add_action( 'icademie_formulaire_vendeur_conditions', array( __CLASS__, 'render_vendor_fields' ) );
+		add_action( 'sailingloc_formulaire_vendeur_conditions', array( __CLASS__, 'render_vendor_fields' ) );
 		add_action( 'wcv_save_product_meta', array( __CLASS__, 'save_vendor' ) );
 
 		// Administration : données du produit.
@@ -126,7 +126,7 @@ final class Sailingloc_Annonce_Conditions {
 		 *
 		 * @param array[] $definitions Rubriques : libellé, choix (libellés par clé), aide.
 		 */
-		return (array) apply_filters( 'icademie_annonce_conditions', $definitions );
+		return (array) apply_filters( 'sailingloc_annonce_conditions', $definitions );
 	}
 
 	/**
@@ -220,13 +220,13 @@ final class Sailingloc_Annonce_Conditions {
 	public static function render_vendor_fields( $product_id ) {
 		$values = self::values( (int) $product_id );
 		?>
-		<div class="icademie-conditions-vendeur" style="margin:0 0 40px">
+		<div class="sailingloc-conditions-vendeur" style="margin:0 0 40px">
 			<h3 style="margin:0 0 4px"><?php esc_html_e( 'Conditions de location', 'sailingloc-page-annonce' ); ?></h3>
 			<p style="margin:0 0 16px"><?php esc_html_e( 'Affichées sur l\'annonce. La caution apparaît aussi dans le module de réservation (empreinte bancaire, non débitée).', 'sailingloc-page-annonce' ); ?></p>
 			<?php // Aide de la caution dans l'introduction : les colonnes flottantes de WC Vendors restent alignées. ?>
 			<div class="wcv-cols-group wcv-horizontal-gutters">
 				<?php foreach ( self::definitions() as $key => $definition ) : ?>
-					<?php $id = 'icademie-condition-' . sanitize_html_class( $key ); ?>
+					<?php $id = 'sailingloc-condition-' . sanitize_html_class( $key ); ?>
 					<div class="all-50 small-100 tiny-100">
 						<div class="control-group">
 							<label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $definition['label'] ); ?> <span class="required" aria-hidden="true">*</span></label>
@@ -269,9 +269,9 @@ final class Sailingloc_Annonce_Conditions {
 	 * @return array[]
 	 */
 	public static function add_admin_tab( $tabs ) {
-		$tabs['icademie_conditions'] = array(
+		$tabs['sailingloc_conditions'] = array(
 			'label'    => __( 'Conditions de location', 'sailingloc-page-annonce' ),
-			'target'   => 'icademie_conditions_data',
+			'target'   => 'sailingloc_conditions_data',
 			'class'    => array(),
 			'priority' => 65,
 		);
@@ -287,13 +287,13 @@ final class Sailingloc_Annonce_Conditions {
 
 		$values = self::values( $post ? (int) $post->ID : 0 );
 
-		echo '<div id="icademie_conditions_data" class="panel woocommerce_options_panel hidden"><div class="options_group">';
+		echo '<div id="sailingloc_conditions_data" class="panel woocommerce_options_panel hidden"><div class="options_group">';
 		echo '<p class="form-field">' . esc_html__( 'Conditions affichées sur l\'annonce, choisies par le vendeur dans son tableau de bord. La caution apparaît aussi dans le module de réservation.', 'sailingloc-page-annonce' ) . '</p>';
 
 		foreach ( self::definitions() as $key => $definition ) {
 			woocommerce_wp_select(
 				array(
-					'id'          => 'icademie-condition-' . $key,
+					'id'          => 'sailingloc-condition-' . $key,
 					'name'        => self::FIELD . '[' . $key . ']',
 					'label'       => $definition['label'],
 					'value'       => isset( $values[ $key ] ) ? $values[ $key ]['value'] : '',

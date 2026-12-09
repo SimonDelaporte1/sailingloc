@@ -1,5 +1,5 @@
 /**
- * Icademie – Page d'accueil : moteur de recherche, carrousels, onglets et chargement du formulaire
+ * SailingLoc – Page d'accueil : moteur de recherche, carrousels, onglets et chargement du formulaire
  * de la newsletter à l'approche de sa zone.
  *
  * Amélioration progressive : sans ce script, la recherche fonctionne, les carrousels défilent
@@ -9,21 +9,21 @@
 ( function () {
 	'use strict';
 
-	var root = document.querySelector( '.icademie-accueil' );
+	var root = document.querySelector( '.sailingloc-accueil' );
 
 	if ( ! root ) {
 		return;
 	}
 
 	/** Clé des dates gardées pour la fiche du bateau (voir reprise-dates.js). */
-	var DATES_KEY = 'icademie-recherche-dates';
+	var DATES_KEY = 'sailingloc-recherche-dates';
 
 	var reduceMotion = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 
 	initSearch();
 	root.querySelectorAll( '[data-carousel]' ).forEach( initCarousel );
 	root.querySelectorAll( '[data-tabs]' ).forEach( initTabs );
-	root.querySelectorAll( '[data-icademie-hubspot]' ).forEach( initNewsletter );
+	root.querySelectorAll( '[data-sailingloc-hubspot]' ).forEach( initNewsletter );
 
 	/**
 	 * Newsletter : le script du formulaire HubSpot (avec le reCAPTCHA qu'il appelle, environ
@@ -45,22 +45,22 @@
 				observer = null;
 			}
 
-			if ( target.hasAttribute( 'data-icademie-hubspot-loaded' ) ) {
+			if ( target.hasAttribute( 'data-sailingloc-hubspot-loaded' ) ) {
 				return;
 			}
 
-			target.setAttribute( 'data-icademie-hubspot-loaded', '' );
+			target.setAttribute( 'data-sailingloc-hubspot-loaded', '' );
 
-			if ( target.hasAttribute( 'data-icademie-hubspot-form' ) ) {
+			if ( target.hasAttribute( 'data-sailingloc-hubspot-form' ) ) {
 				try {
-					settings = JSON.parse( target.getAttribute( 'data-icademie-hubspot-form' ) );
+					settings = JSON.parse( target.getAttribute( 'data-sailingloc-hubspot-form' ) );
 				} catch ( error ) {
 					settings = null;
 				}
 			}
 
 			script = document.createElement( 'script' );
-			script.src = target.getAttribute( 'data-icademie-hubspot' );
+			script.src = target.getAttribute( 'data-sailingloc-hubspot' );
 			script.async = true;
 
 			if ( settings ) {

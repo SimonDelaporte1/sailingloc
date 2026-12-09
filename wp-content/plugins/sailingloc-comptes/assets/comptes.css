@@ -3,7 +3,7 @@
  * « Habillage des pages », avec leur valeur par défaut si elle est désactivée).
  */
 
-.icademie-comptes__section {
+.sailingloc-comptes__section {
 	margin: 32px 0 0;
 	padding: 24px;
 	border: 1px solid var(--ih-trait, #ddd8ce);
@@ -11,78 +11,78 @@
 	background: var(--ih-blanc, #fff);
 }
 
-.icademie-comptes__section > :last-child {
+.sailingloc-comptes__section > :last-child {
 	margin-bottom: 0;
 }
 
-/* Plus précis que « .icademie-habillage .icademie-habillage__contenu h2 » (titres de page, 30px). */
-.icademie-comptes .icademie-comptes__section h2.icademie-comptes__titre {
+/* Plus précis que « .sailingloc-habillage .sailingloc-habillage__contenu h2 » (titres de page, 30px). */
+.sailingloc-comptes .sailingloc-comptes__section h2.sailingloc-comptes__titre {
 	margin: 0 0 12px;
 	font-family: var(--ih-font-titre, Fraunces, Georgia, "Times New Roman", serif);
 	font-size: 24px;
 	line-height: 1.25;
 }
 
-.icademie-comptes__liste {
+.sailingloc-comptes__liste {
 	margin: 0 0 16px;
 	padding-left: 1.25em;
 }
 
-.icademie-comptes__aide,
-.icademie-comptes__erreur {
+.sailingloc-comptes__aide,
+.sailingloc-comptes__erreur {
 	display: block;
 	margin-top: 6px;
 	font-size: 15px;
 	line-height: 1.5;
 }
 
-.icademie-comptes__aide {
+.sailingloc-comptes__aide {
 	color: var(--ih-encre-muted, #4a5866);
 }
 
-.icademie-comptes__erreur {
+.sailingloc-comptes__erreur {
 	color: var(--ih-balise, #b83a24);
 	font-weight: 700;
 }
 
 /* Erreur (charte) : jamais la couleur seule, icône et texte. Icône décorative, non lue. */
-.icademie-comptes__erreur::before {
+.sailingloc-comptes__erreur::before {
 	content: "⚠ ";
 	content: "⚠ " / "";
 }
 
-.icademie-comptes .woocommerce-invalid input[aria-invalid="true"] {
+.sailingloc-comptes .woocommerce-invalid input[aria-invalid="true"] {
 	border-color: var(--ih-balise, #b83a24);
 }
 
-.icademie-comptes__erreurs ul {
+.sailingloc-comptes__erreurs ul {
 	margin: 8px 0 0;
 	padding-left: 1.25em;
 }
 
-.icademie-comptes__erreurs a {
+.sailingloc-comptes__erreurs a {
 	color: inherit;
 }
 
-.icademie-comptes__blocage p {
+.sailingloc-comptes__blocage p {
 	margin: 0 0 8px;
 }
 
-.icademie-comptes__blocage p:last-child {
+.sailingloc-comptes__blocage p:last-child {
 	margin-bottom: 0;
 }
 
-.icademie-comptes__actions {
+.sailingloc-comptes__actions {
 	margin: 24px 0 8px;
 }
 
 /*
  * Action définitive : bouton balise (rouge de la charte : un danger, signalé par une icône et un
  * texte). Sélecteur plus précis que ceux des boutons d'envoi de l'habillage
- * (« .icademie-habillage:not(…) .icademie-habillage__contenu :is(…button[type="submit"]):not(…) »),
+ * (« .sailingloc-habillage:not(…) .sailingloc-habillage__contenu :is(…button[type="submit"]):not(…) »),
  * chargés après cette feuille.
  */
-.icademie-comptes .icademie-comptes__formulaire .icademie-comptes__actions button.icademie-comptes__supprimer.woocommerce-Button[type="submit"] {
+.sailingloc-comptes .sailingloc-comptes__formulaire .sailingloc-comptes__actions button.sailingloc-comptes__supprimer.woocommerce-Button[type="submit"] {
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
@@ -91,30 +91,30 @@
 	color: var(--ih-blanc, #fff);
 }
 
-.icademie-comptes .icademie-comptes__formulaire .icademie-comptes__actions button.icademie-comptes__supprimer.woocommerce-Button[type="submit"]:hover {
+.sailingloc-comptes .sailingloc-comptes__formulaire .sailingloc-comptes__actions button.sailingloc-comptes__supprimer.woocommerce-Button[type="submit"]:hover {
 	border-color: #8f2c1b;
 	background: #8f2c1b;
 	color: var(--ih-blanc, #fff);
 }
 
-.icademie-comptes__supprimer-icone {
+.sailingloc-comptes__supprimer-icone {
 	flex: none;
 }
 
-.icademie-comptes__legende {
+.sailingloc-comptes__legende {
 	color: var(--ih-encre-muted, #4a5866);
 	font-size: 15px;
 }
 
 /* Mot de passe sensible à la casse (Opquast 73), sous le champ. */
-.icademie-comptes__casse {
+.sailingloc-comptes__casse {
 	clear: both;
 	font-size: 14px;
 }
 
 /* Connexion sécurisée (Opquast 27), sous le bouton du formulaire. Texte secondaire : le varech est
  * réservé à l'écologie et aux confirmations (charte). */
-.icademie-comptes-securise {
+.sailingloc-comptes-securise {
 	display: flex;
 	align-items: center;
 	gap: 8px;
@@ -124,23 +124,23 @@
 	line-height: 20px;
 }
 
-.icademie-comptes-securise__icone {
+.sailingloc-comptes-securise__icone {
 	flex: none;
 }
 
 /* Sous le bloc de validation de la commande (même largeur que lui : « alignwide »). */
-.icademie-comptes-securise-commande {
+.sailingloc-comptes-securise-commande {
 	margin-top: 8px;
 }
 
 @media (max-width: 600px) {
-	.icademie-comptes__section {
+	.sailingloc-comptes__section {
 		padding: 16px;
 	}
 }
 
 @media print {
-	.icademie-comptes form {
+	.sailingloc-comptes form {
 		display: none;
 	}
 }

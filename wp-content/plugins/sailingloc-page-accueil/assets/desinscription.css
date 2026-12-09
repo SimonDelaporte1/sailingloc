@@ -1,7 +1,7 @@
-/* Icademie – Page d'accueil : section « Se désinscrire de la newsletter » de la page Newsletter
+/* SailingLoc – Page d'accueil : section « Se désinscrire de la newsletter » de la page Newsletter
  * (Opquast 176). Champs et bouton : styles des formulaires de l'extension « Habillage des pages ». */
 
-.icademie-desinscription {
+.sailingloc-desinscription {
 	margin-top: 48px;
 	padding: 24px;
 	border: 1px solid var(--ih-trait, #ddd8ce);
@@ -9,55 +9,55 @@
 	background: var(--ih-blanc, #fff);
 }
 
-.icademie-desinscription > :first-child {
+.sailingloc-desinscription > :first-child {
 	margin-top: 0;
 }
 
-.icademie-desinscription > :last-child,
-.icademie-desinscription__form > :last-child {
+.sailingloc-desinscription > :last-child,
+.sailingloc-desinscription__form > :last-child {
 	margin-bottom: 0;
 }
 
-.icademie-desinscription__champ label {
+.sailingloc-desinscription__champ label {
 	display: block;
 	margin-bottom: 6px;
 	font-weight: 700;
 }
 
-.icademie-desinscription__champ input {
+.sailingloc-desinscription__champ input {
 	width: 100%;
 	max-width: 420px;
 }
 
-.icademie-desinscription__message {
+.sailingloc-desinscription__message {
 	padding: 12px 16px;
 	border-radius: 8px;
 	font-weight: 700;
 }
 
-.icademie-desinscription__message--ok {
+.sailingloc-desinscription__message--ok {
 	background: var(--ih-varech-soft, #e3efe7);
 	color: var(--ih-varech, #2e6b4f);
 }
 
-.icademie-desinscription__message--erreur {
+.sailingloc-desinscription__message--erreur {
 	background: var(--ih-balise-soft, #fbebe6);
 	color: var(--ih-balise, #b83a24);
 }
 
 /* Erreur (charte) : jamais la couleur seule, icône et texte. Icône décorative, non lue. */
-.icademie-desinscription__message--erreur::before {
+.sailingloc-desinscription__message--erreur::before {
 	content: "⚠ ";
 	content: "⚠ " / "";
 }
 
-.icademie-desinscription__legende {
+.sailingloc-desinscription__legende {
 	color: var(--ih-encre-muted, #4a5866);
 	font-size: 14px;
 }
 
 /* Champ piège : hors de l'écran, ni visible ni lu. */
-.icademie-desinscription__piege {
+.sailingloc-desinscription__piege {
 	position: absolute;
 	left: -9999px;
 	width: 1px;
@@ -66,7 +66,7 @@
 }
 
 @media print {
-	.icademie-desinscription {
+	.sailingloc-desinscription {
 		display: none;
 	}
 }

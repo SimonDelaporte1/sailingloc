@@ -160,7 +160,7 @@ final class Sailingloc_Habillage_Blocks {
 				$post,
 				'large',
 				array(
-					'class'         => 'icademie-habillage__entete-image',
+					'class'         => 'sailingloc-habillage__entete-image',
 					'sizes'         => '(max-width: 1023px) 100vw, 960px',
 					'fetchpriority' => 'high',
 					'loading'       => 'eager',
@@ -196,7 +196,7 @@ final class Sailingloc_Habillage_Blocks {
 				get_queried_object_id(),
 				'large',
 				array(
-					'class'   => 'icademie-habillage__entete-image',
+					'class'   => 'sailingloc-habillage__entete-image',
 					'sizes'   => '(max-width: 1023px) 100vw, 960px',
 					'loading' => 'eager',
 				)
@@ -377,7 +377,7 @@ final class Sailingloc_Habillage_Blocks {
 				$post,
 				'medium_large',
 				array(
-					'class'    => 'icademie-habillage__carte-image',
+					'class'    => 'sailingloc-habillage__carte-image',
 					'alt'      => '',
 					'sizes'    => '(max-width: 599px) 100vw, (max-width: 1023px) 50vw, 384px',
 					'loading'  => 'lazy',

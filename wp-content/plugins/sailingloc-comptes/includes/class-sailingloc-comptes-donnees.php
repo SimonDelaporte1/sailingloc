@@ -27,15 +27,15 @@ final class Sailingloc_Comptes_Donnees {
 	const ENDPOINT = 'mes-donnees';
 
 	/** Champ caché : action demandée. */
-	const ACTION_FIELD = 'icademie_comptes_action';
+	const ACTION_FIELD = 'sailingloc_comptes_action';
 
 	/** Nonces. */
-	const NONCE_EXPORT = 'icademie-comptes-export';
-	const NONCE_DELETE = 'icademie-comptes-suppression';
+	const NONCE_EXPORT = 'sailingloc-comptes-export';
+	const NONCE_DELETE = 'sailingloc-comptes-suppression';
 
 	/** Nom du champ de sécurité de chaque formulaire : un identifiant par formulaire (Opquast 236). */
-	const NONCE_FIELD_EXPORT = 'icademie_comptes_jeton_export';
-	const NONCE_FIELD_DELETE = 'icademie_comptes_jeton_suppression';
+	const NONCE_FIELD_EXPORT = 'sailingloc_comptes_jeton_export';
+	const NONCE_FIELD_DELETE = 'sailingloc_comptes_jeton_suppression';
 
 	/** Paramètre de l'adresse affichée après la suppression. */
 	const DELETED_ARG = 'compte-supprime';
@@ -44,7 +44,7 @@ final class Sailingloc_Comptes_Donnees {
 	const MAX_ATTEMPTS = 5;
 
 	/** Feuille de styles. */
-	const HANDLE = 'icademie-comptes';
+	const HANDLE = 'sailingloc-comptes';
 
 	/**
 	 * Erreurs du formulaire de suppression, par champ (« form » : tout le formulaire).
@@ -285,7 +285,7 @@ final class Sailingloc_Comptes_Donnees {
 			);
 
 			foreach ( (array) get_comment_meta( (int) $comment->comment_ID ) as $key => $values ) {
-				if ( 'rating' === $key || 0 === strpos( $key, 'icademie' ) ) {
+				if ( 'rating' === $key || 0 === strpos( $key, 'sailingloc' ) ) {
 					$review[ $key ] = maybe_unserialize( $values[0] );
 				}
 			}
@@ -318,7 +318,7 @@ final class Sailingloc_Comptes_Donnees {
 		 * @param array   $data Données.
 		 * @param WP_User $user Compte.
 		 */
-		return (array) apply_filters( 'icademie_comptes_export', $data, $user );
+		return (array) apply_filters( 'sailingloc_comptes_export', $data, $user );
 	}
 
 	/**
@@ -455,7 +455,7 @@ final class Sailingloc_Comptes_Donnees {
 			return; // La page affiche ce qui bloque.
 		}
 
-		$attempts_key = 'icademie_comptes_essais_' . $user->ID;
+		$attempts_key = 'sailingloc_comptes_essais_' . $user->ID;
 		$attempts     = (int) get_transient( $attempts_key );
 
 		if ( $attempts >= self::MAX_ATTEMPTS ) {
@@ -537,7 +537,7 @@ final class Sailingloc_Comptes_Donnees {
 		 *
 		 * @param WP_User $user Compte.
 		 */
-		do_action( 'icademie_comptes_before_delete', $user );
+		do_action( 'sailingloc_comptes_before_delete', $user );
 	}
 
 	/**

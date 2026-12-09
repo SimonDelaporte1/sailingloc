@@ -13,22 +13,22 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$uid     = wp_unique_id( 'icademie-pied-' );
+$uid     = wp_unique_id( 'sailingloc-pied-' );
 $logo    = $data['logo'];
 $contact = $data['contact'];
 ?>
-<footer class="icademie-pied" data-pied>
-	<div class="icademie-pied__inner">
-		<div class="icademie-pied__top">
-			<div class="icademie-pied__brand">
-				<a class="icademie-ep__logo icademie-pied__logo" href="<?php echo esc_url( $data['home'] ); ?>">
-					<?php echo esc_html( $logo['first'] ); ?><?php if ( '' !== $logo['last'] ) : ?><b><?php echo esc_html( $logo['last'] ); ?></b><?php endif; ?><span class="icademie-ep__sr"><?php esc_html_e( ', accueil', 'sailingloc-entete-pied' ); ?></span>
+<footer class="sailingloc-pied" data-pied>
+	<div class="sailingloc-pied__inner">
+		<div class="sailingloc-pied__top">
+			<div class="sailingloc-pied__brand">
+				<a class="sailingloc-ep__logo sailingloc-pied__logo" href="<?php echo esc_url( $data['home'] ); ?>">
+					<?php echo esc_html( $logo['first'] ); ?><?php if ( '' !== $logo['last'] ) : ?><b><?php echo esc_html( $logo['last'] ); ?></b><?php endif; ?><span class="sailingloc-ep__sr"><?php esc_html_e( ', accueil', 'sailingloc-entete-pied' ); ?></span>
 				</a>
 				<?php if ( '' !== $data['baseline'] ) : ?>
-					<p class="icademie-pied__baseline"><?php echo esc_html( $data['baseline'] ); ?></p>
+					<p class="sailingloc-pied__baseline"><?php echo esc_html( $data['baseline'] ); ?></p>
 				<?php endif; ?>
 				<?php if ( '' !== $contact['phone'] ) : ?>
-					<p class="icademie-pied__assist">
+					<p class="sailingloc-pied__assist">
 						<?php echo call_user_func( $icon, 'lifebuoy', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG fixe. ?>
 						<span>
 							<?php esc_html_e( 'Assistance location :', 'sailingloc-entete-pied' ); ?>
@@ -41,13 +41,13 @@ $contact = $data['contact'];
 					</p>
 				<?php endif; ?>
 				<?php if ( $contact['social'] ) : ?>
-					<ul class="icademie-pied__social">
+					<ul class="sailingloc-pied__social">
 						<?php foreach ( $contact['social'] as $network ) : ?>
 							<li>
 								<a href="<?php echo esc_url( $network['url'] ); ?>" target="_blank" rel="noopener">
 									<?php echo $network['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG de WordPress. ?>
 									<?php /* translators: %s: réseau social. */ ?>
-									<span class="icademie-ep__sr"><?php echo esc_html( sprintf( __( '%s (nouvel onglet)', 'sailingloc-entete-pied' ), $network['label'] ) ); ?></span>
+									<span class="sailingloc-ep__sr"><?php echo esc_html( sprintf( __( '%s (nouvel onglet)', 'sailingloc-entete-pied' ), $network['label'] ) ); ?></span>
 								</a>
 							</li>
 						<?php endforeach; ?>
@@ -56,19 +56,19 @@ $contact = $data['contact'];
 			</div>
 
 			<?php if ( $data['columns'] ) : ?>
-				<nav class="icademie-pied__nav" aria-label="<?php esc_attr_e( 'Pied de page', 'sailingloc-entete-pied' ); ?>">
+				<nav class="sailingloc-pied__nav" aria-label="<?php esc_attr_e( 'Pied de page', 'sailingloc-entete-pied' ); ?>">
 					<?php foreach ( $data['columns'] as $index => $column ) : ?>
 						<?php /* Smartphone : le script ajoute un bouton dans le titre et replie la liste. */ ?>
-						<div class="icademie-pied__column" data-pied-column>
-							<h2 class="icademie-pied__heading" data-pied-heading><?php echo esc_html( $column['title'] ); ?></h2>
-							<ul class="icademie-pied__links" id="<?php echo esc_attr( $uid . '-' . $index ); ?>">
+						<div class="sailingloc-pied__column" data-pied-column>
+							<h2 class="sailingloc-pied__heading" data-pied-heading><?php echo esc_html( $column['title'] ); ?></h2>
+							<ul class="sailingloc-pied__links" id="<?php echo esc_attr( $uid . '-' . $index ); ?>">
 								<?php foreach ( $column['links'] as $link ) : ?>
 									<li>
 										<a href="<?php echo esc_url( $link['url'] ); ?>">
 											<?php echo esc_html( $link['label'] ); ?>
 											<?php if ( ! empty( $link['note'] ) ) : ?>
 												<?php /* Opquast 143 : espace réservé, signalé par un cadenas et le texte. */ ?>
-												<span class="icademie-pied__acces"><?php echo call_user_func( $icon, 'lock', 14 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG fixe. ?><?php echo esc_html( '(' . $link['note'] . ')' ); ?></span>
+												<span class="sailingloc-pied__acces"><?php echo call_user_func( $icon, 'lock', 14 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG fixe. ?><?php echo esc_html( '(' . $link['note'] . ')' ); ?></span>
 											<?php endif; ?>
 										</a>
 									</li>
@@ -80,9 +80,9 @@ $contact = $data['contact'];
 			<?php endif; ?>
 		</div>
 
-		<div class="icademie-pied__bottom">
+		<div class="sailingloc-pied__bottom">
 			<?php if ( $data['legal'] || '' !== $data['legal_code'] ) : ?>
-				<ul class="icademie-pied__legal" aria-label="<?php esc_attr_e( 'Informations légales', 'sailingloc-entete-pied' ); ?>">
+				<ul class="sailingloc-pied__legal" aria-label="<?php esc_attr_e( 'Informations légales', 'sailingloc-entete-pied' ); ?>">
 					<?php foreach ( $data['legal'] as $link ) : ?>
 						<li><a href="<?php echo esc_url( $link['url'] ); ?>"><?php echo esc_html( $link['label'] ); ?></a></li>
 					<?php endforeach; ?>
@@ -91,14 +91,14 @@ $contact = $data['contact'];
 					<?php endif; ?>
 				</ul>
 			<?php endif; ?>
-			<p class="icademie-pied__copyright">© <?php echo esc_html( $data['year'] . ' ' . $logo['name'] ); ?></p>
+			<p class="sailingloc-pied__copyright">© <?php echo esc_html( $data['year'] . ' ' . $logo['name'] ); ?></p>
 			<?php if ( '' !== $data['lang'] || '' !== $data['payments'] ) : ?>
-				<p class="icademie-pied__chips">
+				<p class="sailingloc-pied__chips">
 					<?php if ( '' !== $data['lang'] ) : ?>
-						<span class="icademie-pied__chip"><?php echo esc_html( $data['lang'] ); ?></span>
+						<span class="sailingloc-pied__chip"><?php echo esc_html( $data['lang'] ); ?></span>
 					<?php endif; ?>
 					<?php if ( '' !== $data['payments'] ) : ?>
-						<span class="icademie-pied__chip"><?php echo esc_html( $data['payments'] ); ?></span>
+						<span class="sailingloc-pied__chip"><?php echo esc_html( $data['payments'] ); ?></span>
 					<?php endif; ?>
 				</p>
 			<?php endif; ?>

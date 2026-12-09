@@ -80,7 +80,7 @@ final class Sailingloc_Entete_Pied_View {
 		$srcset = wp_get_attachment_image_srcset( $id, 'full' );
 
 		return sprintf(
-			'<img class="icademie-ep__logo-image" src="%1$s" width="%2$d" height="%3$d" alt="%4$s"%5$s decoding="async">',
+			'<img class="sailingloc-ep__logo-image" src="%1$s" width="%2$d" height="%3$d" alt="%4$s"%5$s decoding="async">',
 			esc_url( $image[0] ),
 			$width,
 			self::LOGO_HEIGHT,
@@ -184,7 +184,7 @@ final class Sailingloc_Entete_Pied_View {
 		 *
 		 * @param array[] $items « label », « url », « current », « new_tab », « children ».
 		 */
-		return (array) apply_filters( 'icademie_entete_menu', self::mark_current( $items ) );
+		return (array) apply_filters( 'sailingloc_entete_menu', self::mark_current( $items ) );
 	}
 
 	/**
@@ -235,7 +235,7 @@ final class Sailingloc_Entete_Pied_View {
 		 *
 		 * @param array $item « label », « children » (catégories, avec leurs sous-catégories).
 		 */
-		return apply_filters( 'icademie_entete_destinations', $item );
+		return apply_filters( 'sailingloc_entete_destinations', $item );
 	}
 
 	/**
@@ -478,7 +478,7 @@ final class Sailingloc_Entete_Pied_View {
 		 *
 		 * @param string[] $paths Chemins (« /panneau-vendeur »), sans barre finale.
 		 */
-		$paths = array_values( array_filter( (array) apply_filters( 'icademie_entete_pied_acces_limite', $paths ), 'is_string' ) );
+		$paths = array_values( array_filter( (array) apply_filters( 'sailingloc_entete_pied_acces_limite', $paths ), 'is_string' ) );
 
 		return $paths;
 	}

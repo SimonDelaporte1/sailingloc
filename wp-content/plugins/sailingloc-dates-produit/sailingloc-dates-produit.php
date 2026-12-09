@@ -35,11 +35,11 @@ final class Sailingloc_Dates_Produit {
 	const ATTRIBUTE = 'date';
 
 	/** Champs envoyés avec le formulaire d'ajout au panier. */
-	const FIELD_START = 'icademie_date_debut';
-	const FIELD_END   = 'icademie_date_fin';
+	const FIELD_START = 'sailingloc_date_debut';
+	const FIELD_END   = 'sailingloc_date_fin';
 
 	/** Clé des dates dans un article du panier. */
-	const CART_KEY = 'icademie_dates';
+	const CART_KEY = 'sailingloc_dates';
 
 	/**
 	 * Branche le plugin sur les hooks de WooCommerce.
@@ -106,8 +106,8 @@ final class Sailingloc_Dates_Produit {
 			return;
 		}
 
-		wp_enqueue_style( 'icademie-dates-produit', plugins_url( 'assets/dates-produit.css', __FILE__ ), array(), self::VERSION );
-		wp_enqueue_script( 'icademie-dates-produit', plugins_url( 'assets/dates-produit.js', __FILE__ ), array(), self::VERSION, true );
+		wp_enqueue_style( 'sailingloc-dates-produit', plugins_url( 'assets/dates-produit.css', __FILE__ ), array(), self::VERSION );
+		wp_enqueue_script( 'sailingloc-dates-produit', plugins_url( 'assets/dates-produit.js', __FILE__ ), array(), self::VERSION, true );
 
 		$today = current_datetime()->format( 'Y-m-d' );
 
@@ -115,15 +115,15 @@ final class Sailingloc_Dates_Produit {
 		$start = self::get_posted_date( self::FIELD_START );
 		$end   = self::get_posted_date( self::FIELD_END );
 
-		$id_start = wp_unique_id( 'icademie-date-debut-' );
-		$id_end   = wp_unique_id( 'icademie-date-fin-' );
+		$id_start = wp_unique_id( 'sailingloc-date-debut-' );
+		$id_end   = wp_unique_id( 'sailingloc-date-fin-' );
 		?>
-		<div class="icademie-dates">
-			<p class="icademie-dates__field">
+		<div class="sailingloc-dates">
+			<p class="sailingloc-dates__field">
 				<label for="<?php echo esc_attr( $id_start ); ?>"><?php esc_html_e( 'Date de début', 'sailingloc-dates-produit' ); ?></label>
 				<input type="date" id="<?php echo esc_attr( $id_start ); ?>" name="<?php echo esc_attr( self::FIELD_START ); ?>" value="<?php echo esc_attr( $start ); ?>" min="<?php echo esc_attr( $today ); ?>" required>
 			</p>
-			<p class="icademie-dates__field">
+			<p class="sailingloc-dates__field">
 				<label for="<?php echo esc_attr( $id_end ); ?>"><?php esc_html_e( 'Date de fin', 'sailingloc-dates-produit' ); ?></label>
 				<input type="date" id="<?php echo esc_attr( $id_end ); ?>" name="<?php echo esc_attr( self::FIELD_END ); ?>" value="<?php echo esc_attr( $end ); ?>" min="<?php echo esc_attr( $start ? $start : $today ); ?>" required>
 			</p>

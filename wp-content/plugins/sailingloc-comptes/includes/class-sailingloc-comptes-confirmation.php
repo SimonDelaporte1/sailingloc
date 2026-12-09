@@ -86,7 +86,7 @@ final class Sailingloc_Comptes_Confirmation {
 		}
 
 		return new WP_Error(
-			'icademie_compte_a_confirmer',
+			'sailingloc_compte_a_confirmer',
 			'<strong>' . esc_html__( 'Erreur :', 'sailingloc-comptes' ) . '</strong> '
 			. esc_html__( 'votre adresse e-mail n\'est pas encore confirmée. Suivez le lien de l\'e-mail reçu à l\'inscription, ou demandez-en un nouveau :', 'sailingloc-comptes' )
 			. ' <a href="' . esc_url( wp_lostpassword_url() ) . '">' . esc_html__( 'Mot de passe perdu ?', 'sailingloc-comptes' ) . '</a>'

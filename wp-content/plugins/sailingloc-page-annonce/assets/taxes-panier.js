@@ -1,5 +1,5 @@
 /**
- * Icademie – Page annonce : prix TTC et détail de la TVA dans les blocs Panier et Validation de la
+ * SailingLoc – Page annonce : prix TTC et détail de la TVA dans les blocs Panier et Validation de la
  * commande de WooCommerce (Opquast 56).
  *
  * « Total » devient « Total TTC » (filtre « totalLabel » de WooCommerce) ; sous le total, dans
@@ -10,7 +10,7 @@
 ( function () {
 	'use strict';
 
-	const config = window.icademieAnnonceTaxes;
+	const config = window.sailinglocAnnonceTaxes;
 	const wc = window.wc || {};
 	const wp = window.wp || {};
 	const checkout = wc.blocksCheckout;
@@ -22,7 +22,7 @@
 	const el = wp.element.createElement;
 	const rate = Number( config.rate ) || 0;
 
-	checkout.registerCheckoutFilters( 'icademie-page-annonce', {
+	checkout.registerCheckoutFilters( 'sailingloc-page-annonce', {
 		totalLabel: () => config.labels.total,
 	} );
 
@@ -46,13 +46,13 @@
 
 		return el(
 			'div',
-			{ className: 'icademie-annonce-taxes' },
-			el( checkout.TotalsItem, { className: 'icademie-annonce-taxes__ligne', currency, label: config.labels.tax, value: total - net } ),
-			el( checkout.TotalsItem, { className: 'icademie-annonce-taxes__ligne', currency, label: config.labels.net, value: net } )
+			{ className: 'sailingloc-annonce-taxes' },
+			el( checkout.TotalsItem, { className: 'sailingloc-annonce-taxes__ligne', currency, label: config.labels.tax, value: total - net } ),
+			el( checkout.TotalsItem, { className: 'sailingloc-annonce-taxes__ligne', currency, label: config.labels.net, value: net } )
 		);
 	}
 
-	wp.plugins.registerPlugin( 'icademie-annonce-taxes', {
+	wp.plugins.registerPlugin( 'sailingloc-annonce-taxes', {
 		render: () => el( checkout.ExperimentalOrderMeta, null, el( Detail ) ),
 		scope: 'woocommerce-checkout',
 	} );

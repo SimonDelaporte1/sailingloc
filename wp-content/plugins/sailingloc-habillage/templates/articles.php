@@ -9,16 +9,16 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<div class="icademie-habillage__articles">
+<div class="sailingloc-habillage__articles">
 	<?php if ( $data['cards'] ) : ?>
-		<ul class="icademie-habillage__cartes">
+		<ul class="sailingloc-habillage__cartes">
 			<?php foreach ( $data['cards'] as $card ) : ?>
 				<?php include __DIR__ . '/carte.php'; ?>
 			<?php endforeach; ?>
 		</ul>
 
 		<?php if ( $data['pages'] ) : ?>
-			<nav class="icademie-habillage__pagination" aria-label="<?php esc_attr_e( 'Pages de la liste', 'sailingloc-habillage' ); ?>">
+			<nav class="sailingloc-habillage__pagination" aria-label="<?php esc_attr_e( 'Pages de la liste', 'sailingloc-habillage' ); ?>">
 				<ul>
 					<?php foreach ( $data['pages'] as $link ) : ?>
 						<li><?php echo wp_kses_post( $link ); ?></li>
@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
 			</nav>
 		<?php endif; ?>
 	<?php else : ?>
-		<div class="icademie-habillage__vide">
+		<div class="sailingloc-habillage__vide">
 			<p>
 				<?php
 				echo esc_html(

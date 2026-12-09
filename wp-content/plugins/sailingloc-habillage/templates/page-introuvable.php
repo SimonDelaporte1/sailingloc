@@ -9,26 +9,26 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$icademie_forbidden = 403 === (int) ( $data['code'] ?? 404 );
+$sailingloc_forbidden = 403 === (int) ( $data['code'] ?? 404 );
 ?>
-<div class="icademie-habillage__introuvable">
-	<?php if ( $icademie_forbidden ) : ?>
-		<p class="icademie-habillage__surtitre"><?php esc_html_e( 'Erreur 403', 'sailingloc-habillage' ); ?></p>
-		<h1 class="icademie-habillage__titre"><?php esc_html_e( 'Accès refusé', 'sailingloc-habillage' ); ?></h1>
-		<p class="icademie-habillage__intro"><?php esc_html_e( 'Cette adresse mène à un dossier ou à un fichier technique du site, qui n\'est pas consultable. Cherchez un bateau, ou repartez de l\'accueil.', 'sailingloc-habillage' ); ?></p>
+<div class="sailingloc-habillage__introuvable">
+	<?php if ( $sailingloc_forbidden ) : ?>
+		<p class="sailingloc-habillage__surtitre"><?php esc_html_e( 'Erreur 403', 'sailingloc-habillage' ); ?></p>
+		<h1 class="sailingloc-habillage__titre"><?php esc_html_e( 'Accès refusé', 'sailingloc-habillage' ); ?></h1>
+		<p class="sailingloc-habillage__intro"><?php esc_html_e( 'Cette adresse mène à un dossier ou à un fichier technique du site, qui n\'est pas consultable. Cherchez un bateau, ou repartez de l\'accueil.', 'sailingloc-habillage' ); ?></p>
 	<?php else : ?>
-		<p class="icademie-habillage__surtitre"><?php esc_html_e( 'Erreur 404', 'sailingloc-habillage' ); ?></p>
-		<h1 class="icademie-habillage__titre"><?php esc_html_e( 'Cette page est introuvable', 'sailingloc-habillage' ); ?></h1>
-		<p class="icademie-habillage__intro"><?php esc_html_e( 'L\'adresse est peut-être mal saisie, ou la page a été déplacée. Cherchez un bateau, ou repartez de l\'accueil.', 'sailingloc-habillage' ); ?></p>
+		<p class="sailingloc-habillage__surtitre"><?php esc_html_e( 'Erreur 404', 'sailingloc-habillage' ); ?></p>
+		<h1 class="sailingloc-habillage__titre"><?php esc_html_e( 'Cette page est introuvable', 'sailingloc-habillage' ); ?></h1>
+		<p class="sailingloc-habillage__intro"><?php esc_html_e( 'L\'adresse est peut-être mal saisie, ou la page a été déplacée. Cherchez un bateau, ou repartez de l\'accueil.', 'sailingloc-habillage' ); ?></p>
 	<?php endif; ?>
-	<div class="icademie-habillage__boutons">
+	<div class="sailingloc-habillage__boutons">
 		<?php if ( '' !== $data['shop'] ) : ?>
-			<a class="icademie-habillage__bouton" href="<?php echo esc_url( $data['shop'] ); ?>"><?php esc_html_e( 'Voir les bateaux', 'sailingloc-habillage' ); ?></a>
+			<a class="sailingloc-habillage__bouton" href="<?php echo esc_url( $data['shop'] ); ?>"><?php esc_html_e( 'Voir les bateaux', 'sailingloc-habillage' ); ?></a>
 		<?php endif; ?>
-		<a class="icademie-habillage__bouton icademie-habillage__bouton--secondaire" href="<?php echo esc_url( $data['home'] ); ?>"><?php esc_html_e( 'Revenir à l\'accueil', 'sailingloc-habillage' ); ?></a>
+		<a class="sailingloc-habillage__bouton sailingloc-habillage__bouton--secondaire" href="<?php echo esc_url( $data['home'] ); ?>"><?php esc_html_e( 'Revenir à l\'accueil', 'sailingloc-habillage' ); ?></a>
 	</div>
-	<div class="icademie-habillage__introuvable-recherche">
-		<h2 class="icademie-habillage__section-titre"><?php esc_html_e( 'Rechercher dans le site', 'sailingloc-habillage' ); ?></h2>
+	<div class="sailingloc-habillage__introuvable-recherche">
+		<h2 class="sailingloc-habillage__section-titre"><?php esc_html_e( 'Rechercher dans le site', 'sailingloc-habillage' ); ?></h2>
 		<?php get_search_form(); ?>
 		<?php if ( '' !== $data['contact'] ) : ?>
 			<p>

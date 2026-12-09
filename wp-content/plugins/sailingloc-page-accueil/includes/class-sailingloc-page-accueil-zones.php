@@ -70,7 +70,7 @@ final class Sailingloc_Page_Accueil_Zones {
 			'full',
 			false,
 			array(
-				'class'         => 'icademie-accueil__hero-image',
+				'class'         => 'sailingloc-accueil__hero-image',
 				'alt'           => '',
 				'sizes'         => '100vw',
 				'loading'       => 'eager',
@@ -431,7 +431,7 @@ final class Sailingloc_Page_Accueil_Zones {
 		 * @param array[]    $badges  « label », « kind » (eco, service, neutral, warn), « icon ».
 		 * @param WC_Product $product Bateau.
 		 */
-		return array_slice( (array) apply_filters( 'icademie_badges_bateau', $badges, $product ), 0, 3 );
+		return array_slice( (array) apply_filters( 'sailingloc_badges_bateau', $badges, $product ), 0, 3 );
 	}
 
 	/**
@@ -451,7 +451,7 @@ final class Sailingloc_Page_Accueil_Zones {
 	/**
 	 * Valeurs d'un attribut du produit, séparées par des virgules.
 	 *
-	 * Utilisée aussi par les cartes de la page catégorie (extension « Icademie – Page catégorie »).
+	 * Utilisée aussi par les cartes de la page catégorie (extension « SailingLoc – Page catégorie »).
 	 *
 	 * @param WC_Product $product   Produit.
 	 * @param string     $attribute Slug de l'attribut, sans « pa_ ».

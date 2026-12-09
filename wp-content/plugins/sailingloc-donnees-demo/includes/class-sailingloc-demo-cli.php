@@ -1,6 +1,6 @@
 <?php
 /**
- * Commande WP-CLI « wp icademie-demo ».
+ * Commande WP-CLI « wp sailingloc-demo ».
  *
  * @package Sailingloc_Donnees_Demo
  */

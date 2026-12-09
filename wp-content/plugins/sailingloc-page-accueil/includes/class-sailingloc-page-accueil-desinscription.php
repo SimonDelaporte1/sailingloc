@@ -22,11 +22,11 @@ defined( 'ABSPATH' ) || exit;
 final class Sailingloc_Page_Accueil_Desinscription {
 
 	/** Champs du formulaire. */
-	const FIELD = 'icademie_desinscription';
+	const FIELD = 'sailingloc_desinscription';
 
 	/** Jeton de sécurité. */
-	const NONCE_ACTION = 'icademie_newsletter_desinscription';
-	const NONCE_FIELD  = 'icademie_desinscription_jeton';
+	const NONCE_ACTION = 'sailingloc_newsletter_desinscription';
+	const NONCE_FIELD  = 'sailingloc_desinscription_jeton';
 
 	/** Paramètre de l'adresse après l'envoi. */
 	const SENT_ARG = 'desinscription';
@@ -38,7 +38,7 @@ final class Sailingloc_Page_Accueil_Desinscription {
 	const LIMIT = 5;
 
 	/** Poignée de la feuille de styles. */
-	const HANDLE = 'icademie-page-accueil-desinscription';
+	const HANDLE = 'sailingloc-page-accueil-desinscription';
 
 	/**
 	 * Erreur du dernier envoi.
@@ -147,7 +147,7 @@ final class Sailingloc_Page_Accueil_Desinscription {
 	 */
 	private static function within_limit() {
 		$ip    = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-		$key   = 'icademie_desinscription_' . md5( $ip );
+		$key   = 'sailingloc_desinscription_' . md5( $ip );
 		$count = (int) get_transient( $key );
 
 		if ( $count >= self::LIMIT ) {
@@ -185,7 +185,7 @@ final class Sailingloc_Page_Accueil_Desinscription {
 		 *
 		 * @param string $email Adresse à désinscrire.
 		 */
-		do_action( 'icademie_newsletter_desinscription', $email );
+		do_action( 'sailingloc_newsletter_desinscription', $email );
 
 		return (bool) wp_mail(
 			$to,
@@ -286,7 +286,7 @@ final class Sailingloc_Page_Accueil_Desinscription {
 
 		ob_start();
 		?>
-		<section class="icademie-desinscription" id="<?php echo esc_attr( self::ANCHOR ); ?>" aria-labelledby="<?php echo esc_attr( self::ANCHOR ); ?>-titre">
+		<section class="sailingloc-desinscription" id="<?php echo esc_attr( self::ANCHOR ); ?>" aria-labelledby="<?php echo esc_attr( self::ANCHOR ); ?>-titre">
 			<h2 class="wp-block-heading" id="<?php echo esc_attr( self::ANCHOR ); ?>-titre"><?php esc_html_e( 'Se désinscrire de la newsletter', 'sailingloc-page-accueil' ); ?></h2>
 			<p><?php esc_html_e( 'Chaque newsletter contient un lien de désinscription, en bas du message. Vous pouvez aussi demander votre désinscription ici : indiquez l\'adresse e-mail abonnée, nous la retirons de la liste d\'envoi.', 'sailingloc-page-accueil' ); ?></p>
 			<?php if ( '' !== $manage ) : ?>
@@ -294,27 +294,27 @@ final class Sailingloc_Page_Accueil_Desinscription {
 			<?php endif; ?>
 
 			<?php if ( $sent ) : ?>
-				<p class="icademie-desinscription__message icademie-desinscription__message--ok" role="status"><?php esc_html_e( 'Votre demande de désinscription a bien été transmise. Votre adresse sera retirée de la liste d\'envoi.', 'sailingloc-page-accueil' ); ?></p>
+				<p class="sailingloc-desinscription__message sailingloc-desinscription__message--ok" role="status"><?php esc_html_e( 'Votre demande de désinscription a bien été transmise. Votre adresse sera retirée de la liste d\'envoi.', 'sailingloc-page-accueil' ); ?></p>
 			<?php endif; ?>
 
-			<form class="icademie-desinscription__form" method="post" action="<?php echo esc_url( get_permalink() . '#' . self::ANCHOR ); ?>" novalidate>
+			<form class="sailingloc-desinscription__form" method="post" action="<?php echo esc_url( get_permalink() . '#' . self::ANCHOR ); ?>" novalidate>
 				<?php if ( '' !== self::$error ) : ?>
-					<p class="icademie-desinscription__message icademie-desinscription__message--erreur" id="<?php echo esc_attr( self::ANCHOR ); ?>-erreur" role="alert"><?php echo esc_html( self::$error ); ?></p>
+					<p class="sailingloc-desinscription__message sailingloc-desinscription__message--erreur" id="<?php echo esc_attr( self::ANCHOR ); ?>-erreur" role="alert"><?php echo esc_html( self::$error ); ?></p>
 				<?php endif; ?>
-				<p class="icademie-desinscription__champ">
+				<p class="sailingloc-desinscription__champ">
 					<label for="<?php echo esc_attr( self::ANCHOR ); ?>-email"><?php esc_html_e( 'Adresse e-mail abonnée', 'sailingloc-page-accueil' ); ?> <span aria-hidden="true">*</span></label>
 					<input type="email" id="<?php echo esc_attr( self::ANCHOR ); ?>-email" name="<?php echo esc_attr( self::FIELD . '[email]' ); ?>" value="<?php echo esc_attr( self::$email ); ?>" autocomplete="email" spellcheck="false" maxlength="254" required aria-required="true"<?php echo '' !== self::$error ? ' aria-invalid="true" aria-describedby="' . esc_attr( self::ANCHOR ) . '-erreur"' : ''; ?>>
 				</p>
 				<input type="hidden" name="<?php echo esc_attr( self::NONCE_FIELD ); ?>" value="<?php echo esc_attr( wp_create_nonce( self::NONCE_ACTION ) ); ?>">
 				<?php // Champ piège : invisible pour les visiteurs, rempli par les robots. ?>
-				<div class="icademie-desinscription__piege" aria-hidden="true">
+				<div class="sailingloc-desinscription__piege" aria-hidden="true">
 					<label for="<?php echo esc_attr( self::ANCHOR ); ?>-site"><?php esc_html_e( 'Laissez ce champ vide', 'sailingloc-page-accueil' ); ?></label>
 					<input type="text" id="<?php echo esc_attr( self::ANCHOR ); ?>-site" name="<?php echo esc_attr( self::FIELD . '[site]' ); ?>" value="" tabindex="-1" autocomplete="off">
 				</div>
-				<p class="icademie-desinscription__actions">
+				<p class="sailingloc-desinscription__actions">
 					<button type="submit"><?php esc_html_e( 'Me désinscrire', 'sailingloc-page-accueil' ); ?></button>
 				</p>
-				<p class="icademie-desinscription__legende"><?php esc_html_e( '* Champ obligatoire. Votre adresse sert seulement à traiter cette demande.', 'sailingloc-page-accueil' ); ?></p>
+				<p class="sailingloc-desinscription__legende"><?php esc_html_e( '* Champ obligatoire. Votre adresse sert seulement à traiter cette demande.', 'sailingloc-page-accueil' ); ?></p>
 			</form>
 		</section>
 		<?php

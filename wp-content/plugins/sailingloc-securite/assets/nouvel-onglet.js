@@ -12,7 +12,7 @@
 ( function () {
 	'use strict';
 
-	var config = window.icademieNouvelOnglet || {};
+	var config = window.sailinglocNouvelOnglet || {};
 	var label = config.text || '(nouvel onglet)';
 	var warned = /nouvel onglet|nouvelle fenêtre|new tab|new window/i;
 	var hidden = 'position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0';
@@ -43,11 +43,11 @@
 		var target = ( link.getAttribute( 'target' ) || '' ).toLowerCase();
 		var span;
 
-		if ( ! target || '_self' === target || '_top' === target || '_parent' === target || link.hasAttribute( 'data-icademie-onglet' ) || warned.test( accessibleText( link ) ) ) {
+		if ( ! target || '_self' === target || '_top' === target || '_parent' === target || link.hasAttribute( 'data-sailingloc-onglet' ) || warned.test( accessibleText( link ) ) ) {
 			return;
 		}
 
-		link.setAttribute( 'data-icademie-onglet', '' );
+		link.setAttribute( 'data-sailingloc-onglet', '' );
 
 		// Nom donné par un attribut : on le complète.
 		if ( link.hasAttribute( 'aria-label' ) ) {
@@ -60,7 +60,7 @@
 		span.textContent = ' ' + label;
 
 		if ( link.hasAttribute( 'aria-labelledby' ) ) {
-			span.id = 'icademie-onglet-' + ( ++count );
+			span.id = 'sailingloc-onglet-' + ( ++count );
 			link.setAttribute( 'aria-labelledby', link.getAttribute( 'aria-labelledby' ) + ' ' + span.id );
 		}
 

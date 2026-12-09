@@ -1,12 +1,12 @@
 /**
- * Icademie – Données de démonstration : génération et suppression par appels successifs (chaque
+ * SailingLoc – Données de démonstration : génération et suppression par appels successifs (chaque
  * appel traite un lot, pour rester dans le temps d'exécution de l'hébergement).
  */
 ( function () {
 	'use strict';
 
-	const root = document.querySelector( '[data-icademie-demo]' );
-	const config = window.icademieDemo;
+	const root = document.querySelector( '[data-sailingloc-demo]' );
+	const config = window.sailinglocDemo;
 
 	if ( ! root || ! config ) {
 		return;
@@ -25,7 +25,7 @@
 	async function call( op, fields ) {
 		const body = new FormData( 'demarrer' === op && form ? form : undefined );
 
-		body.append( 'action', 'icademie_demo' );
+		body.append( 'action', 'sailingloc_demo' );
 		body.append( 'nonce', config.nonce );
 		body.append( 'op', op );
 

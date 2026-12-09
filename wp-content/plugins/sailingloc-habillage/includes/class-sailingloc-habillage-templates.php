@@ -27,13 +27,13 @@ final class Sailingloc_Habillage_Templates {
 	 */
 	public static function templates() {
 		return array(
-			'icademie-habillage-page'         => array( __( 'Page de contenu SailingLoc', 'sailingloc-habillage' ), __( 'Pages du site (à propos, compte client, propriétaires…) : fil d\'Ariane, titre et contenu habillés d\'après la charte.', 'sailingloc-habillage' ) ),
-			'icademie-habillage-article'      => array( __( 'Article SailingLoc', 'sailingloc-habillage' ), __( 'Articles (aide, blog) : fil d\'Ariane, catégorie, titre, date et temps de lecture, image, contenu, articles liés et commentaires.', 'sailingloc-habillage' ) ),
-			'icademie-habillage-articles'     => array( __( 'Liste d\'articles SailingLoc', 'sailingloc-habillage' ), __( 'Catégories, étiquettes, auteurs, dates et recherche dans le site : les articles en cartes, avec la pagination.', 'sailingloc-habillage' ) ),
-			'icademie-habillage-404'          => array( __( 'Page introuvable SailingLoc', 'sailingloc-habillage' ), __( 'Adresse inconnue : message, recherche et liens utiles.', 'sailingloc-habillage' ) ),
-			'icademie-habillage-panier'       => array( __( 'Panier SailingLoc', 'sailingloc-habillage' ), __( 'Panier : étapes de la réservation et bloc Panier de WooCommerce habillé.', 'sailingloc-habillage' ) ),
-			'icademie-habillage-commande'     => array( __( 'Validation de la commande SailingLoc', 'sailingloc-habillage' ), __( 'Validation de la commande : en-tête réduit, étapes de la réservation et bloc Validation de WooCommerce habillé.', 'sailingloc-habillage' ) ),
-			'icademie-habillage-confirmation' => array( __( 'Confirmation de commande SailingLoc', 'sailingloc-habillage' ), __( 'Commande reçue : étapes de la réservation, récapitulatif, détails de la location, adresse et assistance.', 'sailingloc-habillage' ) ),
+			'sailingloc-habillage-page'         => array( __( 'Page de contenu SailingLoc', 'sailingloc-habillage' ), __( 'Pages du site (à propos, compte client, propriétaires…) : fil d\'Ariane, titre et contenu habillés d\'après la charte.', 'sailingloc-habillage' ) ),
+			'sailingloc-habillage-article'      => array( __( 'Article SailingLoc', 'sailingloc-habillage' ), __( 'Articles (aide, blog) : fil d\'Ariane, catégorie, titre, date et temps de lecture, image, contenu, articles liés et commentaires.', 'sailingloc-habillage' ) ),
+			'sailingloc-habillage-articles'     => array( __( 'Liste d\'articles SailingLoc', 'sailingloc-habillage' ), __( 'Catégories, étiquettes, auteurs, dates et recherche dans le site : les articles en cartes, avec la pagination.', 'sailingloc-habillage' ) ),
+			'sailingloc-habillage-404'          => array( __( 'Page introuvable SailingLoc', 'sailingloc-habillage' ), __( 'Adresse inconnue : message, recherche et liens utiles.', 'sailingloc-habillage' ) ),
+			'sailingloc-habillage-panier'       => array( __( 'Panier SailingLoc', 'sailingloc-habillage' ), __( 'Panier : étapes de la réservation et bloc Panier de WooCommerce habillé.', 'sailingloc-habillage' ) ),
+			'sailingloc-habillage-commande'     => array( __( 'Validation de la commande SailingLoc', 'sailingloc-habillage' ), __( 'Validation de la commande : en-tête réduit, étapes de la réservation et bloc Validation de WooCommerce habillé.', 'sailingloc-habillage' ) ),
+			'sailingloc-habillage-confirmation' => array( __( 'Confirmation de commande SailingLoc', 'sailingloc-habillage' ), __( 'Commande reçue : étapes de la réservation, récapitulatif, détails de la location, adresse et assistance.', 'sailingloc-habillage' ) ),
 		);
 	}
 
@@ -136,34 +136,34 @@ final class Sailingloc_Habillage_Templates {
 		$header  = '<!-- wp:template-part {"slug":"header","tagName":"header"} /-->';
 		$footer  = '<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->';
 		$notices = '<!-- wp:woocommerce/store-notices /-->';
-		$content = '<!-- wp:post-content {"className":"icademie-habillage__contenu","layout":{"type":"constrained"}} /-->';
+		$content = '<!-- wp:post-content {"className":"sailingloc-habillage__contenu","layout":{"type":"constrained"}} /-->';
 		$main    = static function ( $modifier, $inner ) {
-			return '<!-- wp:group {"tagName":"main","className":"icademie-habillage icademie-habillage--' . $modifier . '","style":{"spacing":{"margin":{"top":"0","bottom":"0"}}},"layout":{"type":"default"}} -->'
-				. "\n" . '<main class="wp-block-group icademie-habillage icademie-habillage--' . $modifier . '" style="margin-top:0;margin-bottom:0">' . "\n" . $inner . "\n</main>\n<!-- /wp:group -->";
+			return '<!-- wp:group {"tagName":"main","className":"sailingloc-habillage sailingloc-habillage--' . $modifier . '","style":{"spacing":{"margin":{"top":"0","bottom":"0"}}},"layout":{"type":"default"}} -->'
+				. "\n" . '<main class="wp-block-group sailingloc-habillage sailingloc-habillage--' . $modifier . '" style="margin-top:0;margin-bottom:0">' . "\n" . $inner . "\n</main>\n<!-- /wp:group -->";
 		};
 
 		switch ( $slug ) {
-			case 'icademie-habillage-article':
+			case 'sailingloc-habillage-article':
 				return $header . "\n\n" . $main(
 					'article',
 					'<!-- wp:icademie/entete-page {"type":"article"} /-->' . "\n\n" . $content . "\n\n" . self::comments() . "\n\n" . '<!-- wp:icademie/articles-lies /-->'
 				) . "\n\n" . $footer;
 
-			case 'icademie-habillage-articles':
+			case 'sailingloc-habillage-articles':
 				return $header . "\n\n" . $main( 'articles', '<!-- wp:icademie/entete-page {"type":"liste"} /-->' . "\n\n" . '<!-- wp:icademie/articles /-->' ) . "\n\n" . $footer;
 
-			case 'icademie-habillage-404':
+			case 'sailingloc-habillage-404':
 				return $header . "\n\n" . $main( 'introuvable', '<!-- wp:icademie/page-introuvable /-->' ) . "\n\n" . $footer;
 
-			case 'icademie-habillage-panier':
-				return $header . "\n\n" . '<!-- wp:woocommerce/page-content-wrapper {"page":"cart"} -->' . "\n" . $main( 'tunnel icademie-habillage--panier', '<!-- wp:icademie/entete-page {"type":"tunnel","etape":1} /-->' . "\n" . $notices . "\n" . $content ) . "\n" . '<!-- /wp:woocommerce/page-content-wrapper -->' . "\n\n" . $footer;
+			case 'sailingloc-habillage-panier':
+				return $header . "\n\n" . '<!-- wp:woocommerce/page-content-wrapper {"page":"cart"} -->' . "\n" . $main( 'tunnel sailingloc-habillage--panier', '<!-- wp:icademie/entete-page {"type":"tunnel","etape":1} /-->' . "\n" . $notices . "\n" . $content ) . "\n" . '<!-- /wp:woocommerce/page-content-wrapper -->' . "\n\n" . $footer;
 
-			case 'icademie-habillage-commande':
+			case 'sailingloc-habillage-commande':
 				// Comme le modèle de WooCommerce : en-tête réduit, sans pied de page (moins de distractions).
-				return '<!-- wp:template-part {"slug":"checkout-header","tagName":"header"} /-->' . "\n\n" . '<!-- wp:woocommerce/page-content-wrapper {"page":"checkout"} -->' . "\n" . $main( 'tunnel icademie-habillage--commande', '<!-- wp:icademie/entete-page {"type":"tunnel","etape":2} /-->' . "\n" . $notices . "\n" . $content ) . "\n" . '<!-- /wp:woocommerce/page-content-wrapper -->';
+				return '<!-- wp:template-part {"slug":"checkout-header","tagName":"header"} /-->' . "\n\n" . '<!-- wp:woocommerce/page-content-wrapper {"page":"checkout"} -->' . "\n" . $main( 'tunnel sailingloc-habillage--commande', '<!-- wp:icademie/entete-page {"type":"tunnel","etape":2} /-->' . "\n" . $notices . "\n" . $content ) . "\n" . '<!-- /wp:woocommerce/page-content-wrapper -->';
 
-			case 'icademie-habillage-confirmation':
-				return $header . "\n\n" . $main( 'tunnel icademie-habillage--confirmation', self::confirmation() ) . "\n\n" . $footer;
+			case 'sailingloc-habillage-confirmation':
+				return $header . "\n\n" . $main( 'tunnel sailingloc-habillage--confirmation', self::confirmation() ) . "\n\n" . $footer;
 		}
 
 		return $header . "\n\n" . $main( 'page', '<!-- wp:icademie/entete-page {"type":"page"} /-->' . "\n" . $notices . "\n" . $content ) . "\n\n" . $footer;
@@ -175,13 +175,13 @@ final class Sailingloc_Habillage_Templates {
 	 * @return string
 	 */
 	private static function comments() {
-		return '<!-- wp:comments {"className":"icademie-habillage__commentaires"} -->
-<div class="wp-block-comments icademie-habillage__commentaires"><!-- wp:comments-title {"level":2} /-->
+		return '<!-- wp:comments {"className":"sailingloc-habillage__commentaires"} -->
+<div class="wp-block-comments sailingloc-habillage__commentaires"><!-- wp:comments-title {"level":2} /-->
 
 <!-- wp:comment-template -->
-<!-- wp:group {"className":"icademie-habillage__commentaire","layout":{"type":"default"}} -->
-<div class="wp-block-group icademie-habillage__commentaire"><!-- wp:group {"className":"icademie-habillage__commentaire-tete","layout":{"type":"flex","flexWrap":"nowrap"}} -->
-<div class="wp-block-group icademie-habillage__commentaire-tete"><!-- wp:avatar {"size":40} /-->
+<!-- wp:group {"className":"sailingloc-habillage__commentaire","layout":{"type":"default"}} -->
+<div class="wp-block-group sailingloc-habillage__commentaire"><!-- wp:group {"className":"sailingloc-habillage__commentaire-tete","layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group sailingloc-habillage__commentaire-tete"><!-- wp:avatar {"size":40} /-->
 
 <!-- wp:comment-author-name /-->
 
@@ -213,13 +213,13 @@ final class Sailingloc_Habillage_Templates {
 	 */
 	private static function confirmation() {
 		$heading = static function ( $text ) {
-			return '<!-- wp:heading {"level":2,"className":"icademie-habillage__bloc-titre"} -->' . "\n" . '<h2 class="wp-block-heading icademie-habillage__bloc-titre">' . esc_html( $text ) . '</h2>' . "\n" . '<!-- /wp:heading -->';
+			return '<!-- wp:heading {"level":2,"className":"sailingloc-habillage__bloc-titre"} -->' . "\n" . '<h2 class="wp-block-heading sailingloc-habillage__bloc-titre">' . esc_html( $text ) . '</h2>' . "\n" . '<!-- /wp:heading -->';
 		};
 
 		return '<!-- wp:icademie/entete-page {"type":"tunnel","etape":3,"titre":false} /-->
 
-<!-- wp:group {"className":"icademie-habillage__confirmation","layout":{"type":"default"}} -->
-<div class="wp-block-group icademie-habillage__confirmation"><!-- wp:woocommerce/order-confirmation-status /-->
+<!-- wp:group {"className":"sailingloc-habillage__confirmation","layout":{"type":"default"}} -->
+<div class="wp-block-group sailingloc-habillage__confirmation"><!-- wp:woocommerce/order-confirmation-status /-->
 
 <!-- wp:woocommerce/order-confirmation-summary /-->
 
@@ -305,18 +305,18 @@ final class Sailingloc_Habillage_Templates {
 	 */
 	public static function page_hierarchy( $templates ) {
 		if ( self::has( $templates, 'order-confirmation' ) ) {
-			return self::insert_before( $templates, 'order-confirmation', 'icademie-habillage-confirmation' );
+			return self::insert_before( $templates, 'order-confirmation', 'sailingloc-habillage-confirmation' );
 		}
 
 		if ( self::has( $templates, 'page-checkout' ) ) {
-			return self::insert_before( $templates, self::has( $templates, 'checkout' ) ? 'checkout' : 'page-checkout', 'icademie-habillage-commande' );
+			return self::insert_before( $templates, self::has( $templates, 'checkout' ) ? 'checkout' : 'page-checkout', 'sailingloc-habillage-commande' );
 		}
 
 		if ( self::has( $templates, 'page-cart' ) ) {
-			return self::insert_before( $templates, self::has( $templates, 'cart' ) ? 'cart' : 'page-cart', 'icademie-habillage-panier' );
+			return self::insert_before( $templates, self::has( $templates, 'cart' ) ? 'cart' : 'page-cart', 'sailingloc-habillage-panier' );
 		}
 
-		return self::insert_before( $templates, 'page', 'icademie-habillage-page' );
+		return self::insert_before( $templates, 'page', 'sailingloc-habillage-page' );
 	}
 
 	/**
@@ -326,7 +326,7 @@ final class Sailingloc_Habillage_Templates {
 	 * @return string[]
 	 */
 	public static function single_hierarchy( $templates ) {
-		return is_singular( 'post' ) ? self::insert_before( $templates, 'single', 'icademie-habillage-article' ) : $templates;
+		return is_singular( 'post' ) ? self::insert_before( $templates, 'single', 'sailingloc-habillage-article' ) : $templates;
 	}
 
 	/**
@@ -337,17 +337,17 @@ final class Sailingloc_Habillage_Templates {
 	 * @return string[]
 	 */
 	public static function list_hierarchy( $templates ) {
-		if ( self::has( $templates, 'icademie-habillage-articles' ) ) {
+		if ( self::has( $templates, 'sailingloc-habillage-articles' ) ) {
 			return $templates;
 		}
 
 		foreach ( array( 'home', 'archive', 'index' ) as $generic ) {
 			if ( self::has( $templates, $generic ) ) {
-				return self::insert_before( $templates, $generic, 'icademie-habillage-articles' );
+				return self::insert_before( $templates, $generic, 'sailingloc-habillage-articles' );
 			}
 		}
 
-		$templates[] = 'icademie-habillage-articles';
+		$templates[] = 'sailingloc-habillage-articles';
 
 		return $templates;
 	}
@@ -363,7 +363,7 @@ final class Sailingloc_Habillage_Templates {
 			return $templates;
 		}
 
-		return self::insert_before( $templates, 'archive', 'icademie-habillage-articles' );
+		return self::insert_before( $templates, 'archive', 'sailingloc-habillage-articles' );
 	}
 
 	/**
@@ -377,7 +377,7 @@ final class Sailingloc_Habillage_Templates {
 			return $templates;
 		}
 
-		return self::insert_before( $templates, 'search', 'icademie-habillage-articles' );
+		return self::insert_before( $templates, 'search', 'sailingloc-habillage-articles' );
 	}
 
 	/**
@@ -387,7 +387,7 @@ final class Sailingloc_Habillage_Templates {
 	 * @return string[]
 	 */
 	public static function not_found_hierarchy( $templates ) {
-		return self::insert_before( $templates, '404', 'icademie-habillage-404' );
+		return self::insert_before( $templates, '404', 'sailingloc-habillage-404' );
 	}
 
 	/**

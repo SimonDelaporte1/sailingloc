@@ -25,7 +25,7 @@ require_once __DIR__ . '/includes/class-sailingloc-annonce-view.php';
  * Le bloc « Page annonce » (icademie/page-annonce) affiche tout le contenu de la fiche, du fil
  * d'Ariane aux bateaux similaires : zones 2 à 13 des zonings. L'en-tête et le pied de page (zones 1
  * et 14 ou 15, communs à tout le site) sont ceux du thème, ou ceux de
- * l'extension « Icademie – En-tête et pied de page » qui les remplace.
+ * l'extension « SailingLoc – En-tête et pied de page » qui les remplace.
  *
  * Les fiches des bateaux utilisent automatiquement le modèle « Annonce de bateau SailingLoc »
  * (en-tête du thème, messages de la boutique, ce bloc, pied de page du thème). Un modèle créé dans
@@ -47,10 +47,10 @@ final class Sailingloc_Page_Annonce {
 	const TEMPLATE_SLUG = 'icademie-page-annonce';
 
 	/** Poignée commune de la feuille de styles et du script. */
-	const HANDLE = 'icademie-page-annonce';
+	const HANDLE = 'sailingloc-page-annonce';
 
 	/** Avis affiché une fois après l'activation. */
-	const NOTICE_TRANSIENT = 'icademie_page_annonce_activation';
+	const NOTICE_TRANSIENT = 'sailingloc_page_annonce_activation';
 
 	/**
 	 * Branche l'extension sur WordPress.
@@ -233,7 +233,7 @@ final class Sailingloc_Page_Annonce {
 
 		return sprintf(
 			'<div %1$s>%2$s</div>%3$s',
-			get_block_wrapper_attributes( array( 'class' => 'icademie-annonce' ) ),
+			get_block_wrapper_attributes( array( 'class' => 'sailingloc-annonce' ) ),
 			$html,
 			self::booking_bar( $data )
 		);
@@ -255,15 +255,15 @@ final class Sailingloc_Page_Annonce {
 
 		ob_start();
 		?>
-		<div class="icademie-annonce-bar" data-booking-bar hidden>
-			<p class="icademie-annonce-bar__price">
-				<span class="icademie-annonce-bar__amount"><?php echo wp_kses_post( $data['booking']['price_html'] ); ?></span>
+		<div class="sailingloc-annonce-bar" data-booking-bar hidden>
+			<p class="sailingloc-annonce-bar__price">
+				<span class="sailingloc-annonce-bar__amount"><?php echo wp_kses_post( $data['booking']['price_html'] ); ?></span>
 				<?php if ( $data['booking']['per_day'] ) : ?>
-					<span class="icademie-annonce-bar__unit"><?php esc_html_e( 'TTC / jour', 'sailingloc-page-annonce' ); ?></span>
+					<span class="sailingloc-annonce-bar__unit"><?php esc_html_e( 'TTC / jour', 'sailingloc-page-annonce' ); ?></span>
 				<?php endif; ?>
-				<span class="icademie-annonce-bar__dates" data-bar-dates></span>
+				<span class="sailingloc-annonce-bar__dates" data-bar-dates></span>
 			</p>
-			<button type="button" class="icademie-annonce-bar__button" aria-haspopup="dialog" data-booking-open><?php esc_html_e( 'Réserver', 'sailingloc-page-annonce' ); ?></button>
+			<button type="button" class="sailingloc-annonce-bar__button" aria-haspopup="dialog" data-booking-open><?php esc_html_e( 'Réserver', 'sailingloc-page-annonce' ); ?></button>
 		</div>
 		<?php
 		return (string) ob_get_clean();
@@ -282,7 +282,7 @@ final class Sailingloc_Page_Annonce {
 	 * Vide le cache des fiches des bateaux d'une commande (calendrier des disponibilités).
 	 *
 	 * Avec WP Super Cache (extension du site). Une autre extension de cache peut se brancher sur
-	 * l'action « icademie_page_annonce_vider_cache ».
+	 * l'action « sailingloc_page_annonce_vider_cache ».
 	 *
 	 * @param int $order_id Commande.
 	 */
@@ -309,7 +309,7 @@ final class Sailingloc_Page_Annonce {
 			 *
 			 * @param int $product_id Bateau.
 			 */
-			do_action( 'icademie_page_annonce_vider_cache', $product_id );
+			do_action( 'sailingloc_page_annonce_vider_cache', $product_id );
 		}
 	}
 
@@ -427,7 +427,7 @@ final class Sailingloc_Page_Annonce {
 		}
 
 		return sprintf(
-			'<svg class="icademie-annonce__icon" width="%1$d" height="%1$d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%2$s</svg>',
+			'<svg class="sailingloc-annonce__icon" width="%1$d" height="%1$d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%2$s</svg>',
 			(int) $size,
 			$paths[ $name ]
 		);
@@ -489,7 +489,7 @@ final class Sailingloc_Page_Annonce {
 		 *
 		 * @param string[] $abbreviations Signification, par abréviation (casse exacte).
 		 */
-		return (array) apply_filters( 'icademie_annonce_abreviations', $abbreviations );
+		return (array) apply_filters( 'sailingloc_annonce_abreviations', $abbreviations );
 	}
 
 	/**

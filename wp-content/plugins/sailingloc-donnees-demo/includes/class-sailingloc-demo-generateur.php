@@ -124,7 +124,7 @@ final class Sailingloc_Demo_Generateur {
 	}
 
 	/** Option : verrou (une seule génération ou suppression à la fois). */
-	const LOCK = 'icademie_demo_verrou';
+	const LOCK = 'sailingloc_demo_verrou';
 
 	/** E-mails coupés dans cette requête ? */
 	private static $muted = false;
@@ -2002,7 +2002,7 @@ final class Sailingloc_Demo_Generateur {
 		$order = wc_create_order(
 			array(
 				'customer_id' => $renter_id,
-				'created_via' => 'icademie-demo',
+				'created_via' => 'sailingloc-demo',
 				'status'      => 'pending',
 			)
 		);
@@ -2057,7 +2057,7 @@ final class Sailingloc_Demo_Generateur {
 		$order->set_billing_email( $user->user_email );
 		$order->set_billing_city( $renter['ville'] );
 		$order->set_billing_country( 'FR' );
-		$order->set_payment_method( 'icademie-demo' );
+		$order->set_payment_method( 'sailingloc-demo' );
 		$order->set_payment_method_title( __( 'Paiement de démonstration', 'sailingloc-donnees-demo' ) );
 		$order->set_date_created( (int) $spec['cree'] );
 

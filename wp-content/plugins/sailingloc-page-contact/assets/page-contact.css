@@ -1,10 +1,10 @@
-/* Icademie – Page Contact
+/* SailingLoc – Page Contact
  *
  * Mise en page d'après le zoning « Contact · Ordinateur 1440 px » : contenu de 1200 px, formulaire
  * et colonne de 380 px. Habillage d'après la charte graphique et les maquettes SailingLoc : fond
  * craie, encre marine, bleu Manche pour l'action, rouge balise pour l'assistance et les erreurs ;
  * titres en Fraunces, texte en Atkinson Hyperlegible. Les couleurs et polices sont réunies dans les
- * variables de .icademie-contact.
+ * variables de .sailingloc-contact.
  *
  * La mise en page suit la largeur du bloc (requêtes de conteneur) plutôt que celle de l'écran :
  * elle reste juste dans l'aperçu de l'éditeur.
@@ -13,7 +13,7 @@
 /* Polices (Fraunces, Atkinson Hyperlegible) : règles @font-face ajoutées par l'extension (feuille
  * commune de l'extension de la page d'accueil, sinon fichiers de fonts/). Licences : fonts/OFL-*.txt. */
 
-.icademie-contact {
+.sailingloc-contact {
 	/* Couleurs de la charte (nom du jeton en commentaire). */
 	--ic-primary: #1d5a80; /* manche : action */
 	--ic-primary-dark: #164766; /* manche-strong : survol */
@@ -46,7 +46,7 @@
 	--ic-font-heading: Fraunces, Georgia, "Times New Roman", serif;
 	--ic-gutter: 24px;
 
-	container: icademie-contact / inline-size;
+	container: sailingloc-contact / inline-size;
 	background: var(--ic-page);
 	color: var(--ic-text);
 	font-family: var(--ic-font);
@@ -56,61 +56,61 @@
 	-webkit-font-smoothing: antialiased;
 }
 
-.icademie-contact,
-.icademie-contact *,
-.icademie-contact *::before,
-.icademie-contact *::after {
+.sailingloc-contact,
+.sailingloc-contact *,
+.sailingloc-contact *::before,
+.sailingloc-contact *::after {
 	box-sizing: border-box;
 }
 
 /* Remise à zéro des styles du thème sur les éléments utilisés. */
-.icademie-contact :where(h1, h2, p, ul, ol, li, address, fieldset, legend) {
+.sailingloc-contact :where(h1, h2, p, ul, ol, li, address, fieldset, legend) {
 	margin: 0;
 	padding: 0;
 }
 
-.icademie-contact :where(ul, ol) {
+.sailingloc-contact :where(ul, ol) {
 	list-style: none;
 }
 
-.icademie-contact :where(a) {
+.sailingloc-contact :where(a) {
 	color: var(--ic-primary);
 	text-decoration: underline;
 	text-underline-offset: 2px;
 }
 
-.icademie-contact :where(a):hover {
+.sailingloc-contact :where(a):hover {
 	color: var(--ic-primary-dark);
 }
 
 /* Liens de texte déjà visités (Opquast 141), comme sur les autres pages : violet ; le survol garde
    le bleu foncé. Pas les cartes de l'aide rapide, les boutons ni les liens d'appel. */
-.icademie-contact .icademie-contact__map-link:visited,
-.icademie-contact .icademie-contact__consent-note a:visited {
+.sailingloc-contact .sailingloc-contact__map-link:visited,
+.sailingloc-contact .sailingloc-contact__consent-note a:visited {
 	color: var(--ic-visited);
 }
 
-.icademie-contact .icademie-contact__map-link:visited:hover,
-.icademie-contact .icademie-contact__consent-note a:visited:hover {
+.sailingloc-contact .sailingloc-contact__map-link:visited:hover,
+.sailingloc-contact .sailingloc-contact__consent-note a:visited:hover {
 	color: var(--ic-primary-dark);
 }
 
-.icademie-contact :where(a, button, input, select, textarea, summary):focus-visible {
+.sailingloc-contact :where(a, button, input, select, textarea, summary):focus-visible {
 	outline: 2px solid var(--ic-primary);
 	outline-offset: 2px;
 }
 
-.icademie-contact [hidden] {
+.sailingloc-contact [hidden] {
 	display: none !important;
 }
 
-.icademie-contact__icon {
+.sailingloc-contact__icon {
 	flex: none;
 	display: block;
 }
 
 /* Masqué à l'écran, lu par les lecteurs d'écran. */
-.icademie-contact__sr {
+.sailingloc-contact__sr {
 	position: absolute !important;
 	width: 1px;
 	height: 1px;
@@ -123,7 +123,7 @@
 }
 
 /* Colonne de 1200 px, zones espacées de 24 px. */
-.icademie-contact__inner {
+.sailingloc-contact__inner {
 	display: flex;
 	flex-direction: column;
 	gap: 24px;
@@ -133,7 +133,7 @@
 }
 
 /* Rappel aux administrateurs : réglages à compléter. */
-.icademie-contact__setup {
+.sailingloc-contact__setup {
 	padding: 10px 14px;
 	border: 1px dashed #8a5a00;
 	border-radius: 8px;
@@ -142,7 +142,7 @@
 	font-size: 14px;
 }
 
-.icademie-contact__setup a {
+.sailingloc-contact__setup a {
 	color: inherit;
 	font-weight: 700;
 }
@@ -151,7 +151,7 @@
  * Zone 2 : fil d'Ariane
  * ------------------------------------------------------------------------- */
 
-.icademie-contact__breadcrumb ol {
+.sailingloc-contact__breadcrumb ol {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -161,13 +161,13 @@
 	line-height: 20px;
 }
 
-.icademie-contact__breadcrumb li {
+.sailingloc-contact__breadcrumb li {
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
 }
 
-.icademie-contact__breadcrumb [aria-current="page"] {
+.sailingloc-contact__breadcrumb [aria-current="page"] {
 	color: var(--ic-text);
 	font-weight: 700;
 }
@@ -176,13 +176,13 @@
  * Zone 3 : en-tête
  * ------------------------------------------------------------------------- */
 
-.icademie-contact__header {
+.sailingloc-contact__header {
 	display: flex;
 	align-items: stretch;
 	gap: 24px;
 }
 
-.icademie-contact__header-text {
+.sailingloc-contact__header-text {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
@@ -191,7 +191,7 @@
 	min-width: 0;
 }
 
-.icademie-contact .icademie-contact__title {
+.sailingloc-contact .sailingloc-contact__title {
 	color: var(--ic-text);
 	font-family: var(--ic-font-heading);
 	font-size: 40px;
@@ -201,14 +201,14 @@
 	text-transform: none;
 }
 
-.icademie-contact__intro {
+.sailingloc-contact__intro {
 	max-width: 760px;
 	color: var(--ic-text);
 	font-size: 17px;
 	line-height: 26px;
 }
 
-.icademie-contact__header-visual {
+.sailingloc-contact__header-visual {
 	flex: none;
 	width: 240px;
 	min-height: 140px;
@@ -217,7 +217,7 @@
 	background: #dce5ea;
 }
 
-.icademie-contact__header-visual > :is(img, svg) {
+.sailingloc-contact__header-visual > :is(img, svg) {
 	display: block;
 	width: 100%;
 	height: 100%;
@@ -228,7 +228,7 @@
  * Encadrés (zones 4 à 7)
  * ------------------------------------------------------------------------- */
 
-.icademie-contact__panel {
+.sailingloc-contact__panel {
 	display: flex;
 	flex-direction: column;
 	gap: 12px;
@@ -239,14 +239,14 @@
 	background: var(--ic-panel);
 }
 
-.icademie-contact__panel-head {
+.sailingloc-contact__panel-head {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: baseline;
 	gap: 4px 12px;
 }
 
-.icademie-contact .icademie-contact__panel-title {
+.sailingloc-contact .sailingloc-contact__panel-title {
 	color: var(--ic-text);
 	font-family: var(--ic-font-heading);
 	font-size: 20px;
@@ -256,20 +256,20 @@
 	text-transform: none;
 }
 
-.icademie-contact__panel-desc {
+.sailingloc-contact__panel-desc {
 	color: var(--ic-text-muted);
 	font-size: 14px;
 	line-height: 20px;
 }
 
 /* Aide rapide : sans encadré, titre de section (maquette). */
-.icademie-contact .icademie-contact__help {
+.sailingloc-contact .sailingloc-contact__help {
 	padding: 0;
 	border: 0;
 	background: none;
 }
 
-.icademie-contact .icademie-contact__help .icademie-contact__panel-title {
+.sailingloc-contact .sailingloc-contact__help .sailingloc-contact__panel-title {
 	font-size: 24px;
 	line-height: 30px;
 }
@@ -278,7 +278,7 @@
  * Boutons
  * ------------------------------------------------------------------------- */
 
-.icademie-contact .icademie-contact__button {
+.sailingloc-contact .sailingloc-contact__button {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -301,45 +301,45 @@
 	transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
 
-.icademie-contact .icademie-contact__button:hover {
+.sailingloc-contact .sailingloc-contact__button:hover {
 	border-color: var(--ic-primary-dark);
 	background: var(--ic-primary-dark);
 	color: #fff;
 	text-decoration: none;
 }
 
-.icademie-contact .icademie-contact__button:disabled {
+.sailingloc-contact .sailingloc-contact__button:disabled {
 	opacity: 0.75;
 	cursor: progress;
 }
 
-.icademie-contact .icademie-contact__button--large {
+.sailingloc-contact .sailingloc-contact__button--large {
 	min-height: 48px;
 	padding: 0 28px;
 	font-size: 16px;
 }
 
-.icademie-contact .icademie-contact__button--secondary {
+.sailingloc-contact .sailingloc-contact__button--secondary {
 	padding: 0 18px;
 	background: var(--ic-surface);
 	color: var(--ic-primary);
 }
 
-.icademie-contact .icademie-contact__button--secondary:hover {
+.sailingloc-contact .sailingloc-contact__button--secondary:hover {
 	border-color: var(--ic-primary);
 	background: var(--ic-primary-light);
 	color: var(--ic-primary-dark);
 }
 
 /* Bouton « balise » : seulement pour joindre l'assistance (charte). */
-.icademie-contact .icademie-contact__button--alert {
+.sailingloc-contact .sailingloc-contact__button--alert {
 	padding: 0 18px;
 	border-color: var(--ic-alert);
 	background: var(--ic-alert);
 	color: #fff;
 }
 
-.icademie-contact .icademie-contact__button--alert:hover {
+.sailingloc-contact .sailingloc-contact__button--alert:hover {
 	border-color: #9c2f1c;
 	background: #9c2f1c;
 	color: #fff;
@@ -349,7 +349,7 @@
  * Champs
  * ------------------------------------------------------------------------- */
 
-.icademie-contact .icademie-contact__input {
+.sailingloc-contact .sailingloc-contact__input {
 	display: block;
 	width: 100%;
 	max-width: none;
@@ -367,32 +367,32 @@
 	line-height: 1.4;
 }
 
-.icademie-contact .icademie-contact__input::placeholder {
+.sailingloc-contact .sailingloc-contact__input::placeholder {
 	color: var(--ic-placeholder);
 	opacity: 1;
 }
 
-.icademie-contact .icademie-contact__input:hover {
+.sailingloc-contact .sailingloc-contact__input:hover {
 	border-color: var(--ic-text-2);
 }
 
-.icademie-contact .icademie-contact__input:focus {
+.sailingloc-contact .sailingloc-contact__input:focus {
 	border-color: var(--ic-primary);
 	outline: 2px solid var(--ic-primary);
 	outline-offset: 2px;
 }
 
 /* Erreur (charte) : contour « balise », fond « balise-soft », icône et message sous le champ. */
-.icademie-contact .icademie-contact__input[aria-invalid="true"] {
+.sailingloc-contact .sailingloc-contact__input[aria-invalid="true"] {
 	border-color: var(--ic-error);
 	background-color: var(--ic-error-bg);
 }
 
-.icademie-contact .icademie-contact__input[aria-invalid="true"]:focus {
+.sailingloc-contact .sailingloc-contact__input[aria-invalid="true"]:focus {
 	outline-color: var(--ic-error);
 }
 
-.icademie-contact .icademie-contact__select {
+.sailingloc-contact .sailingloc-contact__select {
 	padding-right: 40px;
 	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230f2233' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 	background-position: right 14px center;
@@ -402,14 +402,14 @@
 	cursor: pointer;
 }
 
-.icademie-contact .icademie-contact__textarea {
+.sailingloc-contact .sailingloc-contact__textarea {
 	height: 150px;
 	min-height: 110px;
 	padding: 10px 14px;
 	resize: vertical;
 }
 
-.icademie-contact__field {
+.sailingloc-contact__field {
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -417,7 +417,7 @@
 	min-width: 0;
 }
 
-.icademie-contact .icademie-contact__fieldset {
+.sailingloc-contact .sailingloc-contact__fieldset {
 	display: block;
 	min-width: 0;
 	margin: 0;
@@ -425,7 +425,7 @@
 	border: 0;
 }
 
-.icademie-contact .icademie-contact__label {
+.sailingloc-contact .sailingloc-contact__label {
 	display: block;
 	color: var(--ic-text);
 	font-family: var(--ic-font);
@@ -436,57 +436,57 @@
 	text-transform: uppercase;
 }
 
-.icademie-contact__fieldset > legend {
+.sailingloc-contact__fieldset > legend {
 	padding: 0 0 6px;
 }
 
-.icademie-contact__fieldset > .icademie-contact__error {
+.sailingloc-contact__fieldset > .sailingloc-contact__error {
 	margin-top: 6px;
 }
 
-.icademie-contact__grid {
+.sailingloc-contact__grid {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	align-items: start;
 	gap: 16px;
 }
 
-.icademie-contact__form {
+.sailingloc-contact__form {
 	display: flex;
 	flex-direction: column;
 	gap: 16px;
 	margin: 0;
 }
 
-.icademie-contact__hint {
+.sailingloc-contact__hint {
 	color: var(--ic-text-muted);
 	font-size: 14px;
 	line-height: 20px;
 }
 
 /* Limite du message dans l'étiquette (Opquast 74), en casse normale. */
-.icademie-contact .icademie-contact__label-hint {
+.sailingloc-contact .sailingloc-contact__label-hint {
 	font-weight: 400;
 	letter-spacing: 0;
 	text-transform: none;
 }
 
-.icademie-contact__counter {
+.sailingloc-contact__counter {
 	text-align: right;
 	font-variant-numeric: tabular-nums;
 }
 
-.icademie-contact__counter.is-near {
+.sailingloc-contact__counter.is-near {
 	color: #8a5a00;
 	font-weight: 700;
 }
 
-.icademie-contact__hint--warning {
+.sailingloc-contact__hint--warning {
 	color: #8a5a00;
 	font-weight: 700;
 }
 
-.icademie-contact__error {
+.sailingloc-contact__error {
 	display: flex;
 	align-items: flex-start;
 	gap: 6px;
@@ -496,18 +496,18 @@
 	line-height: 22px;
 }
 
-.icademie-contact__error > .icademie-contact__icon {
+.sailingloc-contact__error > .sailingloc-contact__icon {
 	margin-top: 3px;
 }
 
 /* Profil : choix en pastilles. */
-.icademie-contact__choices {
+.sailingloc-contact__choices {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 10px;
 }
 
-.icademie-contact__choice {
+.sailingloc-contact__choice {
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
@@ -523,23 +523,23 @@
 	transition: border-color 0.15s, background-color 0.15s;
 }
 
-.icademie-contact__choice:hover {
+.sailingloc-contact__choice:hover {
 	border-color: var(--ic-primary);
 }
 
-.icademie-contact__choice:has(:checked) {
+.sailingloc-contact__choice:has(:checked) {
 	border-color: var(--ic-primary);
 	background: var(--ic-primary-light);
 	color: var(--ic-primary);
 	font-weight: 700;
 }
 
-.icademie-contact__choice:has(:focus-visible) {
+.sailingloc-contact__choice:has(:focus-visible) {
 	outline: 2px solid var(--ic-primary);
 	outline-offset: 2px;
 }
 
-.icademie-contact .icademie-contact__choice input {
+.sailingloc-contact .sailingloc-contact__choice input {
 	width: 18px;
 	height: 18px;
 	margin: 0;
@@ -548,7 +548,7 @@
 }
 
 /* Pièce jointe : bouton relié au champ fichier, masqué mais accessible au clavier. */
-.icademie-contact__file {
+.sailingloc-contact__file {
 	position: relative;
 	display: flex;
 	flex-wrap: wrap;
@@ -556,7 +556,7 @@
 	gap: 8px 12px;
 }
 
-.icademie-contact__file-input {
+.sailingloc-contact__file-input {
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -567,16 +567,16 @@
 	opacity: 0;
 }
 
-.icademie-contact__file-input:focus-visible + .icademie-contact__file-button {
+.sailingloc-contact__file-input:focus-visible + .sailingloc-contact__file-button {
 	outline: 2px solid var(--ic-primary);
 	outline-offset: 2px;
 }
 
-.icademie-contact__file-input[aria-invalid="true"] + .icademie-contact__file-button {
+.sailingloc-contact__file-input[aria-invalid="true"] + .sailingloc-contact__file-button {
 	border-color: var(--ic-error);
 }
 
-.icademie-contact__file-chosen {
+.sailingloc-contact__file-chosen {
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
@@ -591,13 +591,13 @@
 	font-weight: 700;
 }
 
-.icademie-contact__file-chosen > [data-file-name] {
+.sailingloc-contact__file-chosen > [data-file-name] {
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
 
-.icademie-contact .icademie-contact__file-remove {
+.sailingloc-contact .sailingloc-contact__file-remove {
 	display: grid;
 	flex: none;
 	place-items: center;
@@ -612,13 +612,13 @@
 	cursor: pointer;
 }
 
-.icademie-contact .icademie-contact__file-remove:hover {
+.sailingloc-contact .sailingloc-contact__file-remove:hover {
 	background: var(--ic-error-bg);
 	color: var(--ic-error);
 }
 
 /* Consentement RGPD. */
-.icademie-contact__consent {
+.sailingloc-contact__consent {
 	display: flex;
 	align-items: flex-start;
 	gap: 10px;
@@ -627,7 +627,7 @@
 	line-height: 20px;
 }
 
-.icademie-contact .icademie-contact__consent input {
+.sailingloc-contact .sailingloc-contact__consent input {
 	flex: none;
 	width: 18px;
 	height: 18px;
@@ -635,16 +635,16 @@
 	accent-color: var(--ic-primary);
 }
 
-.icademie-contact__consent label {
+.sailingloc-contact__consent label {
 	cursor: pointer;
 }
 
-.icademie-contact__consent-note,
-.icademie-contact__field[data-field="rgpd"] > .icademie-contact__error {
+.sailingloc-contact__consent-note,
+.sailingloc-contact__field[data-field="rgpd"] > .sailingloc-contact__error {
 	padding-left: 28px;
 }
 
-.icademie-contact__actions {
+.sailingloc-contact__actions {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -652,7 +652,7 @@
 }
 
 /* Champ piège pour les robots : hors de l'écran. */
-.icademie-contact__trap {
+.sailingloc-contact__trap {
 	position: absolute !important;
 	left: -10000px;
 	width: 1px;
@@ -661,7 +661,7 @@
 }
 
 /* Messages : confirmation, erreur générale, résumé des erreurs. */
-.icademie-contact__notice {
+.sailingloc-contact__notice {
 	display: flex;
 	align-items: flex-start;
 	gap: 12px;
@@ -672,35 +672,35 @@
 	line-height: 22px;
 }
 
-.icademie-contact__notice:focus {
+.sailingloc-contact__notice:focus {
 	outline: 2px solid currentColor;
 	outline-offset: 2px;
 }
 
-.icademie-contact__notice--success {
+.sailingloc-contact__notice--success {
 	border-color: var(--ic-success-border);
 	background: var(--ic-success-bg);
 	color: var(--ic-success-text);
 }
 
-.icademie-contact__notice--error {
+.sailingloc-contact__notice--error {
 	border-color: var(--ic-error-border);
 	background: var(--ic-error-bg);
 	color: var(--ic-error-text);
 }
 
-.icademie-contact__notice-body {
+.sailingloc-contact__notice-body {
 	display: flex;
 	flex-direction: column;
 	gap: 6px;
 	min-width: 0;
 }
 
-.icademie-contact__notice-title {
+.sailingloc-contact__notice-title {
 	font-weight: 700;
 }
 
-.icademie-contact .icademie-contact__notice ul {
+.sailingloc-contact .sailingloc-contact__notice ul {
 	display: flex;
 	flex-direction: column;
 	gap: 4px;
@@ -708,7 +708,7 @@
 	list-style: disc;
 }
 
-.icademie-contact .icademie-contact__notice a {
+.sailingloc-contact .sailingloc-contact__notice a {
 	color: inherit;
 }
 
@@ -716,24 +716,24 @@
  * Zone 4 : aide rapide
  * ------------------------------------------------------------------------- */
 
-.icademie-contact__search-row {
+.sailingloc-contact__search-row {
 	display: flex;
 	align-items: center;
 	gap: 12px;
 }
 
-.icademie-contact__search {
+.sailingloc-contact__search {
 	position: relative;
 	flex: 1;
 	min-width: 0;
 	margin: 0;
 }
 
-.icademie-contact .icademie-contact__search .icademie-contact__input {
+.sailingloc-contact .sailingloc-contact__search .sailingloc-contact__input {
 	padding-right: 48px;
 }
 
-.icademie-contact .icademie-contact__search-button {
+.sailingloc-contact .sailingloc-contact__search-button {
 	position: absolute;
 	top: 4px;
 	right: 4px;
@@ -750,21 +750,21 @@
 	cursor: pointer;
 }
 
-.icademie-contact .icademie-contact__search-button:hover {
+.sailingloc-contact .sailingloc-contact__search-button:hover {
 	background: var(--ic-primary-light);
 }
 
-.icademie-contact__topics {
+.sailingloc-contact__topics {
 	display: grid;
 	grid-template-columns: repeat(5, minmax(0, 1fr));
 	gap: 12px;
 }
 
-.icademie-contact__topics > li {
+.sailingloc-contact__topics > li {
 	display: flex;
 }
 
-.icademie-contact .icademie-contact__topic {
+.sailingloc-contact .sailingloc-contact__topic {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
@@ -780,13 +780,13 @@
 	transition: border-color 0.15s;
 }
 
-.icademie-contact .icademie-contact__topic:hover {
+.sailingloc-contact .sailingloc-contact__topic:hover {
 	border-color: var(--ic-primary);
 	color: var(--ic-text);
 	text-decoration: none;
 }
 
-.icademie-contact__topic-icon {
+.sailingloc-contact__topic-icon {
 	display: grid;
 	place-items: center;
 	width: 44px;
@@ -797,19 +797,19 @@
 }
 
 /* Pictogrammes de 22 px dans leur pastille de 44 px (maquette). */
-.icademie-contact__topic-icon svg,
-.icademie-contact__channel-icon svg {
+.sailingloc-contact__topic-icon svg,
+.sailingloc-contact__channel-icon svg {
 	width: 22px;
 	height: 22px;
 }
 
-.icademie-contact__topic-title {
+.sailingloc-contact__topic-title {
 	font-size: 16px;
 	font-weight: 700;
 	line-height: 20px;
 }
 
-.icademie-contact__topic-meta {
+.sailingloc-contact__topic-meta {
 	color: var(--ic-text-muted);
 	font-size: 14px;
 	line-height: 20px;
@@ -819,13 +819,13 @@
  * Zones 5 à 7 : formulaire, coordonnées, plan d'accès
  * ------------------------------------------------------------------------- */
 
-.icademie-contact__columns {
+.sailingloc-contact__columns {
 	display: flex;
 	align-items: stretch;
 	gap: 24px;
 }
 
-.icademie-contact__panel--form {
+.sailingloc-contact__panel--form {
 	flex: 1;
 	gap: 16px;
 	padding: 32px;
@@ -833,7 +833,7 @@
 	background: var(--ic-form-panel);
 }
 
-.icademie-contact__sidebar {
+.sailingloc-contact__sidebar {
 	display: flex;
 	flex: none;
 	flex-direction: column;
@@ -841,13 +841,13 @@
 	width: 380px;
 }
 
-.icademie-contact__channels {
+.sailingloc-contact__channels {
 	display: flex;
 	flex-direction: column;
 	gap: 12px;
 }
 
-.icademie-contact__channel {
+.sailingloc-contact__channel {
 	display: flex;
 	align-items: center;
 	gap: 14px;
@@ -857,7 +857,7 @@
 	background: var(--ic-surface);
 }
 
-.icademie-contact__channel-icon {
+.sailingloc-contact__channel-icon {
 	display: grid;
 	flex: none;
 	place-items: center;
@@ -868,14 +868,14 @@
 	color: var(--ic-primary);
 }
 
-.icademie-contact__channel-text {
+.sailingloc-contact__channel-text {
 	display: flex;
 	flex-direction: column;
 	gap: 3px;
 	min-width: 0;
 }
 
-.icademie-contact .icademie-contact__channel-title {
+.sailingloc-contact .sailingloc-contact__channel-title {
 	overflow-wrap: anywhere;
 	color: var(--ic-text);
 	font-family: var(--ic-font);
@@ -885,42 +885,42 @@
 	text-decoration: none;
 }
 
-.icademie-contact a.icademie-contact__channel-title:hover {
+.sailingloc-contact a.sailingloc-contact__channel-title:hover {
 	color: var(--ic-primary);
 	text-decoration: underline;
 }
 
-.icademie-contact .icademie-contact__channel-meta {
+.sailingloc-contact .sailingloc-contact__channel-meta {
 	color: var(--ic-text-muted);
 	font-size: 14px;
 	font-style: normal;
 	line-height: 20px;
 }
 
-.icademie-contact .icademie-contact__chat {
+.sailingloc-contact .sailingloc-contact__chat {
 	width: 100%;
 }
 
-.icademie-contact__social {
+.sailingloc-contact__social {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 10px;
 }
 
-.icademie-contact__social-label {
+.sailingloc-contact__social-label {
 	color: var(--ic-text);
 	font-size: 14px;
 	font-weight: 700;
 }
 
-.icademie-contact__social ul {
+.sailingloc-contact__social ul {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 10px;
 }
 
-.icademie-contact .icademie-contact__social a {
+.sailingloc-contact .sailingloc-contact__social a {
 	display: grid;
 	place-items: center;
 	width: 44px;
@@ -931,23 +931,23 @@
 	transition: background-color 0.15s, color 0.15s;
 }
 
-.icademie-contact .icademie-contact__social a:hover {
+.sailingloc-contact .sailingloc-contact__social a:hover {
 	background: var(--ic-primary);
 	color: #fff;
 }
 
-.icademie-contact__social svg {
+.sailingloc-contact__social svg {
 	width: 18px;
 	height: 18px;
 	fill: currentColor;
 }
 
 /* Plan d'accès : la carte OpenStreetMap remplace ce fond quand le visiteur la demande. */
-.icademie-contact__panel--map {
+.sailingloc-contact__panel--map {
 	flex: 1;
 }
 
-.icademie-contact__map {
+.sailingloc-contact__map {
 	position: relative;
 	flex: 1;
 	min-height: 230px;
@@ -957,7 +957,7 @@
 	background: linear-gradient(115deg, #ece7da 0 52%, #bfd4e0 52% 100%);
 }
 
-.icademie-contact__map-placeholder {
+.sailingloc-contact__map-placeholder {
 	position: absolute;
 	inset: 0;
 	display: flex;
@@ -969,11 +969,11 @@
 	text-align: center;
 }
 
-.icademie-contact__map-pin {
+.sailingloc-contact__map-pin {
 	color: var(--ic-alert);
 }
 
-.icademie-contact__chip {
+.sailingloc-contact__chip {
 	padding: 3px 8px;
 	border-radius: 4px;
 	background: rgba(15, 34, 51, 0.78);
@@ -982,7 +982,7 @@
 	line-height: 18px;
 }
 
-.icademie-contact__map-note {
+.sailingloc-contact__map-note {
 	max-width: 32ch;
 	padding: 4px 8px;
 	border-radius: 4px;
@@ -992,7 +992,7 @@
 	line-height: 20px;
 }
 
-.icademie-contact__map iframe {
+.sailingloc-contact__map iframe {
 	position: absolute;
 	inset: 0;
 	width: 100%;
@@ -1000,7 +1000,7 @@
 	border: 0;
 }
 
-.icademie-contact .icademie-contact__map-link {
+.sailingloc-contact .sailingloc-contact__map-link {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
@@ -1013,7 +1013,7 @@
  * Zone 8 : assistance pendant la location
  * ------------------------------------------------------------------------- */
 
-.icademie-contact__assistance {
+.sailingloc-contact__assistance {
 	display: flex;
 	align-items: center;
 	gap: 18px;
@@ -1024,12 +1024,12 @@
 	transition: box-shadow 0.2s;
 }
 
-.icademie-contact__assistance-icon {
+.sailingloc-contact__assistance-icon {
 	flex: none;
 	color: var(--ic-alert);
 }
 
-.icademie-contact__assistance-text {
+.sailingloc-contact__assistance-text {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
@@ -1037,7 +1037,7 @@
 	min-width: 0;
 }
 
-.icademie-contact .icademie-contact__assistance-title {
+.sailingloc-contact .sailingloc-contact__assistance-title {
 	color: var(--ic-alert);
 	font-family: var(--ic-font);
 	font-size: 17px;
@@ -1047,14 +1047,14 @@
 	text-transform: none;
 }
 
-.icademie-contact__assistance-text p {
+.sailingloc-contact__assistance-text p {
 	color: var(--ic-text);
 	font-size: 15px;
 	font-weight: 400;
 	line-height: 22px;
 }
 
-.icademie-contact .icademie-contact__assistance-text a {
+.sailingloc-contact .sailingloc-contact__assistance-text a {
 	color: inherit;
 	font-weight: 700;
 	white-space: nowrap;
@@ -1067,24 +1067,24 @@
  */
 @media (min-width: 768px) and (min-height: 640px) {
 
-	.icademie-contact__assistance {
+	.sailingloc-contact__assistance {
 		position: sticky;
 		bottom: 16px;
 		z-index: 20;
 	}
 
-	.icademie-contact__assistance.is-stuck {
+	.sailingloc-contact__assistance.is-stuck {
 		box-shadow: 0 10px 30px rgb(15 34 51 / 16%);
 	}
 
 	/* Un champ qui reçoit le focus n'est jamais caché derrière le bandeau. */
-	html:has(.icademie-contact__assistance) {
+	html:has(.sailingloc-contact__assistance) {
 		scroll-padding-bottom: 140px;
 	}
 }
 
 /* Dans l'éditeur, le bandeau reste à sa place. */
-.editor-styles-wrapper .icademie-contact__assistance {
+.editor-styles-wrapper .sailingloc-contact__assistance {
 	position: static;
 }
 
@@ -1093,126 +1093,126 @@
  * ------------------------------------------------------------------------- */
 
 /* Tablette : la colonne des coordonnées passe sous le formulaire. */
-@container icademie-contact (max-width: 1100px) {
+@container sailingloc-contact (max-width: 1100px) {
 
-	.icademie-contact__columns {
+	.sailingloc-contact__columns {
 		flex-direction: column;
 	}
 
-	.icademie-contact__sidebar {
+	.sailingloc-contact__sidebar {
 		flex-direction: row;
 		align-items: stretch;
 		width: auto;
 	}
 
-	.icademie-contact__sidebar > * {
+	.sailingloc-contact__sidebar > * {
 		flex: 1 1 0;
 	}
 
-	.icademie-contact__topics {
+	.sailingloc-contact__topics {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 
-	.icademie-contact .icademie-contact__title {
+	.sailingloc-contact .sailingloc-contact__title {
 		font-size: 34px;
 		line-height: 40px;
 	}
 }
 
 /* Mobile : une seule colonne. */
-@container icademie-contact (max-width: 760px) {
+@container sailingloc-contact (max-width: 760px) {
 
-	.icademie-contact__inner {
+	.sailingloc-contact__inner {
 		gap: 20px;
 		padding: 16px 16px 40px;
 	}
 
-	.icademie-contact .icademie-contact__title {
+	.sailingloc-contact .sailingloc-contact__title {
 		font-size: 30px;
 		line-height: 36px;
 	}
 
-	.icademie-contact__intro {
+	.sailingloc-contact__intro {
 		font-size: 16px;
 		line-height: 24px;
 	}
 
-	.icademie-contact .icademie-contact__help .icademie-contact__panel-title {
+	.sailingloc-contact .sailingloc-contact__help .sailingloc-contact__panel-title {
 		font-size: 22px;
 		line-height: 28px;
 	}
 
-	.icademie-contact__header-visual {
+	.sailingloc-contact__header-visual {
 		display: none;
 	}
 
-	.icademie-contact__panel,
-	.icademie-contact__panel--form {
+	.sailingloc-contact__panel,
+	.sailingloc-contact__panel--form {
 		padding: 20px;
 	}
 
-	.icademie-contact__search-row {
+	.sailingloc-contact__search-row {
 		flex-direction: column;
 		align-items: stretch;
 	}
 
-	.icademie-contact__topics {
+	.sailingloc-contact__topics {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
 	/* Cinquième thème seul sur sa ligne : pleine largeur. */
-	.icademie-contact__topics > li:last-child:nth-child(odd) {
+	.sailingloc-contact__topics > li:last-child:nth-child(odd) {
 		grid-column: 1 / -1;
 	}
 
-	.icademie-contact .icademie-contact__topic {
+	.sailingloc-contact .sailingloc-contact__topic {
 		min-height: 0;
 	}
 
-	.icademie-contact__grid {
+	.sailingloc-contact__grid {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
 	/* 16 px minimum : iOS n'agrandit pas la page quand le champ reçoit le focus. */
-	.icademie-contact .icademie-contact__input {
+	.sailingloc-contact .sailingloc-contact__input {
 		font-size: 16px;
 	}
 
-	.icademie-contact__sidebar {
+	.sailingloc-contact__sidebar {
 		flex-direction: column;
 	}
 
-	.icademie-contact .icademie-contact__button {
+	.sailingloc-contact .sailingloc-contact__button {
 		white-space: normal;
 	}
 
-	.icademie-contact__actions .icademie-contact__button,
-	.icademie-contact__assistance .icademie-contact__button {
+	.sailingloc-contact__actions .sailingloc-contact__button,
+	.sailingloc-contact__assistance .sailingloc-contact__button {
 		width: 100%;
 	}
 
-	.icademie-contact__assistance {
+	.sailingloc-contact__assistance {
 		flex-wrap: wrap;
 		align-items: flex-start;
 	}
 
-	.icademie-contact__assistance-text {
+	.sailingloc-contact__assistance-text {
 		flex-basis: calc(100% - 44px);
 	}
 }
 
 @media print {
 
-	.icademie-contact__assistance {
+	.sailingloc-contact__assistance {
 		position: static;
 		box-shadow: none;
 	}
 
 	/* Fil d'Ariane : un bloc de navigation, pas imprimé (Opquast 196). */
-	.icademie-contact__breadcrumb,
-	.icademie-contact__help,
-	.icademie-contact__map,
-	.icademie-contact__form {
+	.sailingloc-contact__breadcrumb,
+	.sailingloc-contact__help,
+	.sailingloc-contact__map,
+	.sailingloc-contact__form {
 		display: none;
 	}
 }

@@ -36,7 +36,7 @@ final class Sailingloc_Page_Categorie_Filters {
 	const RATING_PARAM = 'note_min';
 
 	/** Groupe du cache des données calculées. */
-	const CACHE_GROUP = 'icademie_page_categorie';
+	const CACHE_GROUP = 'sailingloc_page_categorie';
 
 	/** Nombre maximal accepté pour le compteur (passagers). */
 	const STEPPER_LIMIT = 99;
@@ -142,7 +142,7 @@ final class Sailingloc_Page_Categorie_Filters {
 		 *
 		 * @param array[] $definitions Filtres, par nom de champ (voir la description de la méthode).
 		 */
-		return (array) apply_filters( 'icademie_page_categorie_filtres', $definitions );
+		return (array) apply_filters( 'sailingloc_page_categorie_filtres', $definitions );
 	}
 
 	/**
@@ -896,7 +896,7 @@ final class Sailingloc_Page_Categorie_Filters {
 			return;
 		}
 
-		wp_safe_redirect( $url, 302, 'Icademie - Page categorie' );
+		wp_safe_redirect( $url, 302, 'SailingLoc - Page categorie' );
 		exit;
 	}
 

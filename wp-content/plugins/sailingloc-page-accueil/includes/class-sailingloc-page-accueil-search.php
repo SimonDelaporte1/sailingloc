@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * - passagers : attribut « Passagers » (pa_passagers), au moins le nombre demandé (2 passagers :
  *   bateaux qui ont la valeur 2, 3… ; un bateau pour 1 à 6 passagers a les valeurs 1 à 6) ;
  * - départ et retour : l'attribut « Date » sert seulement à afficher les sélecteurs de date sur la
- *   fiche du bateau (extension « Icademie – Dates de début et de fin ») ; aucune disponibilité n'est
+ *   fiche du bateau (extension « SailingLoc – Dates de début et de fin ») ; aucune disponibilité n'est
  *   enregistrée, il n'y a donc rien à filtrer. Les dates choisies sont reprises sur la fiche du
  *   bateau pour la réservation.
  *
@@ -257,7 +257,7 @@ final class Sailingloc_Page_Accueil_Search {
 		$request = wp_unslash( $_GET );
 		// phpcs:enable
 
-		wp_safe_redirect( self::results_url( is_array( $request ) ? $request : array() ), 302, 'Icademie - Page d\'accueil' );
+		wp_safe_redirect( self::results_url( is_array( $request ) ? $request : array() ), 302, 'SailingLoc - Page d\'accueil' );
 		exit;
 	}
 
@@ -385,7 +385,7 @@ final class Sailingloc_Page_Accueil_Search {
 		}
 
 		wp_enqueue_script(
-			'icademie-page-accueil-dates',
+			'sailingloc-page-accueil-dates',
 			plugins_url( 'assets/reprise-dates.js', Sailingloc_Page_Accueil::FILE ),
 			array(),
 			Sailingloc_Page_Accueil::VERSION,

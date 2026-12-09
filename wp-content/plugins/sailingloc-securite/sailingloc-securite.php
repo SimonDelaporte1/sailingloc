@@ -21,10 +21,10 @@ final class Sailingloc_Securite {
 	const VERSION = '1.0.0';
 
 	/** Script qui corrige les champs anti-spam. */
-	const ANTI_SPAM_HANDLE = 'icademie-securite-anti-spam';
+	const ANTI_SPAM_HANDLE = 'sailingloc-securite-anti-spam';
 
 	/** Script qui signale les liens ouverts dans un nouvel onglet. */
-	const NEW_TAB_HANDLE = 'icademie-securite-nouvel-onglet';
+	const NEW_TAB_HANDLE = 'sailingloc-securite-nouvel-onglet';
 
 	/** Poignée du script de WP Armour (« honeypot »). */
 	const WPA_HANDLE = 'wpascript';
@@ -111,7 +111,7 @@ final class Sailingloc_Securite {
 			)
 		);
 
-		wp_localize_script( self::NEW_TAB_HANDLE, 'icademieNouvelOnglet', array( 'text' => __( '(nouvel onglet)', 'sailingloc-securite' ) ) );
+		wp_localize_script( self::NEW_TAB_HANDLE, 'sailinglocNouvelOnglet', array( 'text' => __( '(nouvel onglet)', 'sailingloc-securite' ) ) );
 	}
 
 	// ------------------------------------------------------------------------------------------
@@ -164,7 +164,7 @@ final class Sailingloc_Securite {
 
 		wp_localize_script(
 			self::ANTI_SPAM_HANDLE,
-			'icademieAntiSpam',
+			'sailinglocAntiSpam',
 			array( 'label' => __( 'Ne pas modifier ce champ (protection contre les messages indésirables)', 'sailingloc-securite' ) )
 		);
 	}

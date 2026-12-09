@@ -31,13 +31,13 @@ final class Sailingloc_Page_Categorie_Content {
 	const LINKS_LIMIT = 12;
 
 	/** Nom des champs envoyés. */
-	const FIELD = 'icademie_categorie';
+	const FIELD = 'sailingloc_categorie';
 
 	/** Identifiant de l'éditeur du contenu (lettres minuscules et soulignés seulement). */
 	const EDITOR_ID = 'icademie_categorie_contenu';
 
 	/** Erreurs d'enregistrement affichées après la redirection (suivi de l'ID de l'utilisateur). */
-	const NOTICE_TRANSIENT = 'icademie_page_categorie_erreurs_';
+	const NOTICE_TRANSIENT = 'sailingloc_page_categorie_erreurs_';
 
 	/**
 	 * Branche les champs et les enregistrements.
@@ -175,7 +175,7 @@ final class Sailingloc_Page_Categorie_Content {
 	public static function format( $html ) {
 		$html = shortcode_unautop( wpautop( wptexturize( convert_chars( $html ) ) ) );
 
-		return wp_filter_content_tags( do_shortcode( $html ), 'icademie_page_categorie' );
+		return wp_filter_content_tags( do_shortcode( $html ), 'sailingloc_page_categorie' );
 	}
 
 	/**
@@ -183,7 +183,7 @@ final class Sailingloc_Page_Categorie_Content {
 	 */
 	public static function add_form_note() {
 		?>
-		<div class="form-field term-icademie-categorie-wrap">
+		<div class="form-field term-sailingloc-categorie-wrap">
 			<p><?php esc_html_e( 'Contenu éditorial, questions fréquentes et maillage interne de la page de la catégorie : à remplir sur la fiche de la catégorie, une fois ajoutée (lien « Modifier » de la liste).', 'sailingloc-page-categorie' ); ?></p>
 		</div>
 		<?php
@@ -210,7 +210,7 @@ final class Sailingloc_Page_Categorie_Content {
 			);
 		}
 		?>
-		<div class="icademie-categorie-admin" id="icademie-categorie-page">
+		<div class="sailingloc-categorie-admin" id="sailingloc-categorie-page">
 			<input type="hidden" name="<?php echo esc_attr( $field ); ?>[champ]" value="1">
 
 			<h2><?php esc_html_e( 'Page de la catégorie : contenu éditorial (zone 9)', 'sailingloc-page-categorie' ); ?></h2>
@@ -218,9 +218,9 @@ final class Sailingloc_Page_Categorie_Content {
 
 			<table class="form-table" role="presentation">
 				<tr class="form-field">
-					<th scope="row"><label for="icademie-categorie-titre"><?php esc_html_e( 'Titre du contenu', 'sailingloc-page-categorie' ); ?></label></th>
+					<th scope="row"><label for="sailingloc-categorie-titre"><?php esc_html_e( 'Titre du contenu', 'sailingloc-page-categorie' ); ?></label></th>
 					<td>
-						<input type="text" class="large-text" id="icademie-categorie-titre" name="<?php echo esc_attr( $field ); ?>[titre]" value="<?php echo esc_attr( $editorial['title'] ); ?>">
+						<input type="text" class="large-text" id="sailingloc-categorie-titre" name="<?php echo esc_attr( $field ); ?>[titre]" value="<?php echo esc_attr( $editorial['title'] ); ?>">
 						<?php /* translators: %s: nom de la catégorie. */ ?>
 						<p class="description"><?php echo esc_html( sprintf( __( 'Titre (H2) du texte, par exemple « Louer un bateau à %s entre particuliers ».', 'sailingloc-page-categorie' ), $term->name ) ); ?></p>
 					</td>
@@ -253,15 +253,15 @@ final class Sailingloc_Page_Categorie_Content {
 					<?php $number = $index + 1; ?>
 					<tr class="form-field">
 						<?php /* translators: %d: numéro de la question. */ ?>
-						<th scope="row"><label for="icademie-categorie-question-<?php echo (int) $number; ?>"><?php echo esc_html( sprintf( __( 'Question %d', 'sailingloc-page-categorie' ), $number ) ); ?></label></th>
+						<th scope="row"><label for="sailingloc-categorie-question-<?php echo (int) $number; ?>"><?php echo esc_html( sprintf( __( 'Question %d', 'sailingloc-page-categorie' ), $number ) ); ?></label></th>
 						<td>
-							<input type="text" class="large-text" id="icademie-categorie-question-<?php echo (int) $number; ?>" name="<?php echo esc_attr( $field ); ?>[faq][<?php echo (int) $index; ?>][question]" value="<?php echo esc_attr( $item['question'] ); ?>">
+							<input type="text" class="large-text" id="sailingloc-categorie-question-<?php echo (int) $number; ?>" name="<?php echo esc_attr( $field ); ?>[faq][<?php echo (int) $index; ?>][question]" value="<?php echo esc_attr( $item['question'] ); ?>">
 							<?php /* translators: %d: numéro de la question. */ ?>
-							<p><label for="icademie_categorie_reponse_<?php echo (int) $number; ?>"><?php echo esc_html( sprintf( __( 'Réponse %d', 'sailingloc-page-categorie' ), $number ) ); ?></label></p>
+							<p><label for="sailingloc_categorie_reponse_<?php echo (int) $number; ?>"><?php echo esc_html( sprintf( __( 'Réponse %d', 'sailingloc-page-categorie' ), $number ) ); ?></label></p>
 							<?php
 							wp_editor(
 								$item['answer'],
-								'icademie_categorie_reponse_' . $number,
+								'sailingloc_categorie_reponse_' . $number,
 								array(
 									'textarea_name' => $field . '[faq][' . $index . '][reponse]',
 									'textarea_rows' => 4,
@@ -280,7 +280,7 @@ final class Sailingloc_Page_Categorie_Content {
 			<?php /* translators: %d: nombre maximal de liens. */ ?>
 			<p class="description"><?php echo esc_html( sprintf( __( 'Liens vers les catégories, destinations ou pages voisines, affichés en bas de la page de la catégorie, dans cet ordre (%d au plus). Adresse complète (https://…) ou chemin d\'une page du site (/…). Les adresses des catégories sont proposées pendant la saisie.', 'sailingloc-page-categorie' ), self::LINKS_LIMIT ) ); ?></p>
 
-			<table class="widefat striped icademie-categorie-links" data-icademie-links data-limit="<?php echo (int) self::LINKS_LIMIT; ?>">
+			<table class="widefat striped sailingloc-categorie-links" data-sailingloc-links data-limit="<?php echo (int) self::LINKS_LIMIT; ?>">
 				<thead>
 					<tr>
 						<th scope="col"><?php esc_html_e( 'Libellé', 'sailingloc-page-categorie' ); ?></th>
@@ -302,7 +302,7 @@ final class Sailingloc_Page_Categorie_Content {
 				<?php self::render_link_row( '__INDEX__', '', '' ); ?>
 			</template>
 
-			<datalist id="icademie-categorie-adresses">
+			<datalist id="sailingloc-categorie-adresses">
 				<?php foreach ( self::category_suggestions( $term ) as $suggestion ) : ?>
 					<option value="<?php echo esc_attr( $suggestion['url'] ); ?>" label="<?php echo esc_attr( $suggestion['label'] ); ?>"></option>
 				<?php endforeach; ?>
@@ -323,8 +323,8 @@ final class Sailingloc_Page_Categorie_Content {
 		?>
 		<tr data-link-row>
 			<td><input type="text" class="widefat" name="<?php echo esc_attr( $name ); ?>[libelle]" value="<?php echo esc_attr( $label ); ?>" aria-label="<?php esc_attr_e( 'Libellé du lien', 'sailingloc-page-categorie' ); ?>" data-link-label></td>
-			<td><input type="text" class="widefat code" name="<?php echo esc_attr( $name ); ?>[adresse]" value="<?php echo esc_attr( $url ); ?>" aria-label="<?php esc_attr_e( 'Adresse du lien', 'sailingloc-page-categorie' ); ?>" list="icademie-categorie-adresses" inputmode="url" spellcheck="false" autocomplete="off" placeholder="https://…" data-link-url></td>
-			<td class="icademie-categorie-links__actions">
+			<td><input type="text" class="widefat code" name="<?php echo esc_attr( $name ); ?>[adresse]" value="<?php echo esc_attr( $url ); ?>" aria-label="<?php esc_attr_e( 'Adresse du lien', 'sailingloc-page-categorie' ); ?>" list="sailingloc-categorie-adresses" inputmode="url" spellcheck="false" autocomplete="off" placeholder="https://…" data-link-url></td>
+			<td class="sailingloc-categorie-links__actions">
 				<button type="button" class="button-link" data-link-up hidden><?php esc_html_e( 'Monter', 'sailingloc-page-categorie' ); ?></button>
 				<button type="button" class="button-link" data-link-down hidden><?php esc_html_e( 'Descendre', 'sailingloc-page-categorie' ); ?></button>
 				<button type="button" class="button-link button-link-delete" data-link-remove hidden><?php esc_html_e( 'Retirer', 'sailingloc-page-categorie' ); ?></button>
@@ -580,7 +580,7 @@ final class Sailingloc_Page_Categorie_Content {
 		}
 
 		wp_enqueue_script(
-			'icademie-page-categorie-admin',
+			'sailingloc-page-categorie-admin',
 			plugins_url( 'assets/admin.js', Sailingloc_Page_Categorie::FILE ),
 			array(),
 			Sailingloc_Page_Categorie::VERSION,
@@ -592,15 +592,15 @@ final class Sailingloc_Page_Categorie_Content {
 
 		wp_add_inline_style(
 			'common',
-			'.icademie-categorie-admin{max-width:1100px;margin-top:32px}'
-			. '.icademie-categorie-admin h2{margin-top:32px}'
-			. '.icademie-categorie-admin .wp-editor-wrap{max-width:100%}'
-			. '.icademie-categorie-links{max-width:960px}'
-			. '.icademie-categorie-links td{vertical-align:middle}'
-			. '.icademie-categorie-links th:first-child{width:32%}'
-			. '.icademie-categorie-links th:last-child{width:190px}'
-			. '.icademie-categorie-links__actions{white-space:nowrap}'
-			. '.icademie-categorie-links__actions .button-link{margin-right:10px}'
+			'.sailingloc-categorie-admin{max-width:1100px;margin-top:32px}'
+			. '.sailingloc-categorie-admin h2{margin-top:32px}'
+			. '.sailingloc-categorie-admin .wp-editor-wrap{max-width:100%}'
+			. '.sailingloc-categorie-links{max-width:960px}'
+			. '.sailingloc-categorie-links td{vertical-align:middle}'
+			. '.sailingloc-categorie-links th:first-child{width:32%}'
+			. '.sailingloc-categorie-links th:last-child{width:190px}'
+			. '.sailingloc-categorie-links__actions{white-space:nowrap}'
+			. '.sailingloc-categorie-links__actions .button-link{margin-right:10px}'
 		);
 	}
 }

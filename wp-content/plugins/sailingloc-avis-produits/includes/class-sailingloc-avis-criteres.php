@@ -30,19 +30,19 @@ final class Sailingloc_Avis_Criteres {
 	const META_PREFIX = 'icademie_note_';
 
 	/** Nom des champs du formulaire. */
-	const FIELD = 'icademie_criteres';
+	const FIELD = 'sailingloc_criteres';
 
 	/** Champ caché : l'avis vient du formulaire qui contient les critères. */
-	const MARKER = 'icademie_criteres_formulaire';
+	const MARKER = 'sailingloc_criteres_formulaire';
 
 	/** Note la plus haute. */
 	const MAX = 5;
 
 	/** Poignée de la feuille de styles et du script. */
-	const HANDLE = 'icademie-avis-criteres';
+	const HANDLE = 'sailingloc-avis-criteres';
 
 	/** Jeton de l'encadré de l'administration. */
-	const NONCE = 'icademie_criteres_admin';
+	const NONCE = 'sailingloc_criteres_admin';
 
 	/**
 	 * Résumés déjà affichés (un par produit et par page).
@@ -92,7 +92,7 @@ final class Sailingloc_Avis_Criteres {
 		 *
 		 * @param string[] $criteria Libellés, par clé (lettres minuscules, chiffres et « _ »).
 		 */
-		return (array) apply_filters( 'icademie_avis_criteres', $criteria );
+		return (array) apply_filters( 'sailingloc_avis_criteres', $criteria );
 	}
 
 	/**
@@ -207,7 +207,7 @@ final class Sailingloc_Avis_Criteres {
 		// Aperçu avant publication (Opquast 10) : avec ou sans notes détaillées.
 		wp_enqueue_style( self::HANDLE );
 		wp_enqueue_script( self::HANDLE );
-		wp_localize_script( self::HANDLE, 'icademieAvisApercu', self::preview_texts() );
+		wp_localize_script( self::HANDLE, 'sailinglocAvisApercu', self::preview_texts() );
 
 		if ( ! self::enabled() ) {
 			return $form;
@@ -255,26 +255,26 @@ final class Sailingloc_Avis_Criteres {
 
 		ob_start();
 		?>
-		<div class="icademie-avis-criteres" data-icademie-criteres<?php echo $required ? ' data-required' : ''; ?>>
+		<div class="sailingloc-avis-criteres" data-sailingloc-criteres<?php echo $required ? ' data-required' : ''; ?>>
 			<input type="hidden" name="<?php echo esc_attr( self::MARKER ); ?>" value="1">
-			<p class="icademie-avis-criteres__titre"><?php esc_html_e( 'Notes détaillées', 'sailingloc-avis-produits' ); ?></p>
-			<p class="icademie-avis-criteres__aide" id="icademie-avis-criteres-aide"><?php esc_html_e( 'De 0 (très décevant) à 5 (excellent).', 'sailingloc-avis-produits' ); ?></p>
+			<p class="sailingloc-avis-criteres__titre"><?php esc_html_e( 'Notes détaillées', 'sailingloc-avis-produits' ); ?></p>
+			<p class="sailingloc-avis-criteres__aide" id="sailingloc-avis-criteres-aide"><?php esc_html_e( 'De 0 (très décevant) à 5 (excellent).', 'sailingloc-avis-produits' ); ?></p>
 			<?php foreach ( self::criteria() as $key => $label ) : ?>
-				<?php $id = 'icademie-avis-critere-' . sanitize_html_class( $key ); ?>
-				<fieldset class="icademie-avis-critere" aria-describedby="icademie-avis-criteres-aide <?php echo esc_attr( $id ); ?>-erreur" data-critere>
-					<legend class="icademie-avis-critere__nom"><?php echo esc_html( $label ); ?><?php echo $mark; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Balise fixe. ?></legend>
-					<span class="icademie-avis-critere__choix">
+				<?php $id = 'sailingloc-avis-critere-' . sanitize_html_class( $key ); ?>
+				<fieldset class="sailingloc-avis-critere" aria-describedby="sailingloc-avis-criteres-aide <?php echo esc_attr( $id ); ?>-erreur" data-critere>
+					<legend class="sailingloc-avis-critere__nom"><?php echo esc_html( $label ); ?><?php echo $mark; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Balise fixe. ?></legend>
+					<span class="sailingloc-avis-critere__choix">
 						<?php for ( $note = 0; $note <= self::MAX; $note++ ) : ?>
-							<label class="icademie-avis-critere__note">
+							<label class="sailingloc-avis-critere__note">
 								<input type="radio" name="<?php echo esc_attr( self::FIELD . '[' . $key . ']' ); ?>" value="<?php echo (int) $note; ?>"<?php echo $required ? ' required' : ''; ?>>
 								<span aria-hidden="true"><?php echo (int) $note; ?></span>
 								<?php /* translators: %d: note de 0 à 5. */ ?>
-								<span class="icademie-avis-sr"><?php echo esc_html( sprintf( __( '%d sur 5', 'sailingloc-avis-produits' ), $note ) ); ?></span>
+								<span class="sailingloc-avis-sr"><?php echo esc_html( sprintf( __( '%d sur 5', 'sailingloc-avis-produits' ), $note ) ); ?></span>
 							</label>
 						<?php endfor; ?>
 					</span>
 					<?php /* translators: %s: nom du critère. */ ?>
-					<small class="icademie-avis-critere__erreur" id="<?php echo esc_attr( $id ); ?>-erreur" role="alert" hidden data-erreur="<?php echo esc_attr( sprintf( __( 'Choisissez une note de 0 à 5 pour « %s ».', 'sailingloc-avis-produits' ), $label ) ); ?>"></small>
+					<small class="sailingloc-avis-critere__erreur" id="<?php echo esc_attr( $id ); ?>-erreur" role="alert" hidden data-erreur="<?php echo esc_attr( sprintf( __( 'Choisissez une note de 0 à 5 pour « %s ».', 'sailingloc-avis-produits' ), $label ) ); ?>"></small>
 				</fieldset>
 			<?php endforeach; ?>
 		</div>
@@ -429,7 +429,7 @@ final class Sailingloc_Avis_Criteres {
 
 		foreach ( $notes as $key => $note ) {
 			$items .= sprintf(
-				'<div class="icademie-avis-notes__item"><dt>%1$s</dt><dd><span aria-hidden="true">%2$d/5</span><span class="icademie-avis-sr">%3$s</span></dd></div>',
+				'<div class="sailingloc-avis-notes__item"><dt>%1$s</dt><dd><span aria-hidden="true">%2$d/5</span><span class="sailingloc-avis-sr">%3$s</span></dd></div>',
 				esc_html( $criteria[ $key ] ),
 				(int) $note,
 				/* translators: %d: note de 0 à 5. */
@@ -438,7 +438,7 @@ final class Sailingloc_Avis_Criteres {
 		}
 
 		return sprintf(
-			'<dl class="icademie-avis-notes" aria-label="%1$s">%2$s</dl>',
+			'<dl class="sailingloc-avis-notes" aria-label="%1$s">%2$s</dl>',
 			esc_attr__( 'Notes détaillées', 'sailingloc-avis-produits' ),
 			$items
 		);
@@ -519,7 +519,7 @@ final class Sailingloc_Avis_Criteres {
 		}
 
 		$cache_key = 'moyennes:' . (int) $product_id . ':' . md5( implode( ',', $names ) ) . ':' . wp_cache_get_last_changed( 'comment' );
-		$rows      = wp_cache_get( $cache_key, 'icademie_avis' );
+		$rows      = wp_cache_get( $cache_key, 'sailingloc_avis' );
 
 		if ( false === $rows ) {
 			$placeholders = implode( ',', array_fill( 0, count( $names ), '%s' ) );
@@ -537,7 +537,7 @@ final class Sailingloc_Avis_Criteres {
 				)
 			);
 
-			wp_cache_set( $cache_key, $rows, 'icademie_avis', DAY_IN_SECONDS );
+			wp_cache_set( $cache_key, $rows, 'sailingloc_avis', DAY_IN_SECONDS );
 		}
 
 		$averages = array();
@@ -578,7 +578,7 @@ final class Sailingloc_Avis_Criteres {
 			$value = number_format_i18n( $data['average'], 1 );
 
 			$items .= sprintf(
-				'<li class="icademie-avis-moyennes__item"><span class="icademie-avis-moyennes__nom">%1$s</span><span class="icademie-avis-moyennes__barre" aria-hidden="true"><span style="width:%2$s%%"></span></span><span class="icademie-avis-moyennes__valeur"><span aria-hidden="true">%3$s</span><span class="icademie-avis-sr">%4$s</span></span></li>',
+				'<li class="sailingloc-avis-moyennes__item"><span class="sailingloc-avis-moyennes__nom">%1$s</span><span class="sailingloc-avis-moyennes__barre" aria-hidden="true"><span style="width:%2$s%%"></span></span><span class="sailingloc-avis-moyennes__valeur"><span aria-hidden="true">%3$s</span><span class="sailingloc-avis-sr">%4$s</span></span></li>',
 				esc_html( $criteria[ $key ] ),
 				esc_attr( (string) round( 100 * $data['average'] / self::MAX, 1 ) ),
 				esc_html( $value ),
@@ -588,7 +588,7 @@ final class Sailingloc_Avis_Criteres {
 		}
 
 		return sprintf(
-			'<div class="icademie-avis-moyennes"><p class="icademie-avis-moyennes__titre" id="icademie-avis-moyennes-%1$d">%2$s</p><ul class="icademie-avis-moyennes__liste" aria-labelledby="icademie-avis-moyennes-%1$d">%3$s</ul></div>',
+			'<div class="sailingloc-avis-moyennes"><p class="sailingloc-avis-moyennes__titre" id="sailingloc-avis-moyennes-%1$d">%2$s</p><ul class="sailingloc-avis-moyennes__liste" aria-labelledby="sailingloc-avis-moyennes-%1$d">%3$s</ul></div>',
 			(int) $product_id,
 			esc_html__( 'Notes détaillées', 'sailingloc-avis-produits' ),
 			$items
@@ -620,7 +620,7 @@ final class Sailingloc_Avis_Criteres {
 			$parts[] = esc_html( $criteria[ $key ] ) . '&nbsp;: <strong>' . (int) $note . '/5</strong>';
 		}
 
-		return $text . '<p class="icademie-avis-notes-admin" style="color:#50575e;font-size:12px">' . implode( ' · ', $parts ) . '</p>';
+		return $text . '<p class="sailingloc-avis-notes-admin" style="color:#50575e;font-size:12px">' . implode( ' · ', $parts ) . '</p>';
 	}
 
 	/**
@@ -633,7 +633,7 @@ final class Sailingloc_Avis_Criteres {
 			return;
 		}
 
-		add_meta_box( 'icademie-avis-criteres', __( 'Notes détaillées', 'sailingloc-avis-produits' ), array( __CLASS__, 'render_meta_box' ), 'comment', 'normal', 'high' );
+		add_meta_box( 'sailingloc-avis-criteres', __( 'Notes détaillées', 'sailingloc-avis-produits' ), array( __CLASS__, 'render_meta_box' ), 'comment', 'normal', 'high' );
 	}
 
 	/**
@@ -649,7 +649,7 @@ final class Sailingloc_Avis_Criteres {
 		<p class="description"><?php esc_html_e( 'Notes de 0 à 5 laissées avec l\'avis, en complément de la note générale. « Non noté » retire la note.', 'sailingloc-avis-produits' ); ?></p>
 		<table class="form-table" role="presentation">
 			<?php foreach ( self::criteria() as $key => $label ) : ?>
-				<?php $id = 'icademie-avis-admin-' . sanitize_html_class( $key ); ?>
+				<?php $id = 'sailingloc-avis-admin-' . sanitize_html_class( $key ); ?>
 				<tr>
 					<th scope="row"><label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $label ); ?></label></th>
 					<td>

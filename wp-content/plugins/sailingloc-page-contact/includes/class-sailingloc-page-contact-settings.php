@@ -214,7 +214,7 @@ final class Sailingloc_Page_Contact_Settings {
 			$intro = isset( $section['intro'] ) ? $section['intro'] : '';
 
 			add_settings_section(
-				'icademie_page_contact_' . $section_id,
+				'sailingloc_page_contact_' . $section_id,
 				$section['title'],
 				static function () use ( $intro ) {
 					if ( '' !== $intro ) {
@@ -226,15 +226,15 @@ final class Sailingloc_Page_Contact_Settings {
 
 			foreach ( $section['fields'] as $key => $field ) {
 				add_settings_field(
-					'icademie_page_contact_' . $key,
+					'sailingloc_page_contact_' . $key,
 					$field['label'],
 					array( __CLASS__, 'render_field' ),
 					self::PAGE,
-					'icademie_page_contact_' . $section_id,
+					'sailingloc_page_contact_' . $section_id,
 					array(
 						'key'       => $key,
 						'field'     => $field,
-						'label_for' => 'icademie-page-contact-' . $key,
+						'label_for' => 'sailingloc-page-contact-' . $key,
 					)
 				);
 			}
@@ -249,7 +249,7 @@ final class Sailingloc_Page_Contact_Settings {
 	public static function render_field( $args ) {
 		$key         = $args['key'];
 		$field       = $args['field'];
-		$id          = 'icademie-page-contact-' . $key;
+		$id          = 'sailingloc-page-contact-' . $key;
 		$name        = self::OPTION . '[' . $key . ']';
 		$value       = self::get( $key );
 		$placeholder = isset( $field['placeholder'] ) ? $field['placeholder'] : '';

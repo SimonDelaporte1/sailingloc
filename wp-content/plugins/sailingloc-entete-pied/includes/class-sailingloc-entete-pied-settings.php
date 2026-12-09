@@ -166,7 +166,7 @@ final class Sailingloc_Entete_Pied_Settings {
 
 		Sailingloc_Page_Accueil_Settings::enqueue_media_script();
 		// Aperçu sur le fond de l'en-tête (encre) : un logo clair reste visible.
-		wp_add_inline_style( 'common', '.icademie-entete-logo [data-media-preview]:not(:empty){display:inline-block;padding:12px 16px;background:#0f2233}' );
+		wp_add_inline_style( 'common', '.sailingloc-entete-logo [data-media-preview]:not(:empty){display:inline-block;padding:12px 16px;background:#0f2233}' );
 	}
 
 	/**
@@ -353,7 +353,7 @@ final class Sailingloc_Entete_Pied_Settings {
 				<table class="form-table" role="presentation">
 					<tr>
 						<th scope="row"><?php esc_html_e( 'Logo', 'sailingloc-entete-pied' ); ?></th>
-						<td class="icademie-entete-logo">
+						<td class="sailingloc-entete-logo">
 							<?php if ( method_exists( 'Sailingloc_Page_Accueil_Settings', 'media_field' ) ) : ?>
 								<?php Sailingloc_Page_Accueil_Settings::media_field( self::OPTION . '[logo]', self::logo_id() ); ?>
 								<p class="description">
@@ -373,9 +373,9 @@ final class Sailingloc_Entete_Pied_Settings {
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="icademie-entete-menu"><?php esc_html_e( 'Menu principal', 'sailingloc-entete-pied' ); ?></label></th>
+						<th scope="row"><label for="sailingloc-entete-menu"><?php esc_html_e( 'Menu principal', 'sailingloc-entete-pied' ); ?></label></th>
 						<td>
-							<select id="icademie-entete-menu" name="<?php echo esc_attr( self::OPTION . '[menu]' ); ?>">
+							<select id="sailingloc-entete-menu" name="<?php echo esc_attr( self::OPTION . '[menu]' ); ?>">
 								<option value="0"><?php esc_html_e( 'Automatique : le menu de l\'en-tête du thème', 'sailingloc-entete-pied' ); ?></option>
 								<?php foreach ( $menus as $menu ) : ?>
 									<option value="<?php echo (int) $menu->ID; ?>"<?php selected( self::menu_id(), (int) $menu->ID ); ?>><?php echo esc_html( '' !== $menu->post_title ? $menu->post_title : '#' . $menu->ID ); ?></option>
@@ -398,8 +398,8 @@ final class Sailingloc_Entete_Pied_Settings {
 						<td>
 							<label><input type="checkbox" name="<?php echo esc_attr( self::OPTION . '[destinations]' ); ?>" value="1"<?php checked( self::destinations_enabled() ); ?>> <?php esc_html_e( 'Bouton à gauche de « Proposer mon bateau » : un clic déplie l\'arborescence des catégories de produits', 'sailingloc-entete-pied' ); ?></label>
 							<p>
-								<label for="icademie-entete-destinations"><?php esc_html_e( 'Libellé', 'sailingloc-entete-pied' ); ?></label>
-								<?php self::input( '[destinations_label]', self::get( 'destinations_label', __( 'Top destinations', 'sailingloc-entete-pied' ) ), 'text', '', '', 'icademie-entete-destinations' ); ?>
+								<label for="sailingloc-entete-destinations"><?php esc_html_e( 'Libellé', 'sailingloc-entete-pied' ); ?></label>
+								<?php self::input( '[destinations_label]', self::get( 'destinations_label', __( 'Top destinations', 'sailingloc-entete-pied' ) ), 'text', '', '', 'sailingloc-entete-destinations' ); ?>
 							</p>
 							<p class="description"><?php esc_html_e( 'Catégories qui ont au moins un bateau (elles-mêmes ou une sous-catégorie), dans l\'ordre de Produits › Catégories, « Non classé » exclue. Le bouton remplace l\'entrée du même nom du menu de navigation (« Top Destinations », « Destinations »), qui n\'est plus affichée. Sur smartphone, il est rangé dans le panneau du menu, au-dessus de « Proposer mon bateau ».', 'sailingloc-entete-pied' ); ?></p>
 						</td>
@@ -409,16 +409,16 @@ final class Sailingloc_Entete_Pied_Settings {
 						<td>
 							<label><input type="checkbox" name="<?php echo esc_attr( self::OPTION . '[proposer]' ); ?>" value="1"<?php checked( self::propose_enabled() ); ?>> <?php esc_html_e( 'Afficher le bouton « Proposer mon bateau » dans l\'en-tête (et dans le menu sur smartphone)', 'sailingloc-entete-pied' ); ?></label>
 							<p>
-								<label for="icademie-entete-proposer"><?php esc_html_e( 'Adresse', 'sailingloc-entete-pied' ); ?></label>
-								<?php self::input( '[proposer_url]', self::get( 'proposer_url' ), 'url', '', 'https://', 'icademie-entete-proposer' ); ?>
+								<label for="sailingloc-entete-proposer"><?php esc_html_e( 'Adresse', 'sailingloc-entete-pied' ); ?></label>
+								<?php self::input( '[proposer_url]', self::get( 'proposer_url' ), 'url', '', 'https://', 'sailingloc-entete-proposer' ); ?>
 							</p>
 							<p class="description"><?php esc_html_e( 'Adresse vide : le lien « Proposer mon bateau » des réglages de la page d\'accueil, sinon le tableau de bord des vendeurs. Pour masquer le bouton, décochez la case : vider l\'adresse ne suffit pas.', 'sailingloc-entete-pied' ); ?></p>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="icademie-entete-langue"><?php esc_html_e( 'Langue et devise', 'sailingloc-entete-pied' ); ?></label></th>
+						<th scope="row"><label for="sailingloc-entete-langue"><?php esc_html_e( 'Langue et devise', 'sailingloc-entete-pied' ); ?></label></th>
 						<td>
-							<?php self::input( '[langue]', self::get( 'langue', 'FR · €' ), 'text', '', '', 'icademie-entete-langue' ); ?>
+							<?php self::input( '[langue]', self::get( 'langue', 'FR · €' ), 'text', '', '', 'sailingloc-entete-langue' ); ?>
 							<?php self::input( '[langue_longue]', self::get( 'langue_longue', 'Français · €' ), 'text', __( 'Langue et devise, en toutes lettres (pied de page)', 'sailingloc-entete-pied' ) ); ?>
 							<p class="description"><?php esc_html_e( 'Texte court de l\'en-tête, puis texte du pied de page. Vides : non affichés.', 'sailingloc-entete-pied' ); ?></p>
 						</td>
@@ -434,9 +434,9 @@ final class Sailingloc_Entete_Pied_Settings {
 				<h2><?php esc_html_e( 'Pied de page', 'sailingloc-entete-pied' ); ?></h2>
 				<table class="form-table" role="presentation">
 					<tr>
-						<th scope="row"><label for="icademie-pied-baseline"><?php esc_html_e( 'Phrase sous le logo', 'sailingloc-entete-pied' ); ?></label></th>
+						<th scope="row"><label for="sailingloc-pied-baseline"><?php esc_html_e( 'Phrase sous le logo', 'sailingloc-entete-pied' ); ?></label></th>
 						<td>
-							<?php self::input( '[baseline]', self::get( 'baseline', (string) get_bloginfo( 'description' ) ), 'text', '', '', 'icademie-pied-baseline' ); ?>
+							<?php self::input( '[baseline]', self::get( 'baseline', (string) get_bloginfo( 'description' ) ), 'text', '', '', 'sailingloc-pied-baseline' ); ?>
 						</td>
 					</tr>
 					<tr>
@@ -458,9 +458,9 @@ final class Sailingloc_Entete_Pied_Settings {
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="icademie-pied-paiements"><?php esc_html_e( 'Moyens de paiement', 'sailingloc-entete-pied' ); ?></label></th>
+						<th scope="row"><label for="sailingloc-pied-paiements"><?php esc_html_e( 'Moyens de paiement', 'sailingloc-entete-pied' ); ?></label></th>
 						<td>
-							<?php self::input( '[paiements]', self::get( 'paiements' ), 'text', '', 'CB · Visa · Mastercard', 'icademie-pied-paiements' ); ?>
+							<?php self::input( '[paiements]', self::get( 'paiements' ), 'text', '', 'CB · Visa · Mastercard', 'sailingloc-pied-paiements' ); ?>
 							<p class="description"><?php esc_html_e( 'Ceux réellement acceptés à la commande. Vide : non affiché.', 'sailingloc-entete-pied' ); ?></p>
 						</td>
 					</tr>
@@ -471,8 +471,8 @@ final class Sailingloc_Entete_Pied_Settings {
 					<?php /* translators: %d: numéro de la colonne. */ ?>
 					<h3><?php echo esc_html( sprintf( __( 'Colonne %d', 'sailingloc-entete-pied' ), $i + 1 ) ); ?></h3>
 					<p>
-						<label for="icademie-pied-colonne-<?php echo (int) $i; ?>"><?php esc_html_e( 'Titre', 'sailingloc-entete-pied' ); ?></label>
-						<?php self::input( '[colonnes][' . $i . '][title]', $column['title'], 'text', '', '', 'icademie-pied-colonne-' . $i ); ?>
+						<label for="sailingloc-pied-colonne-<?php echo (int) $i; ?>"><?php esc_html_e( 'Titre', 'sailingloc-entete-pied' ); ?></label>
+						<?php self::input( '[colonnes][' . $i . '][title]', $column['title'], 'text', '', '', 'sailingloc-pied-colonne-' . $i ); ?>
 					</p>
 					<?php /* translators: %d: numéro de la colonne. */ ?>
 					<?php self::link_rows( '[colonnes][' . $i . '][links]', $column['links'], self::COLUMN_LINKS, sprintf( __( 'Colonne %d', 'sailingloc-entete-pied' ), $i + 1 ) ); ?>
@@ -481,10 +481,10 @@ final class Sailingloc_Entete_Pied_Settings {
 				<h3><?php esc_html_e( 'Liens légaux (bas du pied de page)', 'sailingloc-entete-pied' ); ?></h3>
 				<?php self::link_rows( '[legal]', $legal, self::LEGAL_LINKS, __( 'Liens légaux', 'sailingloc-entete-pied' ) ); ?>
 				<p style="max-width:720px">
-					<label for="icademie-pied-legal-code"><strong><?php esc_html_e( 'Code HTML à la suite des liens légaux', 'sailingloc-entete-pied' ); ?></strong></label>
-					<textarea id="icademie-pied-legal-code" class="large-text code" rows="3" name="<?php echo esc_attr( self::OPTION . '[legal_code]' ); ?>" placeholder="<?php echo esc_attr( '<a href="#" onclick="window.Cookiebot.show(); return false;">' . __( 'Paramètres des cookies', 'sailingloc-entete-pied' ) . '</a>' ); ?>" aria-describedby="icademie-pied-legal-code-aide"><?php echo esc_textarea( self::get( 'legal_code' ) ); ?></textarea>
+					<label for="sailingloc-pied-legal-code"><strong><?php esc_html_e( 'Code HTML à la suite des liens légaux', 'sailingloc-entete-pied' ); ?></strong></label>
+					<textarea id="sailingloc-pied-legal-code" class="large-text code" rows="3" name="<?php echo esc_attr( self::OPTION . '[legal_code]' ); ?>" placeholder="<?php echo esc_attr( '<a href="#" onclick="window.Cookiebot.show(); return false;">' . __( 'Paramètres des cookies', 'sailingloc-entete-pied' ) . '</a>' ); ?>" aria-describedby="sailingloc-pied-legal-code-aide"><?php echo esc_textarea( self::get( 'legal_code' ) ); ?></textarea>
 				</p>
-				<p class="description" id="icademie-pied-legal-code-aide" style="max-width:720px">
+				<p class="description" id="sailingloc-pied-legal-code-aide" style="max-width:720px">
 					<?php
 					if ( current_user_can( 'unfiltered_html' ) ) {
 						esc_html_e( 'Ajouté en dernier dans la liste des liens légaux (après le plan du site), avec leur présentation : par exemple le lien qui rouvre le bandeau de cookies. Enregistré tel quel, JavaScript compris (attribut onclick, balise script). Vide : rien n\'est ajouté.', 'sailingloc-entete-pied' );

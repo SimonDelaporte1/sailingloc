@@ -27,7 +27,7 @@ final class Sailingloc_Page_Accueil_Terms {
 	const TOGGLE_ACTION = 'icademie_destination_populaire';
 
 	/** Colonne ajoutée aux listes. */
-	const COLUMN = 'icademie_accueil';
+	const COLUMN = 'sailingloc_accueil';
 
 	/**
 	 * Branche les champs, les colonnes et les enregistrements.
@@ -131,10 +131,10 @@ final class Sailingloc_Page_Accueil_Terms {
 	 */
 	public static function add_featured_field() {
 		?>
-		<div class="form-field term-icademie-accueil-wrap">
-			<input type="hidden" name="icademie_accueil_destination_champ" value="1">
-			<label for="icademie-accueil-destination">
-				<input type="checkbox" name="icademie_accueil_destination" id="icademie-accueil-destination" value="1">
+		<div class="form-field term-sailingloc-accueil-wrap">
+			<input type="hidden" name="sailingloc_accueil_destination_champ" value="1">
+			<label for="sailingloc-accueil-destination">
+				<input type="checkbox" name="sailingloc_accueil_destination" id="sailingloc-accueil-destination" value="1">
 				<?php esc_html_e( 'Destination populaire', 'sailingloc-page-accueil' ); ?>
 			</label>
 			<p><?php echo esc_html( self::featured_help() ); ?></p>
@@ -149,12 +149,12 @@ final class Sailingloc_Page_Accueil_Terms {
 	 */
 	public static function edit_featured_field( $term ) {
 		?>
-		<tr class="form-field term-icademie-accueil-wrap">
+		<tr class="form-field term-sailingloc-accueil-wrap">
 			<th scope="row"><?php esc_html_e( 'Page d\'accueil', 'sailingloc-page-accueil' ); ?></th>
 			<td>
-				<input type="hidden" name="icademie_accueil_destination_champ" value="1">
-				<label for="icademie-accueil-destination">
-					<input type="checkbox" name="icademie_accueil_destination" id="icademie-accueil-destination" value="1"<?php checked( self::is_featured( $term->term_id ) ); ?>>
+				<input type="hidden" name="sailingloc_accueil_destination_champ" value="1">
+				<label for="sailingloc-accueil-destination">
+					<input type="checkbox" name="sailingloc_accueil_destination" id="sailingloc-accueil-destination" value="1"<?php checked( self::is_featured( $term->term_id ) ); ?>>
 					<?php esc_html_e( 'Destination populaire', 'sailingloc-page-accueil' ); ?>
 				</label>
 				<p class="description"><?php echo esc_html( self::featured_help() ); ?></p>
@@ -173,11 +173,11 @@ final class Sailingloc_Page_Accueil_Terms {
 	 */
 	public static function save_featured( $term_id ) {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Jeton du formulaire de catégorie vérifié par WordPress.
-		if ( ! isset( $_POST['icademie_accueil_destination_champ'] ) || ! current_user_can( 'edit_term', $term_id ) ) {
+		if ( ! isset( $_POST['sailingloc_accueil_destination_champ'] ) || ! current_user_can( 'edit_term', $term_id ) ) {
 			return;
 		}
 
-		self::set_featured( $term_id, ! empty( $_POST['icademie_accueil_destination'] ) );
+		self::set_featured( $term_id, ! empty( $_POST['sailingloc_accueil_destination'] ) );
 		// phpcs:enable
 	}
 
@@ -231,7 +231,7 @@ final class Sailingloc_Page_Accueil_Terms {
 		$star     = $featured ? '★' : '☆';
 
 		if ( ! current_user_can( 'edit_term', $term_id ) ) {
-			return sprintf( '<span class="icademie-accueil-star%1$s" aria-hidden="true">%2$s</span>', $featured ? ' is-featured' : '', $star );
+			return sprintf( '<span class="sailingloc-accueil-star%1$s" aria-hidden="true">%2$s</span>', $featured ? ' is-featured' : '', $star );
 		}
 
 		$label = $featured
@@ -250,7 +250,7 @@ final class Sailingloc_Page_Accueil_Terms {
 		);
 
 		return sprintf(
-			'<a class="icademie-accueil-star%1$s" href="%2$s" title="%3$s"><span aria-hidden="true">%4$s</span><span class="screen-reader-text">%3$s</span></a>',
+			'<a class="sailingloc-accueil-star%1$s" href="%2$s" title="%3$s"><span aria-hidden="true">%4$s</span><span class="screen-reader-text">%3$s</span></a>',
 			$featured ? ' is-featured' : '',
 			esc_url( $url ),
 			esc_attr( $label ),
@@ -285,9 +285,9 @@ final class Sailingloc_Page_Accueil_Terms {
 	 */
 	public static function add_image_field() {
 		?>
-		<div class="form-field term-icademie-accueil-image-wrap">
-			<input type="hidden" name="icademie_accueil_image_champ" value="1">
-			<?php Sailingloc_Page_Accueil_Settings::media_field( 'icademie_accueil_image', 0, __( 'Image (page d\'accueil)', 'sailingloc-page-accueil' ) ); ?>
+		<div class="form-field term-sailingloc-accueil-image-wrap">
+			<input type="hidden" name="sailingloc_accueil_image_champ" value="1">
+			<?php Sailingloc_Page_Accueil_Settings::media_field( 'sailingloc_accueil_image', 0, __( 'Image (page d\'accueil)', 'sailingloc-page-accueil' ) ); ?>
 			<p><?php esc_html_e( 'Vignette de ce type dans « Catégories de bateaux » sur la page d\'accueil. Sans image, la photo d\'un bateau de ce type est utilisée, sinon un pictogramme.', 'sailingloc-page-accueil' ); ?></p>
 		</div>
 		<?php
@@ -300,11 +300,11 @@ final class Sailingloc_Page_Accueil_Terms {
 	 */
 	public static function edit_image_field( $term ) {
 		?>
-		<tr class="form-field term-icademie-accueil-image-wrap">
+		<tr class="form-field term-sailingloc-accueil-image-wrap">
 			<th scope="row"><?php esc_html_e( 'Image (page d\'accueil)', 'sailingloc-page-accueil' ); ?></th>
 			<td>
-				<input type="hidden" name="icademie_accueil_image_champ" value="1">
-				<?php Sailingloc_Page_Accueil_Settings::media_field( 'icademie_accueil_image', self::image_id( $term->term_id ) ); ?>
+				<input type="hidden" name="sailingloc_accueil_image_champ" value="1">
+				<?php Sailingloc_Page_Accueil_Settings::media_field( 'sailingloc_accueil_image', self::image_id( $term->term_id ) ); ?>
 				<p class="description"><?php esc_html_e( 'Vignette de ce type dans « Catégories de bateaux » sur la page d\'accueil. Sans image, la photo d\'un bateau de ce type est utilisée, sinon un pictogramme.', 'sailingloc-page-accueil' ); ?></p>
 			</td>
 		</tr>
@@ -318,11 +318,11 @@ final class Sailingloc_Page_Accueil_Terms {
 	 */
 	public static function save_image( $term_id ) {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Jeton du formulaire vérifié par WordPress.
-		if ( ! isset( $_POST['icademie_accueil_image_champ'] ) || ! current_user_can( 'edit_term', $term_id ) ) {
+		if ( ! isset( $_POST['sailingloc_accueil_image_champ'] ) || ! current_user_can( 'edit_term', $term_id ) ) {
 			return;
 		}
 
-		$image_id = isset( $_POST['icademie_accueil_image'] ) ? absint( $_POST['icademie_accueil_image'] ) : 0;
+		$image_id = isset( $_POST['sailingloc_accueil_image'] ) ? absint( $_POST['sailingloc_accueil_image'] ) : 0;
 		// phpcs:enable
 
 		if ( $image_id && wp_attachment_is_image( $image_id ) ) {
@@ -385,8 +385,8 @@ final class Sailingloc_Page_Accueil_Terms {
 			wp_add_inline_style(
 				'common',
 				'.column-' . self::COLUMN . '{width:72px;text-align:center!important}'
-				. '.icademie-accueil-star{font-size:20px;line-height:1;text-decoration:none;color:#8c8f94}'
-				. '.icademie-accueil-star.is-featured{color:#dba617}'
+				. '.sailingloc-accueil-star{font-size:20px;line-height:1;text-decoration:none;color:#8c8f94}'
+				. '.sailingloc-accueil-star.is-featured{color:#dba617}'
 			);
 		}
 	}

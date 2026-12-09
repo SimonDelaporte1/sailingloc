@@ -259,7 +259,7 @@ final class Sailingloc_Annonce_View {
 			'url'   => $url,
 			'title' => $title,
 			'text'  => $text,
-			'links' => (array) apply_filters( 'icademie_annonce_partage', $links, $product ),
+			'links' => (array) apply_filters( 'sailingloc_annonce_partage', $links, $product ),
 		);
 	}
 
@@ -342,8 +342,8 @@ final class Sailingloc_Annonce_View {
 		$today   = current_datetime()->format( 'Y-m-d' );
 
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Ajout au panier refusé : on réaffiche les choix.
-		$start = Sailingloc_Annonce_Reservation::clean_date( isset( $_POST['icademie_date_debut'] ) ? sanitize_text_field( wp_unslash( $_POST['icademie_date_debut'] ) ) : '' );
-		$end   = Sailingloc_Annonce_Reservation::clean_date( isset( $_POST['icademie_date_fin'] ) ? sanitize_text_field( wp_unslash( $_POST['icademie_date_fin'] ) ) : '' );
+		$start = Sailingloc_Annonce_Reservation::clean_date( isset( $_POST['sailingloc_date_debut'] ) ? sanitize_text_field( wp_unslash( $_POST['sailingloc_date_debut'] ) ) : '' );
+		$end   = Sailingloc_Annonce_Reservation::clean_date( isset( $_POST['sailingloc_date_fin'] ) ? sanitize_text_field( wp_unslash( $_POST['sailingloc_date_fin'] ) ) : '' );
 		// phpcs:enable
 
 		$conditions = Sailingloc_Annonce_Conditions::values( $product->get_id() );

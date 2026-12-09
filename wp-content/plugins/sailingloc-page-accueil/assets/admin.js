@@ -1,5 +1,5 @@
 /**
- * Icademie – Page d'accueil : champs d'image de l'administration (médiathèque).
+ * SailingLoc – Page d'accueil : champs d'image de l'administration (médiathèque).
  *
  * Utilisé sur Réglages › Page d'accueil et sur les valeurs de l'attribut « Type de bateau ».
  */
@@ -16,8 +16,8 @@
 		event.preventDefault();
 
 		var $button = $( this );
-		var $field = $button.closest( '[data-icademie-media]' );
-		var frame = $field.data( 'icademieFrame' );
+		var $field = $button.closest( '[data-sailingloc-media]' );
+		var frame = $field.data( 'sailinglocFrame' );
 
 		if ( ! frame ) {
 			frame = wp.media( {
@@ -38,7 +38,7 @@
 				$field.find( '[data-media-remove]' ).prop( 'hidden', false );
 			} );
 
-			$field.data( 'icademieFrame', frame );
+			$field.data( 'sailinglocFrame', frame );
 		}
 
 		frame.open();
@@ -46,7 +46,7 @@
 
 	$( document ).on( 'click', '[data-media-remove]', function ( event ) {
 		event.preventDefault();
-		reset( $( this ).closest( '[data-icademie-media]' ) );
+		reset( $( this ).closest( '[data-sailingloc-media]' ) );
 	} );
 
 	// Liste des valeurs : le formulaire d'ajout est envoyé sans recharger la page ; une fois la
@@ -55,7 +55,7 @@
 		var data = settings && 'string' === typeof settings.data ? settings.data : '';
 
 		if ( -1 !== data.indexOf( 'action=add-tag' ) && xhr.responseXML && ! $( xhr.responseXML ).find( 'wp_error' ).length ) {
-			$( '#addtag [data-icademie-media]' ).each( function () {
+			$( '#addtag [data-sailingloc-media]' ).each( function () {
 				reset( $( this ) );
 			} );
 		}

@@ -45,7 +45,7 @@ final class Sailingloc_Donnees_Demo {
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			require_once __DIR__ . '/includes/class-sailingloc-demo-cli.php';
-			WP_CLI::add_command( 'icademie-demo', 'Sailingloc_Demo_CLI' );
+			WP_CLI::add_command( 'sailingloc-demo', 'Sailingloc_Demo_CLI' );
 		}
 	}
 

@@ -319,7 +319,7 @@ final class Sailingloc_Page_Categorie_View {
 			'medium_large',
 			false,
 			array(
-				'class'    => 'icademie-categorie__head-image',
+				'class'    => 'sailingloc-categorie__head-image',
 				'alt'      => '',
 				'sizes'    => '(max-width: 1023px) 180px, 320px',
 				'loading'  => 'lazy',
@@ -634,7 +634,7 @@ final class Sailingloc_Page_Categorie_View {
 			'key'     => $key,
 			'control' => $definition['control'],
 			'label'   => $definition['label'],
-			'id'      => 'icademie-categorie-filtre-' . sanitize_html_class( $key ),
+			'id'      => 'sailingloc-categorie-filtre-' . sanitize_html_class( $key ),
 			'icon'    => isset( $definition['icon'] ) ? (string) $definition['icon'] : '',
 			'tone'    => isset( $definition['tone'] ) ? sanitize_html_class( (string) $definition['tone'] ) : '',
 		);
@@ -885,7 +885,7 @@ final class Sailingloc_Page_Categorie_View {
 	 * Code HTML d'une carte (élément de liste), comme dans les pages catégorie.
 	 *
 	 * La feuille de styles de l'extension doit être chargée, et la carte placée dans un élément
-	 * de classe « icademie-categorie ».
+	 * de classe « sailingloc-categorie ».
 	 *
 	 * @param array $card Carte (voir product_cards()).
 	 * @return string
@@ -1077,8 +1077,8 @@ final class Sailingloc_Page_Categorie_View {
 					'type'      => 'array',
 					'mid_size'  => 1,
 					'end_size'  => 1,
-					'prev_text' => '<span aria-hidden="true">‹</span><span class="icademie-categorie__sr">' . esc_html__( 'Page précédente', 'sailingloc-page-categorie' ) . '</span>',
-					'next_text' => '<span aria-hidden="true">›</span><span class="icademie-categorie__sr">' . esc_html__( 'Page suivante', 'sailingloc-page-categorie' ) . '</span>',
+					'prev_text' => '<span aria-hidden="true">‹</span><span class="sailingloc-categorie__sr">' . esc_html__( 'Page précédente', 'sailingloc-page-categorie' ) . '</span>',
+					'next_text' => '<span aria-hidden="true">›</span><span class="sailingloc-categorie__sr">' . esc_html__( 'Page suivante', 'sailingloc-page-categorie' ) . '</span>',
 				)
 			);
 		}
@@ -1208,15 +1208,15 @@ final class Sailingloc_Page_Categorie_View {
 		$content = self::content( $term );
 
 		if ( ! $content['editorial'] ) {
-			$add( __( 'Contenu éditorial : vide, la zone est masquée', 'sailingloc-page-categorie' ), $edit . '#icademie-categorie-page' );
+			$add( __( 'Contenu éditorial : vide, la zone est masquée', 'sailingloc-page-categorie' ), $edit . '#sailingloc-categorie-page' );
 		}
 
 		if ( ! $content['faq'] ) {
-			$add( __( 'Questions fréquentes : aucune question avec sa réponse', 'sailingloc-page-categorie' ), $edit . '#icademie-categorie-page' );
+			$add( __( 'Questions fréquentes : aucune question avec sa réponse', 'sailingloc-page-categorie' ), $edit . '#sailingloc-categorie-page' );
 		}
 
 		if ( ! $content['links'] ) {
-			$add( __( 'Maillage interne : aucun lien, la zone est masquée', 'sailingloc-page-categorie' ), $edit . '#icademie-categorie-page' );
+			$add( __( 'Maillage interne : aucun lien, la zone est masquée', 'sailingloc-page-categorie' ), $edit . '#sailingloc-categorie-page' );
 		}
 
 		if ( $data['filters']['empty'] && $stats['count'] > 0 ) {

@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
  * Les prix des annonces sont saisis toutes taxes comprises (CGV, article 3) et les taxes de
  * WooCommerce ne sont pas activées : WooCommerce n'affiche donc ni la mention TTC, ni la TVA, ni le
  * montant hors taxes. Cette classe les affiche, d'après un taux de TVA unique (20 % par défaut,
- * filtre « icademie_annonce_taux_tva ») appliqué au total :
+ * filtre « sailingloc_annonce_taux_tva ») appliqué au total :
  * - module de réservation de la fiche : « Total TTC », « dont TVA (20 %) », « Total HT » ;
  * - blocs Panier et Validation de la commande : libellé « Total TTC » et deux lignes sous le total
  *   (emplacement prévu par WooCommerce pour les extensions) ;
@@ -27,7 +27,7 @@ final class Sailingloc_Annonce_Taxes {
 	const VAT_RATE = 0.20;
 
 	/** Poignée du script des blocs Panier et Validation de la commande. */
-	const HANDLE = 'icademie-page-annonce-taxes';
+	const HANDLE = 'sailingloc-page-annonce-taxes';
 
 	/**
 	 * Branche l'affichage.
@@ -49,7 +49,7 @@ final class Sailingloc_Annonce_Taxes {
 		 *
 		 * @param float $rate Taux.
 		 */
-		return max( 0, (float) apply_filters( 'icademie_annonce_taux_tva', self::VAT_RATE ) );
+		return max( 0, (float) apply_filters( 'sailingloc_annonce_taux_tva', self::VAT_RATE ) );
 	}
 
 	/**
@@ -125,7 +125,7 @@ final class Sailingloc_Annonce_Taxes {
 
 		wp_localize_script(
 			self::HANDLE,
-			'icademieAnnonceTaxes',
+			'sailinglocAnnonceTaxes',
 			array(
 				'rate'   => self::vat_rate(),
 				'labels' => self::labels(),
@@ -146,7 +146,7 @@ final class Sailingloc_Annonce_Taxes {
 
 		foreach ( array( 'tax', 'net' ) as $key ) {
 			printf(
-				'<tr class="icademie-annonce-taxes icademie-annonce-taxes--%1$s"><th>%2$s</th><td data-title="%3$s">%4$s</td></tr>',
+				'<tr class="sailingloc-annonce-taxes sailingloc-annonce-taxes--%1$s"><th>%2$s</th><td data-title="%3$s">%4$s</td></tr>',
 				esc_attr( $key ),
 				esc_html( $labels[ $key ] ),
 				esc_attr( $labels[ $key ] ),

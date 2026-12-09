@@ -23,7 +23,7 @@ final class Sailingloc_Annonce_Ports {
 	const META_LONGITUDE = 'icademie_port_longitude';
 
 	/** Champ caché du formulaire de la catégorie. */
-	const MARKER = 'icademie_port_champ';
+	const MARKER = 'sailingloc_port_champ';
 
 	/**
 	 * Branche les champs de la catégorie.
@@ -155,10 +155,10 @@ final class Sailingloc_Annonce_Ports {
 	 */
 	public static function add_fields() {
 		?>
-		<div class="form-field term-icademie-port-wrap">
+		<div class="form-field term-sailingloc-port-wrap">
 			<input type="hidden" name="<?php echo esc_attr( self::MARKER ); ?>" value="1">
-			<label for="icademie-port-latitude"><?php esc_html_e( 'Port : latitude et longitude', 'sailingloc-page-annonce' ); ?></label>
-			<input type="text" id="icademie-port-latitude" name="icademie_port_latitude" inputmode="decimal" placeholder="41.9192" style="width:48%" aria-label="<?php esc_attr_e( 'Latitude du port', 'sailingloc-page-annonce' ); ?>">
+			<label for="sailingloc-port-latitude"><?php esc_html_e( 'Port : latitude et longitude', 'sailingloc-page-annonce' ); ?></label>
+			<input type="text" id="sailingloc-port-latitude" name="icademie_port_latitude" inputmode="decimal" placeholder="41.9192" style="width:48%" aria-label="<?php esc_attr_e( 'Latitude du port', 'sailingloc-page-annonce' ); ?>">
 			<input type="text" name="icademie_port_longitude" inputmode="decimal" placeholder="8.7386" style="width:48%" aria-label="<?php esc_attr_e( 'Longitude du port', 'sailingloc-page-annonce' ); ?>">
 			<p><?php echo esc_html( self::help() ); ?></p>
 		</div>
@@ -172,11 +172,11 @@ final class Sailingloc_Annonce_Ports {
 	 */
 	public static function edit_fields( $term ) {
 		?>
-		<tr class="form-field term-icademie-port-wrap">
-			<th scope="row"><label for="icademie-port-latitude"><?php esc_html_e( 'Port : position sur la carte', 'sailingloc-page-annonce' ); ?></label></th>
+		<tr class="form-field term-sailingloc-port-wrap">
+			<th scope="row"><label for="sailingloc-port-latitude"><?php esc_html_e( 'Port : position sur la carte', 'sailingloc-page-annonce' ); ?></label></th>
 			<td>
 				<input type="hidden" name="<?php echo esc_attr( self::MARKER ); ?>" value="1">
-				<input type="text" id="icademie-port-latitude" name="icademie_port_latitude" value="<?php echo esc_attr( (string) get_term_meta( $term->term_id, self::META_LATITUDE, true ) ); ?>" inputmode="decimal" placeholder="<?php esc_attr_e( 'Latitude, ex. 41.9192', 'sailingloc-page-annonce' ); ?>" style="width:12em" aria-label="<?php esc_attr_e( 'Latitude du port', 'sailingloc-page-annonce' ); ?>">
+				<input type="text" id="sailingloc-port-latitude" name="icademie_port_latitude" value="<?php echo esc_attr( (string) get_term_meta( $term->term_id, self::META_LATITUDE, true ) ); ?>" inputmode="decimal" placeholder="<?php esc_attr_e( 'Latitude, ex. 41.9192', 'sailingloc-page-annonce' ); ?>" style="width:12em" aria-label="<?php esc_attr_e( 'Latitude du port', 'sailingloc-page-annonce' ); ?>">
 				<input type="text" name="icademie_port_longitude" value="<?php echo esc_attr( (string) get_term_meta( $term->term_id, self::META_LONGITUDE, true ) ); ?>" inputmode="decimal" placeholder="<?php esc_attr_e( 'Longitude, ex. 8.7386', 'sailingloc-page-annonce' ); ?>" style="width:12em" aria-label="<?php esc_attr_e( 'Longitude du port', 'sailingloc-page-annonce' ); ?>">
 				<p class="description"><?php echo esc_html( self::help() ); ?></p>
 			</td>

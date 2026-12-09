@@ -15,7 +15,7 @@
 	'use strict';
 
 	var SELECTOR = '.wpa_hidden_field, .form_field_sec, .altEmail_container, #altEmail_container';
-	var settings = window.icademieAntiSpam || {};
+	var settings = window.sailinglocAntiSpam || {};
 	var label = settings.label || 'Ne pas modifier ce champ';
 	var counter = 0;
 
@@ -31,11 +31,11 @@
 	}
 
 	function fix( container ) {
-		if ( container.hasAttribute( 'data-icademie-anti-spam' ) ) {
+		if ( container.hasAttribute( 'data-sailingloc-anti-spam' ) ) {
 			return;
 		}
 
-		container.setAttribute( 'data-icademie-anti-spam', '' );
+		container.setAttribute( 'data-sailingloc-anti-spam', '' );
 		container.setAttribute( 'aria-hidden', 'true' );
 
 		// Conteneur à identifiant fixe (anciennes versions : « altEmail_container ») : unique aussi.
