@@ -18,10 +18,10 @@ defined( 'ABSPATH' ) || exit;
 final class Sailingloc_Demo_Photos {
 
 	/** Option : photos du lot déposé (« photos » : description de chaque photo, « date »). */
-	const OPTION = 'icademie_demo_photos';
+	const OPTION = 'sailingloc_demo_photos';
 
 	/** Dossier du lot déposé, dans le dossier des médias. */
-	const DIR = 'icademie-donnees-demo';
+	const DIR = 'sailingloc-donnees-demo';
 
 	/** Taille maximale d'une photo du lot (octets). */
 	const MAX_FILE = 8388608;
@@ -337,7 +337,7 @@ final class Sailingloc_Demo_Photos {
 			update_post_meta( $id, Sailingloc_Donnees_Demo::META, '1' );
 			update_post_meta(
 				$id,
-				'_icademie_demo_photo',
+				'_sailingloc_demo_photo',
 				array(
 					'categorie' => $photo['categorie'],
 					'eau'       => $photo['eau'],

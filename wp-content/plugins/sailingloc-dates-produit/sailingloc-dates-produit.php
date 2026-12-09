@@ -287,11 +287,11 @@ final class Sailingloc_Dates_Produit {
 		}
 
 		// Version technique, cachée (préfixe « _ »), pour un export ou un calcul.
-		$item->add_meta_data( '_icademie_date_debut', $dates['debut'], true );
-		$item->add_meta_data( '_icademie_date_fin', $dates['fin'], true );
+		$item->add_meta_data( '_sailingloc_date_debut', $dates['debut'], true );
+		$item->add_meta_data( '_sailingloc_date_fin', $dates['fin'], true );
 
 		if ( $days > 0 ) {
-			$item->add_meta_data( '_icademie_nb_jours', $days, true );
+			$item->add_meta_data( '_sailingloc_nb_jours', $days, true );
 		}
 	}
 

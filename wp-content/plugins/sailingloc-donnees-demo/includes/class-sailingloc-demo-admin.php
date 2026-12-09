@@ -28,7 +28,7 @@ final class Sailingloc_Demo_Admin {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_action( 'wp_ajax_sailingloc_demo', array( __CLASS__, 'ajax' ) );
-		add_action( 'admin_post_icademie_demo_photos', array( __CLASS__, 'upload' ) );
+		add_action( 'admin_post_sailingloc_demo_photos', array( __CLASS__, 'upload' ) );
 		add_action( 'admin_post_sailingloc_demo_retirer_photos', array( __CLASS__, 'remove_photos' ) );
 		add_action( 'admin_post_sailingloc_demo_photos_ftp', array( __CLASS__, 'install_ftp' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( dirname( __DIR__ ) . '/sailingloc-donnees-demo.php' ), array( __CLASS__, 'action_links' ) );
@@ -147,7 +147,7 @@ final class Sailingloc_Demo_Admin {
 			wp_die( esc_html__( 'Action non autorisée.', 'sailingloc-donnees-demo' ), 403 );
 		}
 
-		check_admin_referer( 'icademie_demo_photos' );
+		check_admin_referer( 'sailingloc_demo_photos' );
 
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Fichier envoyé : vérifié ci-dessous.
 		$file  = isset( $_FILES['paquet'] ) && is_array( $_FILES['paquet'] ) ? $_FILES['paquet'] : array();
@@ -313,8 +313,8 @@ final class Sailingloc_Demo_Admin {
 					<p><?php esc_html_e( 'Aucun lot déposé. Le lot (photos-demo.zip) contient les photos libres de droits des annonces et leur description (photos.json).', 'sailingloc-donnees-demo' ); ?></p>
 				<?php endif; ?>
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data">
-					<input type="hidden" name="action" value="icademie_demo_photos">
-					<?php wp_nonce_field( 'icademie_demo_photos' ); ?>
+					<input type="hidden" name="action" value="sailingloc_demo_photos">
+					<?php wp_nonce_field( 'sailingloc_demo_photos' ); ?>
 					<p>
 						<label for="sailingloc-demo-paquet"><?php echo esc_html( $ready ? __( 'Remplacer le lot', 'sailingloc-donnees-demo' ) : __( 'Fichier du lot (.zip)', 'sailingloc-donnees-demo' ) ); ?></label><br>
 						<input type="file" id="sailingloc-demo-paquet" name="paquet" accept=".zip,application/zip" required aria-describedby="sailingloc-demo-paquet-aide">

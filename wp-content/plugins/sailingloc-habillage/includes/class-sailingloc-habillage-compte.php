@@ -170,8 +170,8 @@ final class Sailingloc_Habillage_Compte {
 			}
 
 			$product = $item->get_product();
-			$start   = (string) $item->get_meta( '_icademie_date_debut' );
-			$end     = (string) $item->get_meta( '_icademie_date_fin' );
+			$start   = (string) $item->get_meta( '_sailingloc_date_debut' );
+			$end     = (string) $item->get_meta( '_sailingloc_date_fin' );
 
 			$rentals[] = array(
 				'name'  => $item->get_name(),

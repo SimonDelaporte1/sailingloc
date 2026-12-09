@@ -27,7 +27,7 @@ final class Sailingloc_Donnees_Demo {
 	const VERSION = '1.0.0';
 
 	/** Métadonnée posée sur tout ce que crée l'extension. */
-	const META = '_icademie_demo';
+	const META = '_sailingloc_demo';
 
 	/** Domaine des adresses des comptes fictifs (réservé, jamais livrable : RFC 2606). */
 	const EMAIL_DOMAIN = 'sailingloc-demo.invalid';

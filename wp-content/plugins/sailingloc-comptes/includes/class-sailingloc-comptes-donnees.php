@@ -260,8 +260,8 @@ final class Sailingloc_Comptes_Donnees {
 			$rental[ __( 'Statut', 'sailingloc-comptes' ) ] = wc_get_order_status_name( $order->get_status() );
 
 			foreach ( $order->get_items() as $item ) {
-				$start = (string) $item->get_meta( '_icademie_date_debut' );
-				$end   = (string) $item->get_meta( '_icademie_date_fin' );
+				$start = (string) $item->get_meta( '_sailingloc_date_debut' );
+				$end   = (string) $item->get_meta( '_sailingloc_date_fin' );
 
 				if ( '' !== $start ) {
 					$rental[ __( 'Dates', 'sailingloc-comptes' ) ][] = array(
@@ -415,7 +415,7 @@ final class Sailingloc_Comptes_Donnees {
 			$ends = array();
 
 			foreach ( $order->get_items() as $item ) {
-				$ends[] = (string) $item->get_meta( '_icademie_date_fin' );
+				$ends[] = (string) $item->get_meta( '_sailingloc_date_fin' );
 			}
 
 			// Sans date de fin connue, la location est considérée comme à venir.

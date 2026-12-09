@@ -6,8 +6,8 @@
  * photos (import du lot dans la médiathèque), plan (tout est tiré au sort d'avance à partir de la
  * graine), propriétaires, annonces, locataires, commandes, avis, fin.
  *
- * Tout ce qui est créé porte la métadonnée « _icademie_demo » et son identifiant est gardé dans le
- * lot (option « icademie_demo_lot ») : la suppression retire tout, et rien d'autre. Pendant la
+ * Tout ce qui est créé porte la métadonnée « _sailingloc_demo » et son identifiant est gardé dans le
+ * lot (option « sailingloc_demo_lot ») : la suppression retire tout, et rien d'autre. Pendant la
  * génération et la suppression, aucun e-mail ne part.
  *
  * @package Sailingloc_Donnees_Demo
@@ -21,10 +21,10 @@ defined( 'ABSPATH' ) || exit;
 final class Sailingloc_Demo_Generateur {
 
 	/** Option : lot en cours ou créé. */
-	const OPTION_LOT = 'icademie_demo_lot';
+	const OPTION_LOT = 'sailingloc_demo_lot';
 
 	/** Option : plan de la génération en cours. */
-	const OPTION_PLAN = 'icademie_demo_plan';
+	const OPTION_PLAN = 'sailingloc_demo_plan';
 
 	/** Étapes, dans l'ordre. */
 	const STEPS = array( 'photos', 'plan', 'proprietaires', 'annonces', 'locataires', 'commandes', 'avis', 'fin' );
@@ -2027,9 +2027,9 @@ final class Sailingloc_Demo_Generateur {
 		if ( class_exists( 'Sailingloc_Dates_Produit' ) ) {
 			Sailingloc_Dates_Produit::add_order_item_meta( $item, '', array( Sailingloc_Dates_Produit::CART_KEY => $dates ) );
 		} else {
-			$item->add_meta_data( '_icademie_date_debut', $dates['debut'], true );
-			$item->add_meta_data( '_icademie_date_fin', $dates['fin'], true );
-			$item->add_meta_data( '_icademie_nb_jours', $days, true );
+			$item->add_meta_data( '_sailingloc_date_debut', $dates['debut'], true );
+			$item->add_meta_data( '_sailingloc_date_fin', $dates['fin'], true );
+			$item->add_meta_data( '_sailingloc_nb_jours', $days, true );
 		}
 
 		if ( class_exists( 'Sailingloc_Annonce_Reservation' ) ) {

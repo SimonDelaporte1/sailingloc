@@ -123,8 +123,8 @@ final class Sailingloc_Annonce_Reservation {
 				continue;
 			}
 
-			$start = self::clean_date( wc_get_order_item_meta( (int) $row->order_item_id, '_icademie_date_debut', true ) );
-			$end   = self::clean_date( wc_get_order_item_meta( (int) $row->order_item_id, '_icademie_date_fin', true ) );
+			$start = self::clean_date( wc_get_order_item_meta( (int) $row->order_item_id, '_sailingloc_date_debut', true ) );
+			$end   = self::clean_date( wc_get_order_item_meta( (int) $row->order_item_id, '_sailingloc_date_fin', true ) );
 
 			if ( '' !== $start && '' !== $end && $end >= $start ) {
 				$periods[] = array(
