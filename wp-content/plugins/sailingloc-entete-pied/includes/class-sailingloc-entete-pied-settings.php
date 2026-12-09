@@ -20,7 +20,7 @@ final class Sailingloc_Entete_Pied_Settings {
 	const OPTION = 'icademie_entete_pied';
 
 	/** Page de réglages. */
-	const PAGE = 'icademie-entete-pied';
+	const PAGE = 'sailingloc-entete-pied';
 
 	/** Colonnes du pied de page et liens par colonne. */
 	const COLUMNS = 3;

@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 final class Sailingloc_Demo_Admin {
 
 	/** Page. */
-	const PAGE = 'icademie-donnees-demo';
+	const PAGE = 'sailingloc-donnees-demo';
 
 	/** Droit nécessaire. */
 	const CAPABILITY = 'manage_options';

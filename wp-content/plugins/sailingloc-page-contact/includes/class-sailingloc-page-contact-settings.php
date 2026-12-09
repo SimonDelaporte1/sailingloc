@@ -20,7 +20,7 @@ final class Sailingloc_Page_Contact_Settings {
 	const OPTION = 'icademie_page_contact';
 
 	/** Identifiant de la page de réglages. */
-	const PAGE = 'icademie-page-contact';
+	const PAGE = 'sailingloc-page-contact';
 
 	/**
 	 * Branche la page de réglages.
@@ -28,7 +28,7 @@ final class Sailingloc_Page_Contact_Settings {
 	public static function init() {
 		add_action( 'admin_init', array( __CLASS__, 'register' ) );
 		add_action( 'admin_menu', array( __CLASS__, 'add_page' ) );
-		add_filter( 'plugin_action_links_' . plugin_basename( dirname( __DIR__ ) . '/icademie-page-contact.php' ), array( __CLASS__, 'action_links' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( dirname( __DIR__ ) . '/sailingloc-page-contact.php' ), array( __CLASS__, 'action_links' ) );
 	}
 
 	/**

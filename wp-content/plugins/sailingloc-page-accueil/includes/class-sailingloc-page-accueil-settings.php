@@ -20,7 +20,7 @@ final class Sailingloc_Page_Accueil_Settings {
 	const OPTION = 'icademie_page_accueil';
 
 	/** Identifiant de la page de réglages (et du groupe de réglages). */
-	const PAGE = 'icademie-page-accueil';
+	const PAGE = 'sailingloc-page-accueil';
 
 	/**
 	 * Champs, une fois construits (voir fields()).
