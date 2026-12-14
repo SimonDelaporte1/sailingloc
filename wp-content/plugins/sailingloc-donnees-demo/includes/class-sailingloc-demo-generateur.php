@@ -735,6 +735,55 @@ final class Sailingloc_Demo_Generateur {
 		return self::starts_with_vowel( $name ) ? 'd\'' : 'de ';
 	}
 
+	/** Annonces par port, au moins (si leur nombre le permet), et annonces avec une valeur « Eco navigation » par port. */
+	const ECO_MIN = 2;
+
+	/**
+	 * Répartition des annonces : chaque port en reçoit au moins ECO_MIN, ou autant que le nombre
+	 * d'annonces le permet. Il en reçoit du port qui en a le plus, de préférence une qui n'est pas
+	 * dans le port de son propriétaire.
+	 *
+	 * @param array[] $slots    Annonces : propriétaire, port.
+	 * @param int[]   $port_ids Ports.
+	 * @param array[] $owners   Propriétaires.
+	 * @return array[]
+	 */
+	private static function spread_ports( $slots, $port_ids, $owners ) {
+		if ( ! $port_ids ) {
+			return $slots;
+		}
+
+		$target = min( self::ECO_MIN, intdiv( count( $slots ), count( $port_ids ) ) );
+		$counts = array_fill_keys( $port_ids, 0 );
+
+		foreach ( $slots as $slot ) {
+			++$counts[ $slot[1] ];
+		}
+
+		foreach ( $port_ids as $port ) {
+			while ( $counts[ $port ] < $target ) {
+				// Port le mieux pourvu : il en a plus que le minimum, puisqu'un port en a moins.
+				$from    = array_search( max( $counts ), $counts, true );
+				$there   = array_keys( wp_list_filter( $slots, array( 1 => $from ) ) );
+				$visitor = array_values(
+					array_filter(
+						$there,
+						static function ( $index ) use ( $slots, $owners, $from ) {
+							return $owners[ $slots[ $index ][0] ]['port'] !== $from;
+						}
+					)
+				);
+				$index   = self::pick( $visitor ? $visitor : $there );
+
+				$slots[ $index ][1] = $port;
+				--$counts[ $from ];
+				++$counts[ $port ];
+			}
+		}
+
+		return $slots;
+	}
+
 	/**
 	 * Tire tout le plan : comptes, annonces, commandes, avis.
 	 *
@@ -779,18 +828,32 @@ final class Sailingloc_Demo_Generateur {
 			);
 		}
 
-		// Annonces.
-		$listings = array();
+		// Annonces : d'abord le port de chacune (le plus souvent celui du propriétaire), chaque port
+		// ayant au moins ECO_MIN annonces si leur nombre le permet ; puis le bateau.
+		$slots = array();
 
 		foreach ( $owners as $owner_index => $owner ) {
-			$count      = self::rand( $settings['annonces_min'], $settings['annonces_max'] );
-			$own_models = array();
+			$count = self::rand( $settings['annonces_min'], $settings['annonces_max'] );
 
 			for ( $k = 0; $k < $count; $k++ ) {
-				$port  = self::chance( 75 ) ? $owner['port'] : self::pick( array_keys( $ports ) );
-				$water = $ports[ $port ]['eau'];
-				$type  = self::weighted( Sailingloc_Demo_Catalogue::type_weights( $water ) );
-				$fit   = array_values(
+				$slots[] = array( $owner_index, self::chance( 75 ) ? $owner['port'] : self::pick( array_keys( $ports ) ) );
+			}
+		}
+
+		$slots      = self::spread_ports( $slots, array_keys( $ports ), $owners );
+		$listings   = array();
+		$own_models = array();
+
+		foreach ( $slots as $slot ) {
+			list( $owner_index, $port ) = $slot;
+			$owner                      = $owners[ $owner_index ];
+			$water                      = $ports[ $port ]['eau'];
+			$fit                        = array();
+
+			// Type tiré selon l'eau du port ; un autre si aucun modèle ne convient.
+			for ( $try = 0; $try < 10 && ! $fit; $try++ ) {
+				$type = self::weighted( Sailingloc_Demo_Catalogue::type_weights( $water ) );
+				$fit  = array_values(
 					array_filter(
 						$models,
 						static function ( $model ) use ( $type, $water ) {
@@ -798,24 +861,53 @@ final class Sailingloc_Demo_Generateur {
 						}
 					)
 				);
+			}
 
-				if ( ! $fit ) {
-					continue;
+			if ( ! $fit ) {
+				continue;
+			}
+
+			// Pas deux fois le même modèle chez un propriétaire, si possible.
+			$taken = isset( $own_models[ $owner_index ] ) ? $own_models[ $owner_index ] : array();
+			$fresh = array_values(
+				array_filter(
+					$fit,
+					static function ( $model ) use ( $taken ) {
+						return ! in_array( $model['modele'], $taken, true );
+					}
+				)
+			);
+			$model                        = self::pick( $fresh ? $fresh : $fit );
+			$own_models[ $owner_index ][] = $model['modele'];
+			$listings[]                   = self::plan_listing( $model, $ports[ $port ], $owner_index, $owner, $pool, $uses );
+		}
+
+		// Éco-navigation : dans chaque port, au moins ECO_MIN bateaux avec une valeur, pour que
+		// chaque catégorie propose des bateaux éco (badges, filtre « Eco navigation »). À défaut, des
+		// bateaux du port qui n'en ont pas en reçoivent une, tirée selon le bateau.
+		foreach ( array_keys( $ports ) as $port ) {
+			$here = array_keys( wp_list_filter( $listings, array( 'port' => $port ) ) );
+			$with = array_values(
+				array_filter(
+					$here,
+					static function ( $index ) use ( $listings ) {
+						return (bool) $listings[ $index ]['attributs']['pa_eco-navigation'];
+					}
+				)
+			);
+
+			foreach ( self::shuffle( array_values( array_diff( $here, $with ) ) ) as $index ) {
+				if ( count( $with ) >= self::ECO_MIN ) {
+					break;
 				}
 
-				// Pas deux fois le même modèle chez un propriétaire, si possible.
-				$fresh = array_values(
-					array_filter(
-						$fit,
-						static function ( $model ) use ( $own_models ) {
-							return ! in_array( $model['modele'], $own_models, true );
-						}
-					)
-				);
-				$model        = self::pick( $fresh ? $fresh : $fit );
-				$own_models[] = $model['modele'];
-				$listings[]   = self::plan_listing( $model, $ports[ $port ], $owner_index, $owner, $pool, $uses );
+				$listings[ $index ]['attributs']['pa_eco-navigation'] = array( (string) self::weighted( $listings[ $index ]['eco_possible'] ) );
+				$with[] = $index;
 			}
+		}
+
+		foreach ( array_keys( $listings ) as $index ) {
+			unset( $listings[ $index ]['eco_possible'] );
 		}
 
 		// Méta description de chaque propriétaire (Yoast SEO), d'après ses annonces.
@@ -921,16 +1013,17 @@ final class Sailingloc_Demo_Generateur {
 				$start_date        = $today->modify( $slot[0] . ' days' );
 				$end_date          = $today->modify( $slot[1] . ' days' );
 
+				// Annulées : peu nombreuses (3 %).
 				if ( $slot[1] < 0 ) {
-					$status = self::chance( 90 ) ? 'completed' : 'cancelled';
+					$status = self::chance( 97 ) ? 'completed' : 'cancelled';
 				} elseif ( $slot[0] <= 0 ) {
 					$status = 'processing';
 				} else {
 					$status = (string) self::weighted(
 						array(
-							'processing' => 85,
+							'processing' => 92,
 							'on-hold'    => 5,
-							'cancelled'  => 10,
+							'cancelled'  => 3,
 						)
 					);
 				}
@@ -1245,6 +1338,10 @@ final class Sailingloc_Demo_Generateur {
 			$eco       = array_values( array_intersect( array_keys( $eco_chances ), array_merge( $eco, array( 'panneaux-solaires' ) ) ) );
 		}
 
+		// Valeurs possibles pour ce bateau, sans les panneaux solaires (liés aux équipements et à la
+		// description) : pour un éventuel complément par port (build_plan()).
+		$eco_possible = array_diff_key( array_filter( $eco_chances ), array( 'panneaux-solaires' => 0 ) );
+
 		// Attributs (valeurs par slug ; année et puissance par nom, créées si besoin). Un attribut
 		// absent du site (« Eco navigation », par exemple) est laissé de côté à la création.
 		$attributes = array(
@@ -1381,6 +1478,7 @@ final class Sailingloc_Demo_Generateur {
 			'passagers'    => (int) $model['passagers'],
 			'cabines'      => $cabins,
 			'attributs'    => $attributes,
+			'eco_possible' => $eco_possible,
 			'conditions'   => $conditions,
 			'photo'        => $main,
 			'galerie'      => $gallery,
