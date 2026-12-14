@@ -1289,9 +1289,11 @@ body.sailingloc-habillage-large .sailingloc-habillage .sailingloc-habillage__con
 	display: none;
 }
 
+/* Menu collant, sous la barre d'administration et sous l'en-tête quand il est collant lui aussi
+   (--sailingloc-entete-colle, extension En-tête et pied de page). */
 .sailingloc-habillage .woocommerce-MyAccount-navigation {
 	position: sticky;
-	top: 24px;
+	top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--sailingloc-entete-colle, 0px) + 24px);
 	float: none;
 	width: auto;
 	margin: 0;

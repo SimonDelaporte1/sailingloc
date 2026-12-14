@@ -150,6 +150,7 @@
 	const calendar = initCalendar( booking );
 	initDatePicker( booking );
 	const bookingPanel = initBookingPanel();
+	initStickyCard();
 	initReadMore();
 	root.querySelectorAll( '[data-expand]' ).forEach( initExpand );
 	initReviewForm();
@@ -1202,6 +1203,31 @@
 		}
 
 		return { resize };
+	}
+
+	/**
+	 * Zone 5 (ordinateur) : le module ne colle pendant le défilement que s'il tient entièrement dans
+	 * l'écran, sous la barre d'administration et l'en-tête collant. Sinon (écran peu haut, détail du
+	 * prix affiché), il défile avec la page : son bas et le bouton « Réserver » ne sont jamais cachés.
+	 */
+	function initStickyCard() {
+		const card = root.querySelector( '[data-booking-card]' );
+
+		if ( ! card || 'function' !== typeof window.ResizeObserver ) {
+			return;
+		}
+
+		function check() {
+			card.classList.remove( 'is-static' );
+
+			const style = window.getComputedStyle( card );
+			const fits = 'sticky' !== style.position || ( parseFloat( style.top ) || 0 ) + card.offsetHeight + 24 <= window.innerHeight;
+
+			card.classList.toggle( 'is-static', ! fits );
+		}
+
+		new window.ResizeObserver( check ).observe( card );
+		window.addEventListener( 'resize', check );
 	}
 
 	/**
