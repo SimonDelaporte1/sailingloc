@@ -158,6 +158,29 @@ html body .skip-link.screen-reader-text:focus {
 	z-index: 50;
 }
 
+/*
+ * En-tête collant (ordinateur) : il reste en haut de l'écran pendant le défilement, sous la barre
+ * d'administration de WordPress. Seulement avec le script (sans lui, le menu passe à la ligne et la
+ * recherche reste ouverte : l'en-tête serait trop haut) et sur un écran assez haut.
+ *
+ * --sailingloc-entete-colle : hauteur que l'en-tête occupe en haut de l'écran (absente ailleurs),
+ * ajoutée par les autres extensions au décalage de leurs éléments collants. Le script la met à la
+ * hauteur réelle de l'en-tête (--sailingloc-entete-hauteur, recherche ouverte comprise).
+ * scroll-padding-top : une ancre, ou un élément qui reçoit le focus, n'est jamais caché dessous.
+ */
+@media screen and (min-width: 1024px) and (min-height: 500px) {
+
+	.sailingloc-entete.has-js {
+		position: sticky;
+		top: var(--wp-admin--admin-bar--height, 0px);
+	}
+
+	:root:has(.sailingloc-entete.has-js) {
+		--sailingloc-entete-colle: var(--sailingloc-entete-hauteur, 80px);
+		scroll-padding-top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--sailingloc-entete-colle) + 16px);
+	}
+}
+
 .sailingloc-entete__bar {
 	display: flex;
 	align-items: center;

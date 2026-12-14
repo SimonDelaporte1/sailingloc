@@ -530,14 +530,20 @@ html.sailingloc-annonce-barre body {
 	color: var(--ic-muted);
 }
 
-/* Zone 5 : module de réservation, collant pendant le défilement (ordinateur). */
+/* Zone 5 : module de réservation, collant pendant le défilement (ordinateur), sous l'en-tête quand
+   il est collant lui aussi (--sailingloc-entete-colle, extension En-tête et pied de page). */
 .sailingloc-annonce__booking-card {
 	position: sticky;
-	top: calc(var(--wp-admin--admin-bar--height, 0px) + 24px);
+	top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--sailingloc-entete-colle, 0px) + 24px);
 	padding: 24px;
 	border-radius: 16px;
 	background: var(--ic-surface);
 	box-shadow: var(--ic-shadow-panel);
+}
+
+/* Module plus haut que l'écran sous l'en-tête : il défile avec la page (script). */
+.sailingloc-annonce__booking-card.is-static {
+	position: static;
 }
 
 .sailingloc-annonce__booking-form,

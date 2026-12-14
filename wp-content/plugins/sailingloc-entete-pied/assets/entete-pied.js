@@ -248,6 +248,9 @@
 			let width = header.clientWidth;
 
 			new window.ResizeObserver( () => {
+				// En-tête collant (ordinateur, voir la feuille de style) : sa hauteur réelle.
+				document.documentElement.style.setProperty( '--sailingloc-entete-hauteur', Math.ceil( header.getBoundingClientRect().height ) + 'px' );
+
 				if ( header.clientWidth !== width ) {
 					width = header.clientWidth;
 					fit();
