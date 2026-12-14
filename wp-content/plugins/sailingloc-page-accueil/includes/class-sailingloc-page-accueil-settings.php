@@ -57,7 +57,7 @@ final class Sailingloc_Page_Accueil_Settings {
 	public static function sections() {
 		$sections = array(
 			'bandeau'     => array(
-				'title'       => __( 'Bandeau et recherche (zone 2)', 'sailingloc-page-accueil' ),
+				'title'       => __( 'Bandeau et recherche', 'sailingloc-page-accueil' ),
 				'description' => __( 'Le moteur de recherche cherche par destination (catégories de produits), par type de bateau (attribut « Type de bateau ») et par nombre de passagers (attribut « Passagers » : bateaux qui acceptent ce nombre de passagers ou plus). Les dates choisies sont reprises sur la fiche du bateau.', 'sailingloc-page-accueil' ),
 				'rows'        => array(
 					'bandeau_titre' => array(
@@ -79,7 +79,7 @@ final class Sailingloc_Page_Accueil_Settings {
 				),
 			),
 			'reassurance' => array(
-				'title'       => __( 'Réassurance (zone 3)', 'sailingloc-page-accueil' ),
+				'title'       => __( 'Réassurance', 'sailingloc-page-accueil' ),
 				'description' => __( 'Quatre arguments de confiance. Chacun devient un lien dès que son adresse est remplie : les pages de contenu peuvent être créées plus tard. Sur smartphone, seul le titre est affiché.', 'sailingloc-page-accueil' ),
 				'rows'        => self::reassurance_rows(),
 			),
@@ -89,12 +89,12 @@ final class Sailingloc_Page_Accueil_Settings {
 				'rows'        => array(),
 			),
 			'etapes'      => array(
-				'title'       => __( 'Comment ça marche (zone 7)', 'sailingloc-page-accueil' ),
+				'title'       => __( 'Comment ça marche', 'sailingloc-page-accueil' ),
 				'description' => __( 'Trois étapes par onglet.', 'sailingloc-page-accueil' ),
 				'rows'        => self::steps_rows(),
 			),
 			'loueur'      => array(
-				'title'       => __( 'Devenir loueur (zone 8)', 'sailingloc-page-accueil' ),
+				'title'       => __( 'Devenir loueur', 'sailingloc-page-accueil' ),
 				'description' => __( 'Les deux boutons mènent aux adresses indiquées (pages d\'aide). Un bouton sans adresse n\'est pas affiché : les pages peuvent être créées plus tard.', 'sailingloc-page-accueil' ),
 				'rows'        => array(
 					'loueur_titre'         => array(
@@ -123,7 +123,7 @@ final class Sailingloc_Page_Accueil_Settings {
 				),
 			),
 			'avis'        => array(
-				'title'       => __( 'Avis des membres (zone 9)', 'sailingloc-page-accueil' ),
+				'title'       => __( 'Avis des membres', 'sailingloc-page-accueil' ),
 				'description' => __( 'Note moyenne des avis publiés sur les bateaux et neuf derniers avis en carrousel (trois visibles sur ordinateur, flèches pour les suivants), les avis vérifiés (laissés après une location) en premier. La zone s\'affiche dès le premier avis publié.', 'sailingloc-page-accueil' ),
 				'rows'        => array(
 					'avis_url' => array(
@@ -134,7 +134,7 @@ final class Sailingloc_Page_Accueil_Settings {
 				),
 			),
 			'newsletter'  => array(
-				'title'       => __( 'Newsletter (zone 10)', 'sailingloc-page-accueil' ),
+				'title'       => __( 'Newsletter', 'sailingloc-page-accueil' ),
 				'description' => __( 'Le formulaire affiché est celui de la page Newsletter : si vous changez de formulaire HubSpot sur cette page, l\'accueil suit.', 'sailingloc-page-accueil' ),
 				'rows'        => array(
 					'newsletter_url'   => array(
