@@ -277,6 +277,20 @@ body.sailingloc-habillage-large .sailingloc-habillage__entete {
 	line-height: 29px;
 }
 
+/*
+ * Tunnel : seule la validation de la commande a une introduction (prise de contact du propriétaire),
+ * mise en avant dans une carte blanche comme le récapitulatif, en gras et en rouge « balise ».
+ */
+.sailingloc-habillage__entete--tunnel .sailingloc-habillage__intro {
+	width: fit-content;
+	padding: 16px 20px;
+	border-radius: 8px;
+	background: var(--ih-blanc);
+	box-shadow: var(--ih-shadow-card);
+	color: var(--ih-balise);
+	font-weight: 700;
+}
+
 .sailingloc-habillage__meta {
 	display: flex;
 	flex-wrap: wrap;

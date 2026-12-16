@@ -254,7 +254,8 @@ $star      = call_user_func( $icon, 'star', 16 );
 								</div>
 								<?php if ( null !== $booking['deposit'] ) : ?>
 									<div class="sailingloc-annonce__line">
-										<dt><?php esc_html_e( 'Caution (empreinte, non débitée)', 'sailingloc-page-annonce' ); ?></dt>
+										<?php /* translators: %s: « empreinte, non débitée », en gras. */ ?>
+										<dt><?php echo sprintf( esc_html__( 'Caution (%s)', 'sailingloc-page-annonce' ), '<strong>' . esc_html__( 'empreinte, non débitée', 'sailingloc-page-annonce' ) . '</strong>' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- parties échappées ci-dessus. ?></dt>
 										<dd><?php echo esc_html( $booking['deposit_text'] ); ?></dd>
 									</div>
 								<?php endif; ?>
@@ -282,6 +283,7 @@ $star      = call_user_func( $icon, 'star', 16 );
 						</button>
 						<?php if ( $booking['rental'] ) : ?>
 							<p class="sailingloc-annonce__note"><?php esc_html_e( 'Récapitulatif et paiement à l\'étape suivante.', 'sailingloc-page-annonce' ); ?></p>
+							<p class="sailingloc-annonce__note sailingloc-annonce__note--important"><?php esc_html_e( 'Aucun paiement maintenant : le propriétaire confirme sous 24 h', 'sailingloc-page-annonce' ); ?></p>
 							<?php /* Opquast 86 : informations demandées pendant la réservation, annoncées avant de commencer. */ ?>
 							<div class="sailingloc-annonce__prepare">
 								<p class="sailingloc-annonce__prepare-title"><?php esc_html_e( 'À préparer pour réserver :', 'sailingloc-page-annonce' ); ?></p>

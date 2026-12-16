@@ -774,6 +774,12 @@ html.sailingloc-annonce-barre .cky-btn-revisit-wrapper {
 	text-align: center;
 }
 
+/* Sous le bouton de réservation, sur tous les écrans : rouge « balise » de la charte, en gras. */
+.sailingloc-annonce .sailingloc-annonce__note--important {
+	color: var(--ic-error);
+	font-weight: 700;
+}
+
 .sailingloc-annonce .sailingloc-annonce__submit {
 	width: 100%;
 	min-height: 48px;
