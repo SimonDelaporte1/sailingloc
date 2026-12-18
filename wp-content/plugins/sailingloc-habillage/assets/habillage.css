@@ -3083,6 +3083,28 @@ body.sailingloc-habillage-large .sailingloc-habillage > .wc-block-store-notices 
 	background: var(--ih-encre);
 }
 
+/* Instantané des ventes sur toute la largeur (graphique du mois retiré, voir
+ * Sailingloc_Habillage_Rapports) : trois tuiles de même largeur, au lieu de tuiles bornées à 240px
+ * et hautes, faites pour une demi-largeur. Smartphone : tuiles de WC Vendors (deux par ligne), sans
+ * leur hauteur fixe de 140px, que dépassait la comparaison au mois dernier. */
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-section.wcv-sales-snapshot .wcv-sales-snapshot-content .wcv-sales-snapshot-item {
+	height: auto;
+}
+
+@media (min-width: 768px) {
+
+	.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-section.wcv-sales-snapshot .wcv-sales-snapshot-content {
+		gap: 16px;
+	}
+
+	.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-section.wcv-sales-snapshot .wcv-sales-snapshot-content .wcv-sales-snapshot-item {
+		flex: 1 1 0;
+		width: auto;
+		max-width: none;
+		padding: 24px;
+	}
+}
+
 .sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-store-setup-steps-wrapper .wcv-store-setup-content-wrapper .wcv-store-setup-steps .wcv-store-setup-step.current .wcv-store-setup-step-content {
 	background: var(--ih-manche);
 }

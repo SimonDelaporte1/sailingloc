@@ -22,7 +22,7 @@ require_once __DIR__ . '/includes/class-sailingloc-habillage-vendeurs.php';
 require_once __DIR__ . '/includes/class-sailingloc-habillage-liens.php';
 require_once __DIR__ . '/includes/class-sailingloc-habillage-expedition.php';
 require_once __DIR__ . '/includes/class-sailingloc-habillage-pagination.php';
-require_once __DIR__ . '/includes/class-sailingloc-habillage-menu-tableau-bord.php';
+require_once __DIR__ . '/includes/class-sailingloc-habillage-rapports.php';
 
 /**
  * Extension « Habillage des pages ».
@@ -48,7 +48,7 @@ final class Sailingloc_Habillage {
 		Sailingloc_Habillage_Liens::init();
 		Sailingloc_Habillage_Expedition::init();
 		Sailingloc_Habillage_Pagination::init();
-		Sailingloc_Habillage_Menu_Tableau_Bord::init();
+		Sailingloc_Habillage_Rapports::init();
 
 		add_action( 'init', array( __CLASS__, 'register_assets' ) );
 		// Tard : après les feuilles de WooCommerce, de WC Vendors et du thème.
