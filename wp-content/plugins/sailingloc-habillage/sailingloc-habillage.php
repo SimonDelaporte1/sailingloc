@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       SailingLoc – Habillage des pages
- * Description:       Habillage d'après la charte graphique SailingLoc des pages qui n'ont pas de maquette : pages de contenu et articles (fil d'Ariane, titre, typographie de lecture, tableaux, citations, formulaires), listes d'articles, page introuvable et accès refusé (erreur 403), compte client (« Mes locations » avec le bandeau d'assistance, adresses, détails du compte, connexion), tableau de bord et liste des propriétaires (WC Vendors, avec une recherche étiquetée en français et utilisable au clavier), et tunnel de réservation (panier, validation, confirmation, avec les étapes ; à la validation, prise de contact du propriétaire annoncée sous le titre ; bloc « Fil d'Ariane » non affiché dans le panier). Liens vides des contenus (sans texte ni image, laissés par l'éditeur) retirés à l'affichage. Modèles de page propres à l'extension, entre l'en-tête et le pied de page du site.
+ * Description:       Habillage d'après la charte graphique SailingLoc des pages qui n'ont pas de maquette : pages de contenu et articles (fil d'Ariane, titre, typographie de lecture, tableaux, citations, formulaires), listes d'articles, page introuvable et accès refusé (erreur 403), compte client (« Mes locations » avec le bandeau d'assistance et le nom et l'adresse e-mail du propriétaire du bateau mis en évidence, aussi sur la page de confirmation et dans la commande de l'administration ; adresses, détails du compte, connexion), tableau de bord et liste des propriétaires (WC Vendors, avec une recherche étiquetée en français et utilisable au clavier), et tunnel de réservation (panier, validation, confirmation, avec les étapes ; à la validation, prise de contact du propriétaire annoncée sous le titre ; bloc « Fil d'Ariane » non affiché dans le panier). Liens vides des contenus (sans texte ni image, laissés par l'éditeur) retirés à l'affichage. Modèles de page propres à l'extension, entre l'en-tête et le pied de page du site.
  * Version:           1.2.0
  * Requires at least: 6.7
  * Requires PHP:      7.4
@@ -16,6 +16,7 @@ defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/includes/class-sailingloc-habillage-templates.php';
 require_once __DIR__ . '/includes/class-sailingloc-habillage-blocks.php';
 require_once __DIR__ . '/includes/class-sailingloc-habillage-compte.php';
+require_once __DIR__ . '/includes/class-sailingloc-habillage-proprietaire.php';
 require_once __DIR__ . '/includes/class-sailingloc-habillage-textes.php';
 require_once __DIR__ . '/includes/class-sailingloc-habillage-vendeurs.php';
 require_once __DIR__ . '/includes/class-sailingloc-habillage-liens.php';
@@ -38,6 +39,7 @@ final class Sailingloc_Habillage {
 		Sailingloc_Habillage_Templates::init();
 		Sailingloc_Habillage_Blocks::init();
 		Sailingloc_Habillage_Compte::init();
+		Sailingloc_Habillage_Proprietaire::init();
 		Sailingloc_Habillage_Textes::init();
 		Sailingloc_Habillage_Vendeurs::init();
 		Sailingloc_Habillage_Liens::init();
@@ -170,6 +172,8 @@ final class Sailingloc_Habillage {
 			'calendar' => '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
 			'anchor'   => '<circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 12H3a9 9 0 0 0 18 0h-2M8 11h8"/>',
 			'boat'     => '<path d="M12 3v12M12 4l6 9h-6M4 16h16l-2 4H6z"/>',
+			'user'     => '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+			'mail'     => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
 		);
 
 		if ( ! isset( $paths[ $name ] ) ) {
