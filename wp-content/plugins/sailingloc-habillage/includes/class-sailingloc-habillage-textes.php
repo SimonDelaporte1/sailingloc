@@ -96,15 +96,23 @@ final class Sailingloc_Habillage_Textes {
 	}
 
 	/**
-	 * WC Vendors, sur le site (tableau de bord des propriétaires) : menu et réglages de la page
-	 * publique du propriétaire. L'administration garde les textes de WC Vendors.
+	 * WC Vendors, sur le site (tableau de bord des propriétaires) : menu, liste des produits et
+	 * réglages de la page publique du propriétaire. L'administration garde les textes de WC Vendors.
+	 *
+	 * Partout, administration comprise : « Update », traduit « Mettre à jour %s » par la traduction
+	 * française de WC Vendors (reprise de « Update %s »), affichait « %s » tel quel (bouton des
+	 * listes de produits et de commandes du tableau de bord).
 	 *
 	 * @param string $translation Traduction.
 	 * @param string $text        Texte d'origine (anglais).
 	 * @return string
 	 */
 	public static function wc_vendors( $translation, $text ) {
-		if ( ( is_admin() && ! wp_doing_ajax() ) || ( false === stripos( $text, 'store' ) && false === stripos( $text, 'shop' ) ) ) {
+		if ( 'Update' === $text ) {
+			return __( 'Mettre à jour', 'sailingloc-habillage' );
+		}
+
+		if ( is_admin() && ! wp_doing_ajax() ) {
 			return $translation;
 		}
 
@@ -138,6 +146,11 @@ final class Sailingloc_Habillage_Textes {
 				'Store country'                                 => __( 'Pays', 'sailingloc-habillage' ),
 				'Store Address'                                 => __( 'Adresse', 'sailingloc-habillage' ),
 				'Store address'                                 => __( 'Adresse', 'sailingloc-habillage' ),
+				// Liste des produits : libellés des détails, sans traduction (« CATEGORIES: »), et bouton
+				// « Ajouter %s » complété par « Produit » (« Ajouter Produit »).
+				'Categories:'                                   => __( 'Catégories', 'sailingloc-habillage' ),
+				'Tags:'                                         => __( 'Étiquettes', 'sailingloc-habillage' ),
+				'Add %s'                                        => __( 'Ajouter un produit', 'sailingloc-habillage' ),
 			);
 		}
 

@@ -6,9 +6,10 @@
  * (chargé par sailingloc-formulaire-vendeur.php). Modifier le formulaire vendeur ici.
  * Changements par rapport au template de WC Vendors :
  *  - type de produit imposé (simple + virtuel), plus de choix pour le vendeur ;
- *  - prix de vente placé juste sous le nom du produit, sans les champs « De » / « À »
+ *  - prix de vente sur la ligne du nom du produit, sans les champs « De » / « À »
  *    (retirés par des filtres dans sailingloc-formulaire-vendeur.php) ;
- *  - encart « Général » supprimé ;
+ *  - encarts « Général » et « SEO » supprimés, champ « Étiquettes » supprimé ;
+ *  - catégories présentées en « Port d'attache » (filtre dans sailingloc-formulaire-vendeur.php) ;
  *  - conditions de location sous le prix (action « sailingloc_formulaire_vendeur_conditions »,
  *    remplie par l'extension « SailingLoc – Page annonce »).
  *
@@ -55,12 +56,17 @@ $post_status               = ( isset( $product ) && null !== $product ) ? $post_
     <!-- Basic Product Details -->
     <div class="wcv-product-basic wcv-product">
         <?php do_action( 'wcv_before_product_details', $object_id ); ?>
-        <!-- Product Title -->
-        <?php WCV_Product_Form::title( $object_id, $product_title ); ?>
-        <!-- Price and Sale Price (anciennement dans l'encart « Général » ; champs De / À retirés par le plugin) -->
-        <div class="wcv-product-prices" style="margin-bottom: 60px;">
-            <?php WCV_Product_Form::prices( $object_id ); ?>
-            <?php do_action( 'wcv_after_product_prices', $object_id ); ?>
+        <!-- Nom du produit et prix de vente sur une ligne, dans les colonnes des conditions de location -->
+        <div class="wcv-cols-group wcv-horizontal-gutters sailingloc-formulaire-vendeur__nom-prix">
+            <div class="all-50 small-100 tiny-100">
+                <!-- Product Title -->
+                <?php WCV_Product_Form::title( $object_id, $product_title ); ?>
+            </div>
+            <!-- Price and Sale Price (anciennement dans l'encart « Général » ; champs De / À retirés par le plugin) -->
+            <div class="all-50 small-100 tiny-100 wcv-product-prices" style="margin-bottom: 60px;">
+                <?php WCV_Product_Form::prices( $object_id ); ?>
+                <?php do_action( 'wcv_after_product_prices', $object_id ); ?>
+            </div>
         </div>
         <!-- Conditions de location (caution, annulation, embarquement, débarquement, permis, carburant) : extension « SailingLoc – Page annonce » -->
         <?php do_action( 'sailingloc_formulaire_vendeur_conditions', $object_id ); ?>
@@ -84,13 +90,10 @@ $post_status               = ( isset( $product ) && null !== $product ) ? $post_
 
         <div class="wcv-cols-group wcv-horizontal-gutters">
             <div class="all-50 small-100 tiny-100">
-                <!-- Product Categories -->
+                <!-- Product Categories : « Port d'attache » (libellé changé par le plugin) -->
                 <?php WCV_Product_Form::categories( $object_id ); ?>
             </div>
-            <div class="all-50 small-100 tiny-100">
-                <!-- Product Tags -->
-                <?php WCV_Product_Form::tags( $object_id, true ); ?>
-            </div>
+            <!-- Product Tags : retiré (étiquettes gardées à l'enregistrement par le plugin) -->
         </div>
         <?php do_action( 'wcv_after_product_details', $object_id ); ?>
     </div>
@@ -239,17 +242,9 @@ $post_status               = ( isset( $product ) && null !== $product ) ? $post_
 
             <?php do_action( 'wcv_after_variations_tab', $object_id ); ?>
 
-            <!-- Product SEO -->
+            <!-- Product SEO : encart retiré (données SEO gardées à l'enregistrement par le plugin) -->
 
             <?php do_action( 'wcv_before_seo_tab', $object_id ); ?>
-
-            <div class="wcv_product_seo tabs-content hide-all" id="seo">
-
-                <?php WCV_Product_Form::product_seo( $object_id ); ?>
-
-                <?php do_action( 'wcv_product_seo_data' ); ?>
-
-            </div>
 
             <?php do_action( 'wcv_after_seo_tab', $object_id ); ?>
 

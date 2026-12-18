@@ -359,6 +359,9 @@ final class Sailingloc_Demo_Admin {
 						<?php
 						/* translators: %s: ports. */
 						echo esc_html( sprintf( __( 'Ports utilisés : %s.', 'sailingloc-donnees-demo' ), implode( ', ', wp_list_pluck( $ports, 'nom' ) ) ) );
+						echo ' ';
+						/* translators: %d: nombre d'annonces. */
+						echo esc_html( sprintf( __( 'Chacun reçoit au moins %d annonces, avec une valeur « Eco navigation », si leur nombre le permet.', 'sailingloc-donnees-demo' ), Sailingloc_Demo_Generateur::ECO_MIN ) );
 						?>
 					</p>
 				<?php endif; ?>

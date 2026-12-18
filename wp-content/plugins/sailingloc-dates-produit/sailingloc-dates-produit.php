@@ -64,6 +64,10 @@ final class Sailingloc_Dates_Produit {
 		// l'admin, le compte client, le tableau de bord vendeur et les e-mails.
 		add_action( 'woocommerce_checkout_create_order_line_item', array( __CLASS__, 'add_order_item_meta' ), 10, 3 );
 
+		// Détail d'une commande dans l'admin : sans la version technique des dates, qui
+		// répète la version lisible.
+		add_filter( 'woocommerce_hidden_order_itemmeta', array( __CLASS__, 'hide_order_item_meta' ) );
+
 		// Listes de produits (boutique, catégories, produits liés…) : sans dates,
 		// pas d'ajout direct au panier ; le bouton mène à la fiche produit.
 		add_filter( 'woocommerce_product_supports', array( __CLASS__, 'disable_ajax_add_to_cart' ), 10, 3 );
@@ -286,13 +290,26 @@ final class Sailingloc_Dates_Produit {
 			$item->add_meta_data( __( 'Durée', 'sailingloc-dates-produit' ), self::format_days( $days ), true );
 		}
 
-		// Version technique, cachée (préfixe « _ »), pour un export ou un calcul.
+		// Version technique, pour un export ou un calcul : cachée au client par le préfixe « _ », et dans
+		// l'admin par hide_order_item_meta().
 		$item->add_meta_data( '_sailingloc_date_debut', $dates['debut'], true );
 		$item->add_meta_data( '_sailingloc_date_fin', $dates['fin'], true );
 
 		if ( $days > 0 ) {
 			$item->add_meta_data( '_sailingloc_nb_jours', $days, true );
 		}
+	}
+
+	/**
+	 * Cache la version technique des dates dans le détail d'une commande de l'admin. WooCommerce y
+	 * affiche toutes les métadonnées d'une ligne, même celles qui commencent par « _ », sauf celles
+	 * de cette liste ; la version lisible (« Date de début », « Date de fin », « Durée ») reste.
+	 *
+	 * @param string[] $hidden Métadonnées cachées.
+	 * @return string[]
+	 */
+	public static function hide_order_item_meta( $hidden ) {
+		return array_merge( (array) $hidden, array( '_sailingloc_date_debut', '_sailingloc_date_fin', '_sailingloc_nb_jours' ) );
 	}
 
 	/**

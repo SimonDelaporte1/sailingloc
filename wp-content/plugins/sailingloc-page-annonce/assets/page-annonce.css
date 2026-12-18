@@ -134,6 +134,14 @@ html.sailingloc-annonce-barre body {
 	padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
 }
 
+/*
+ * Bouton « Paramètres des cookies » de CookieYes (fixé à 15 px du bas, au-dessus de tout) : posé
+ * au-dessus de la barre de réservation du smartphone au lieu de couvrir le prix.
+ */
+html.sailingloc-annonce-barre .cky-btn-revisit-wrapper {
+	bottom: calc(76px + env(safe-area-inset-bottom, 0px) + 15px);
+}
+
 .sailingloc-annonce__inner {
 	display: flex;
 	flex-direction: column;
@@ -764,6 +772,12 @@ html.sailingloc-annonce-barre body {
 .sailingloc-annonce__note {
 	margin-top: -8px;
 	text-align: center;
+}
+
+/* Sous le bouton de réservation, sur tous les écrans : rouge « balise » de la charte, en gras. */
+.sailingloc-annonce .sailingloc-annonce__note--important {
+	color: var(--ic-error);
+	font-weight: 700;
 }
 
 .sailingloc-annonce .sailingloc-annonce__submit {

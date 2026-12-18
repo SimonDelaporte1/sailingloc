@@ -29,6 +29,24 @@ final class Sailingloc_Habillage_Blocks {
 		add_action( 'init', array( __CLASS__, 'register' ) );
 		// Titres des listes d'articles sans « Catégorie : », « Étiquette : »… (le surtitre le dit).
 		add_filter( 'get_the_archive_title_prefix', array( __CLASS__, 'archive_title_prefix' ) );
+		add_filter( 'pre_render_block', array( __CLASS__, 'hide_cart_breadcrumbs' ), 10, 2 );
+	}
+
+	/**
+	 * Panier : bloc « Fil d'Ariane » de WordPress (core/breadcrumbs) non affiché, où qu'il soit posé
+	 * (contenu de la page, modèle). Les étapes de la réservation de l'en-tête le remplacent. Rien
+	 * n'est modifié en base : le bloc reste dans l'éditeur.
+	 *
+	 * @param string|null $pre_render   Rendu déjà fourni par un autre filtre, sinon null.
+	 * @param array       $parsed_block Bloc analysé.
+	 * @return string|null Chaîne vide pour ne rien afficher, sinon le rendu reçu.
+	 */
+	public static function hide_cart_breadcrumbs( $pre_render, $parsed_block ) {
+		if ( null === $pre_render && isset( $parsed_block['blockName'] ) && 'core/breadcrumbs' === $parsed_block['blockName'] && function_exists( 'is_cart' ) && is_cart() ) {
+			return '';
+		}
+
+		return $pre_render;
 	}
 
 	/**
@@ -201,6 +219,11 @@ final class Sailingloc_Habillage_Blocks {
 					'loading' => 'eager',
 				)
 			) : '';
+		}
+
+		// Validation de la commande : ce qui suit la demande, sous le titre.
+		if ( 'tunnel' === $type && 2 === (int) ( $attributes['etape'] ?? 0 ) ) {
+			$data['intro'] = __( 'Après votre demande, le propriétaire prendra directement contact avec vous pour valider les modalités de la sortie.', 'sailingloc-habillage' );
 		}
 
 		if ( isset( $attributes['titre'] ) && false === $attributes['titre'] ) {

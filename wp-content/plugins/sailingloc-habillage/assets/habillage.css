@@ -277,6 +277,20 @@ body.sailingloc-habillage-large .sailingloc-habillage__entete {
 	line-height: 29px;
 }
 
+/*
+ * Tunnel : seule la validation de la commande a une introduction (prise de contact du propriétaire),
+ * mise en avant dans une carte blanche comme le récapitulatif, en gras et en rouge « balise ».
+ */
+.sailingloc-habillage__entete--tunnel .sailingloc-habillage__intro {
+	width: fit-content;
+	padding: 16px 20px;
+	border-radius: 8px;
+	background: var(--ih-blanc);
+	box-shadow: var(--ih-shadow-card);
+	color: var(--ih-balise);
+	font-weight: 700;
+}
+
 .sailingloc-habillage__meta {
 	display: flex;
 	flex-wrap: wrap;
@@ -722,7 +736,9 @@ body.sailingloc-habillage-large .sailingloc-habillage .sailingloc-habillage__con
 	vertical-align: -4px;
 }
 
-.sailingloc-habillage:not(.sailingloc-habillage--tunnel) .sailingloc-habillage__contenu :is(input[type="submit"], button[type="submit"]):not(.wp-element-button),
+/* Boutons d'envoi : principal manche. Sauf ceux que WC Vendors présente en liens (« Mettre à jour »,
+   « Effacer » des listes du tableau de bord), mis en forme avec les autres boutons de WC Vendors. */
+.sailingloc-habillage:not(.sailingloc-habillage--tunnel) .sailingloc-habillage__contenu :is(input[type="submit"], button[type="submit"]):not(.wp-element-button, .wcv-button-link-secondary, .wcv-button-link-danger),
 .sailingloc-habillage .comment-form .submit {
 	min-height: 44px;
 	padding: 10px 20px;
@@ -734,7 +750,7 @@ body.sailingloc-habillage-large .sailingloc-habillage .sailingloc-habillage__con
 	cursor: pointer;
 }
 
-.sailingloc-habillage:not(.sailingloc-habillage--tunnel) .sailingloc-habillage__contenu :is(input[type="submit"], button[type="submit"]):not(.wp-element-button):hover,
+.sailingloc-habillage:not(.sailingloc-habillage--tunnel) .sailingloc-habillage__contenu :is(input[type="submit"], button[type="submit"]):not(.wp-element-button, .wcv-button-link-secondary, .wcv-button-link-danger):hover,
 .sailingloc-habillage .comment-form .submit:hover {
 	border-color: var(--ih-manche-strong);
 	background: var(--ih-manche-strong);
@@ -3052,6 +3068,169 @@ body.sailingloc-habillage-large .sailingloc-habillage > .wc-block-store-notices 
 	fill: currentColor;
 }
 
+/*
+ * Barres de filtres des listes (produits, commandes, rapports) : « Mettre à jour » en bouton
+ * secondaire (contour manche), « Effacer » en lien, côte à côte et alignés. WC Vendors les prévoit
+ * en liens ; la règle générale des boutons en faisait deux boutons principaux collés.
+ */
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-flex:is(:has(> .control-group .wcv-button-link-danger), :has(> .wcv-button-link-danger)) {
+	align-items: center;
+	gap: 12px;
+}
+
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-button.wcv-button-link-secondary {
+	min-height: 44px;
+	padding: 8px 16px;
+	background: var(--ih-blanc);
+	color: var(--ih-manche);
+}
+
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-button.wcv-button-link-secondary:hover {
+	border-color: var(--ih-manche-strong);
+	background: var(--ih-ecume);
+	color: var(--ih-manche-strong);
+}
+
+/* WC Vendors règle la marge intérieure de ces boutons par leur identifiant. */
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper :is(#update_button, #update_button_product).wcv-button-link-secondary {
+	padding: 8px 16px;
+}
+
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-button.wcv-button-link-secondary .wcv-icon {
+	width: 20px;
+	height: 20px;
+	fill: currentColor;
+}
+
+/* WC Vendors retire le soulignement de tous ses boutons avec !important, d'où !important. */
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-button.wcv-button-link-danger,
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-button.wcv-button-link-danger:hover {
+	min-height: 44px;
+	padding: 8px 12px;
+	border-color: transparent;
+	background: none;
+	color: var(--ih-manche);
+	text-decoration-line: underline !important;
+	text-underline-offset: 3px;
+}
+
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-button.wcv-button-link-danger:hover {
+	color: var(--ih-manche-strong);
+	text-decoration-thickness: 2px;
+}
+
+/*
+ * Enregistrement d'une annonce : boutons à la largeur de leur texte (WC Vendors les bornait à 240px :
+ * « Enregistrer les modifications » était coupé) ; « Enregistrer le brouillon » en bouton secondaire,
+ * un seul bouton principal. Identifiant : la règle générale des boutons d'envoi l'emporte sur une classe.
+ */
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-button-group {
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-button-group .wcv-button:is(input, button, a) {
+	flex: 0 0 auto;
+	min-width: 0;
+	max-width: 100%;
+	margin: 0;
+}
+
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-button-group #draft_button {
+	background: var(--ih-blanc);
+	color: var(--ih-manche);
+}
+
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-button-group #draft_button:hover {
+	border-color: var(--ih-manche-strong);
+	background: var(--ih-ecume);
+	color: var(--ih-manche-strong);
+}
+
+@media (max-width: 767px) {
+
+	.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-button-group .wcv-button:is(input, button, a) {
+		flex: 1 1 100%;
+	}
+}
+
+/* Recherche des listes : champ puis bouton, de la même hauteur, sans le second cadre que WC Vendors
+   trace autour des deux. WC Vendors fixe aussi la hauteur et masque le débordement : le libellé vide
+   de la recherche des commandes y repoussait le champ, coupé de moitié. */
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-search-box-wrapper {
+	align-items: stretch;
+	gap: 12px;
+	height: auto;
+	overflow: visible;
+	border: 0;
+}
+
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-search-box-wrapper label:empty {
+	display: none;
+}
+
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-search-box-wrapper > div:first-child {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-search-box-wrapper .wcv-search-box-input {
+	width: 100%;
+}
+
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-search-box-wrapper .wcv-search-button {
+	height: auto;
+	margin: 0;
+}
+
+/* Détails d'un produit de la liste : libellé (« Catégories », « Étiquettes ») sur une ligne. */
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-product-details-table th {
+	white-space: nowrap;
+	word-break: normal;
+}
+
+/* Smartphone (moins de 768px) : WC Vendors ramène ses boutons à 12px et colore « Mettre à jour »
+ * en bleu, avec !important, d'où !important. */
+@media (max-width: 767px) {
+
+	.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-button {
+		font-size: 16px !important;
+	}
+
+	.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-button.wcv-button-link-secondary {
+		color: var(--ih-manche) !important;
+	}
+
+	.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-button.wcv-button-link-secondary:hover {
+		color: var(--ih-manche-strong) !important;
+	}
+}
+
+/* Téléphone étroit : le bouton de recherche se réduit à sa loupe pour laisser au champ la place de
+ * son texte d'aide. Son libellé reste lu par les lecteurs d'écran. */
+@media (max-width: 479px) {
+
+	/* Aussi précis que la règle générale des boutons d'envoi, qu'il suit. */
+	.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-search-box-wrapper button.wcv-search-button[type="submit"] {
+		min-width: 48px;
+		padding-inline: 12px;
+	}
+
+	.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-search-box-wrapper .wcv-search-button .wcv-icon {
+		width: 24px;
+		height: 24px;
+	}
+
+	.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-search-box-wrapper .wcv-search-button span {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+}
+
 /* Tableaux du tableau de bord. */
 .sailingloc-habillage .wcvendors-pro-dashboard-wrapper table :is(th, td) {
 	border-color: var(--ih-trait);
@@ -3133,6 +3312,99 @@ body.sailingloc-habillage-large .sailingloc-habillage > .wc-block-store-notices 
 	border-color: var(--ih-manche);
 	outline: 2px solid var(--ih-manche);
 	outline-offset: 2px;
+}
+
+/* Liste à choix multiples du tableau de bord (port d'attache d'un bateau) : hauteur des autres
+ * champs. Son champ de recherche intégré prenait le cadre, les marges et la hauteur des champs de
+ * saisie (règles générales de la charte et de WC Vendors) ; le contour de la liste montre le focus. */
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .select2-container .select2-selection--multiple {
+	min-height: 60px;
+}
+
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .select2-container .select2-selection--multiple .select2-selection__rendered {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	min-height: 57px;
+	margin: 0;
+	padding: 6px 12px;
+}
+
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .select2-container .select2-selection--multiple .select2-selection__choice {
+	margin: 0;
+	padding: 4px 12px;
+	line-height: 24px;
+}
+
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .select2-container .select2-selection--multiple .select2-search--inline {
+	flex: 1 1 24px;
+	margin: 0;
+}
+
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .select2-container .select2-selection--multiple .select2-search--inline .select2-search__field,
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .select2-container .select2-selection--multiple .select2-search--inline .select2-search__field:focus {
+	height: 36px;
+	min-height: 0;
+	margin: 0;
+	padding: 0 4px;
+	border: 0;
+	background: transparent;
+	outline: 0;
+}
+
+/* Prix de vente : montant puis symbole €, dans un seul cadre comme les autres champs (WC Vendors
+ * plaçait le symbole au-dessus du champ). Le cadre entier montre le focus et l'erreur. */
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-price-input-container {
+	display: flex;
+	align-items: stretch;
+	min-height: 60px;
+	padding: 0 14px;
+	border: 1.5px solid var(--ih-controle);
+	border-radius: 8px;
+	background: var(--ih-blanc);
+}
+
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-price-input-container:focus-within {
+	border-color: var(--ih-manche);
+	outline: 2px solid var(--ih-manche);
+	outline-offset: 2px;
+}
+
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-price-input-container.parsley-error {
+	border-color: var(--ih-balise);
+}
+
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-price-input-container .wcv-price-symbol {
+	order: 1;
+	align-self: center;
+	margin-left: 8px;
+	color: var(--ih-encre-muted);
+}
+
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .control .wcv-price-input-container input.wcv-price-input,
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .control .wcv-price-input-container input.wcv-price-input:focus {
+	flex: 1 1 auto;
+	width: auto;
+	min-width: 0;
+	height: auto;
+	min-height: 0;
+	padding: 0;
+	outline: 0;
+}
+
+/* Smartphone : champs de 48px chez WC Vendors. */
+@media (max-width: 767px) {
+
+	.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-price-input-container,
+	.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .select2-container .select2-selection--multiple {
+		min-height: 48px;
+	}
+
+	.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .select2-container .select2-selection--multiple .select2-selection__rendered {
+		min-height: 45px;
+		padding-block: 4px;
+	}
 }
 
 body.sailingloc-habillage-page .select2-dropdown {
