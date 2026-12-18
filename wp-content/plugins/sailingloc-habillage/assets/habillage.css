@@ -1267,6 +1267,113 @@ body.sailingloc-habillage-large .sailingloc-habillage .sailingloc-habillage__con
 }
 
 /* ------------------------------------------------------------------------------------------------
+ * Propriétaire du bateau (location du compte, confirmation) : nom et e-mail mis en évidence
+ * (charte : fond écume, filet, icône et titre manche ; nom en Fraunces).
+ * --------------------------------------------------------------------------------------------- */
+
+.sailingloc-habillage .sailingloc-habillage__proprietaire {
+	display: flex;
+	align-items: flex-start;
+	gap: 16px;
+	margin: 0 0 24px;
+	padding: 20px 24px;
+	border: 1.5px solid var(--ih-manche);
+	border-radius: 8px;
+	background: var(--ih-ecume);
+	color: var(--ih-encre);
+}
+
+/* Confirmation : sous le récapitulatif de la demande. */
+.sailingloc-habillage .wp-block-woocommerce-order-confirmation-summary + .sailingloc-habillage__proprietaire {
+	margin: 24px 0 0;
+}
+
+.sailingloc-habillage__proprietaire-icone {
+	display: flex;
+	flex: none;
+	color: var(--ih-manche);
+}
+
+.sailingloc-habillage__proprietaire-texte {
+	flex: 1;
+	min-width: 0;
+}
+
+/* Plus fort que les titres du compte (« .woocommerce :is(h2, h3):not(…) »). */
+.sailingloc-habillage .sailingloc-habillage__proprietaire .sailingloc-habillage__proprietaire-texte h2.sailingloc-habillage__proprietaire-titre {
+	margin: 0 0 8px;
+	color: var(--ih-manche);
+	font-family: var(--ih-font);
+	font-size: 17px;
+	font-weight: 700;
+	line-height: 24px;
+	letter-spacing: normal;
+	text-transform: none;
+}
+
+.sailingloc-habillage .sailingloc-habillage__proprietaire .sailingloc-habillage__proprietaire-texte ul.sailingloc-habillage__proprietaires {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sailingloc-habillage .sailingloc-habillage__proprietaire .sailingloc-habillage__proprietaire-fiche {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2px;
+	margin: 0;
+	font-size: 16px;
+	line-height: 24px;
+}
+
+.sailingloc-habillage .sailingloc-habillage__proprietaire .sailingloc-habillage__proprietaire-bateau {
+	color: var(--ih-encre-muted);
+	font-size: 15px;
+	line-height: 22px;
+}
+
+.sailingloc-habillage .sailingloc-habillage__proprietaire .sailingloc-habillage__proprietaire-nom {
+	color: var(--ih-encre);
+	font-family: var(--ih-font-titre);
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 30px;
+}
+
+.sailingloc-habillage .sailingloc-habillage__proprietaire a.sailingloc-habillage__proprietaire-email {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	max-width: 100%;
+	min-height: 32px;
+	color: var(--ih-manche);
+	font-size: 17px;
+	font-weight: 700;
+	line-height: 24px;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+
+.sailingloc-habillage .sailingloc-habillage__proprietaire a.sailingloc-habillage__proprietaire-email:hover {
+	color: var(--ih-manche-strong);
+	text-decoration-thickness: 2px;
+}
+
+.sailingloc-habillage__proprietaire-email > svg {
+	flex: none;
+}
+
+.sailingloc-habillage__proprietaire-email > span {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------------------------------------------
  * Suite de la réservation (confirmation).
  * --------------------------------------------------------------------------------------------- */
 
@@ -3736,6 +3843,16 @@ body.sailingloc-habillage-page .select2-results__option--highlighted[data-select
 
 	.sailingloc-habillage .sailingloc-habillage__assistance .sailingloc-habillage__bouton--assistance {
 		flex: 1 1 100%;
+	}
+
+	.sailingloc-habillage .sailingloc-habillage__proprietaire {
+		gap: 12px;
+		padding: 16px;
+	}
+
+	.sailingloc-habillage__proprietaire-icone > svg {
+		width: 24px;
+		height: 24px;
 	}
 
 	/* Compte : formulaires sur une colonne, tableaux en fiches. */
