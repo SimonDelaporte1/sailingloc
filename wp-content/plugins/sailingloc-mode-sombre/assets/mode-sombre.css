@@ -631,6 +631,13 @@ html:not([data-sailingloc-mode]) .sailingloc-mode-sombre {
 		background: var(--sn-surface);
 	}
 
+	/* Pagination des listes (commandes, produits) : pages sur fond blanc dans sa feuille (la page
+	   en cours garde son fond bleu, texte blanc). */
+	html[data-sailingloc-mode="sombre"] .sailingloc-habillage .wcvendors-pro-dashboard-wrapper .wcv-grid ul.page-numbers .page-numbers:is(a, span):not(.current) {
+		border-color: var(--sn-trait);
+		background: var(--sn-surface);
+	}
+
 	/* Listes déroulantes Select2 (pays, état) : option survolée en bleu clair, texte marine. */
 	html[data-sailingloc-mode="sombre"] body.sailingloc-habillage-page .select2-results__option--highlighted:is([aria-selected], [data-selected]) {
 		background: var(--sn-manche);

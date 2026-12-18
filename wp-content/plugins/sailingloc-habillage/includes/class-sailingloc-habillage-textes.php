@@ -96,8 +96,9 @@ final class Sailingloc_Habillage_Textes {
 	}
 
 	/**
-	 * WC Vendors, sur le site (tableau de bord des propriétaires) : menu, liste des produits et
-	 * réglages de la page publique du propriétaire. L'administration garde les textes de WC Vendors.
+	 * WC Vendors, sur le site (tableau de bord des propriétaires) : menu, liste des produits, recherche
+	 * et filtres de la liste des commandes, réglages de la page publique du propriétaire.
+	 * L'administration garde les textes de WC Vendors.
 	 *
 	 * Partout, administration comprise : « Update », traduit « Mettre à jour %s » par la traduction
 	 * française de WC Vendors (reprise de « Update %s »), affichait « %s » tel quel (bouton des
@@ -151,6 +152,14 @@ final class Sailingloc_Habillage_Textes {
 				'Categories:'                                   => __( 'Catégories', 'sailingloc-habillage' ),
 				'Tags:'                                         => __( 'Étiquettes', 'sailingloc-habillage' ),
 				'Add %s'                                        => __( 'Ajouter un produit', 'sailingloc-habillage' ),
+				// Liste des commandes : recherche (sans traduction française) ; « Numero » sans accent
+				// dans la traduction de WC Vendors ; filtre « Annulé », dont seul le statut avec son
+				// contexte est traduit.
+				'Search by'                                     => __( 'Rechercher par', 'sailingloc-habillage' ),
+				'Search Orders'                                 => __( 'Rechercher une commande', 'sailingloc-habillage' ),
+				'Search by ID, customer, product, or customer email' => __( 'Numéro, client, produit ou e-mail du client', 'sailingloc-habillage' ),
+				'Order ID'                                      => __( 'Numéro de commande', 'sailingloc-habillage' ),
+				'Cancelled'                                     => __( 'Annulé', 'sailingloc-habillage' ),
 			);
 		}
 

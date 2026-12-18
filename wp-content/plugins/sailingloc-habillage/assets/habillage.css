@@ -3296,6 +3296,13 @@ body.sailingloc-habillage-large .sailingloc-habillage > .wc-block-store-notices 
 	word-break: normal;
 }
 
+/* Pagination des listes (commandes, produits) : sans les flèches que WC Vendors ajoute après
+ * « Précédent » et « Suivant », des caractères de Font Awesome (\f104, \f105), police qu'il ne
+ * charge pas : un carré s'affichait. */
+.sailingloc-habillage .wcvendors-pro-dashboard-wrapper .woocommerce-pagination ul.page-numbers .page-numbers:is(.prev, .next)::after {
+	content: none;
+}
+
 /* Smartphone (moins de 768px) : WC Vendors ramène ses boutons à 12px et colore « Mettre à jour »
  * en bleu, avec !important, d'où !important. */
 @media (max-width: 767px) {
