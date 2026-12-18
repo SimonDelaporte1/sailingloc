@@ -234,6 +234,10 @@ $sailingloc_entete_access = static function ( $note, $visible, $icon ) {
 					<span class="sailingloc-ep__sr sailingloc-entete__infobulle"><?php esc_html_e( 'Panier', 'sailingloc-entete-pied' ); ?></span>
 				</a>
 			<?php endif; ?>
+			<?php if ( $data['compact'] ) : ?>
+				<?php /* En-tête réduit (page de commande, sans menu ni pied de page) : boutons d'autres extensions, voir plus bas. */ ?>
+				<?php do_action( 'sailingloc_entete_pied_boutons', 'barre' ); ?>
+			<?php endif; ?>
 			<?php if ( $data['destinations'] ) : ?>
 				<?php $sailingloc_entete_destinations( $data['destinations'], 'barre', $icon ); ?>
 			<?php endif; ?>
@@ -283,6 +287,16 @@ $sailingloc_entete_access = static function ( $note, $visible, $icon ) {
 					<?php echo call_user_func( $icon, 'user', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG fixe. ?>
 					<?php echo esc_html( $data['account_label'] ); ?>
 				</a>
+				<?php
+				/**
+				 * Boutons d'autres extensions, dans le panneau du menu (après la connexion), dans le bas du
+				 * pied de page (après la langue) et, sur la page de commande (en-tête réduit, sans menu ni
+				 * pied de page), dans la barre (après le panier). Exemple : « Mode sombre ».
+				 *
+				 * @param string $context « panneau », « pied » ou « barre ».
+				 */
+				do_action( 'sailingloc_entete_pied_boutons', 'panneau' );
+				?>
 			</div>
 			<?php if ( $data['search'] ) : ?>
 				<div class="sailingloc-entete__panel-search">

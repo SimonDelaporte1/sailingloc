@@ -102,6 +102,8 @@ $contact = $data['contact'];
 					<?php endif; ?>
 				</p>
 			<?php endif; ?>
+			<?php /* Boutons d'autres extensions : voir « sailingloc_entete_pied_boutons » dans entete.php. */ ?>
+			<?php do_action( 'sailingloc_entete_pied_boutons', 'pied' ); ?>
 		</div>
 	</div>
 </footer>
